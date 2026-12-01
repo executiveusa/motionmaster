@@ -651,6 +651,213 @@
       "set": "reelforge",
       "block": "statistic",
       "file": "studio/compositions/reelforge/statistic/block.html"
+    },
+    "showcase/bold-type-poster": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "bold-type-poster",
+      "file": "studio/compositions/showcase/bold-type-poster/index.html"
+    },
+    "showcase/cinematic-logo": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "cinematic-logo",
+      "file": "studio/compositions/showcase/cinematic-logo/index.html"
+    },
+    "showcase/coral-title-cards": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "coral-title-cards",
+      "file": "studio/compositions/showcase/coral-title-cards/index.html"
+    },
+    "showcase/data-story": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "data-story",
+      "file": "studio/compositions/showcase/data-story/index.html"
+    },
+    "showcase/editorial-poster": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "editorial-poster",
+      "file": "studio/compositions/showcase/editorial-poster/index.html"
+    },
+    "showcase/explainer-ui": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "explainer-ui",
+      "file": "studio/compositions/showcase/explainer-ui/index.html"
+    },
+    "showcase/flat-lay-product": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "flat-lay-product",
+      "file": "studio/compositions/showcase/flat-lay-product/index.html"
+    },
+    "showcase/google-display": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "google-display",
+      "file": "studio/compositions/showcase/google-display/index.html"
+    },
+    "showcase/isometric-card-flight": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "isometric-card-flight",
+      "file": "studio/compositions/showcase/isometric-card-flight/index.html"
+    },
+    "showcase/liquid-blob": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "liquid-blob",
+      "file": "studio/compositions/showcase/liquid-blob/index.html"
+    },
+    "showcase/manifesto": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "manifesto",
+      "file": "studio/compositions/showcase/manifesto/index.html"
+    },
+    "showcase/meta-ad-square": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "meta-ad-square",
+      "file": "studio/compositions/showcase/meta-ad-square/index.html"
+    },
+    "showcase/meta-ad-vertical": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "meta-ad-vertical",
+      "file": "studio/compositions/showcase/meta-ad-vertical/index.html"
+    },
+    "showcase/monochrome-magazine": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "monochrome-magazine",
+      "file": "studio/compositions/showcase/monochrome-magazine/index.html"
+    },
+    "showcase/paper-collage-explainer": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "paper-collage-explainer",
+      "file": "studio/compositions/showcase/paper-collage-explainer/index.html"
+    },
+    "showcase/product-reveal": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "product-reveal",
+      "file": "studio/compositions/showcase/product-reveal/index.html"
+    },
+    "showcase/quote-card": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "quote-card",
+      "file": "studio/compositions/showcase/quote-card/index.html"
+    },
+    "showcase/retro-print-poster": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "retro-print-poster",
+      "file": "studio/compositions/showcase/retro-print-poster/index.html"
+    },
+    "showcase/title-card": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "title-card",
+      "file": "studio/compositions/showcase/title-card/index.html"
+    },
+    "showcase/ugc-caption-ad": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "ugc-caption-ad",
+      "file": "studio/compositions/showcase/ugc-caption-ad/index.html"
+    },
+    "showcase/ugc-pov": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "ugc-pov",
+      "file": "studio/compositions/showcase/ugc-pov/index.html"
+    },
+    "showcase/ugc-slomo": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "ugc-slomo",
+      "file": "studio/compositions/showcase/ugc-slomo/index.html"
+    },
+    "showcase/whiteboard-marker": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "whiteboard-marker",
+      "file": "studio/compositions/showcase/whiteboard-marker/index.html"
     }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "title": "Quote card",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A rule draws across, the quote reveals line by line, and the attribution follows.",
+  "prompt": "A 5s quote card on a black canvas. An accent rule draws across (0.0-0.6s). A two-line quote mask-reveals line by line (0.5-1.6s). The attribution fades up beneath it (1.9-2.4s). Hold, then exit. One accent, generous margins, no decoration."
+}

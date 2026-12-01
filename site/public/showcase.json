@@ -1,0 +1,3109 @@
+{
+  "generated": "site/scripts/sync-showcase.mjs",
+  "note": "The films the house has rendered, and the style recipes it has vendored. A recipe is not a film: the page says which is which.",
+  "counts": {
+    "items": 23,
+    "styles": 104,
+    "rendered": 11
+  },
+  "families": [
+    {
+      "id": "motion-graphics",
+      "title": "Motion graphics"
+    },
+    {
+      "id": "ugc",
+      "title": "UGC"
+    },
+    {
+      "id": "meta-ads",
+      "title": "Meta ads"
+    },
+    {
+      "id": "google-ads",
+      "title": "Google ads"
+    }
+  ],
+  "items": [
+    {
+      "id": "bold-type-poster",
+      "title": "Bold Type Poster",
+      "family": "motion-graphics",
+      "description": "One word at poster scale, an accent ring cutting through it, then a line of copy and the film's own measurements.",
+      "prompt": "A 5s bold type poster on a black canvas. The word \"CODE\" sets at poster scale and an accent ring draws over it (0.0-0.8s). A rule draws under it, then the line \"Every film here is built from one file.\" mask-reveals (0.6-1.4s). The film's own measurements land as a value line (1.5-2.2s). Hold, then exit. The accent is a ring and a rule, never a panel.",
+      "role": "typography",
+      "duration": "5:00",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1350,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/bold-type-poster.mp4",
+      "poster": "/showcase/bold-type-poster.jpg"
+    },
+    {
+      "id": "cinematic-logo",
+      "title": "Cinematic Logo",
+      "family": "motion-graphics",
+      "description": "Light is already in frame at the first frame: rays and dust, a mark drawn in light, then the wordmark resolving.",
+      "prompt": "A 7s cinematic logo on a black canvas. Open with light already in frame — rays and dust visible from frame one (0.0s). The mark's outline is drawn in light over 1.2-1.8s, then filled with metal in 0.6s as the outline fades. One lens streak fires as the fill lands. The wordmark resolves letter by letter from blur (120 ms stagger) and the tagline follows 1s later. The camera eases from 110% to 100% across the whole shot and the final lock-up holds at least 2s.",
+      "role": "typography",
+      "duration": "7:00",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/cinematic-logo.mp4",
+      "poster": "/showcase/cinematic-logo.jpg"
+    },
+    {
+      "id": "coral-title-cards",
+      "title": "Coral Title Cards",
+      "family": "motion-graphics",
+      "description": "A coral title card sets the line, the app scene shows the real screen, the logo card lands, and three phones fan in.",
+      "prompt": "An 11s app launch in 9:16. A coral title card raises the line \"Brew it the same way.\" one word at a time (0.05-0.8s) and holds. Hard cut to the app scene: the phone rises, the heading sets with one word in the accent (1.75-2.6s), and the brew timer screen assembles (2.1-2.9s). A tap ripples on the button and the screen changes to Done (3.3-3.9s). The coral logo card slides up over the app scene with the mark, the app name and the store line (4.6-7.1s). It slides away and three phones fan in with the caption above (7.65s). The title card is the recipe's own coral; the house accent stays on the key word, the check and the ripple.",
+      "role": "typography",
+      "duration": "11:00",
+      "durationSeconds": 11,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/coral-title-cards.mp4",
+      "poster": "/showcase/coral-title-cards.jpg"
+    },
+    {
+      "id": "data-story",
+      "title": "Data story",
+      "family": "motion-graphics",
+      "description": "Three bars grow to their values, and the number on top counts up with each one.",
+      "prompt": "A 6.5s data story on a black canvas. One headline mask-reveals (0.0-0.5s). The axis draws in (0.4-0.9s). Three bars grow to their values in turn, and the number on each counts up with it (1.0-3.2s, 0.35s stagger). A closing line fades up under a drawn accent rule (3.6-4.3s). Hold, then exit. One accent, tabular figures.",
+      "role": "data",
+      "duration": "6:30",
+      "durationSeconds": 6.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/data-story.mp4",
+      "poster": "/showcase/data-story.jpg"
+    },
+    {
+      "id": "editorial-poster",
+      "title": "Editorial Poster",
+      "family": "motion-graphics",
+      "description": "A magazine spread: a serif word takes the page, the issue marker and rules hold the grid, and a drawn mark closes it.",
+      "prompt": "An 8.5s editorial poster on paper. The issue marker sets at the top right and a hairline rule draws across the page. The word \"Slow\" mask-reveals in a large serif (0.0-1.0s) with its standfirst and a rule beneath, then the page turns to \"Steady\" with its own standfirst (4.7-6.0s). A small drawn mark and the house line close the spread. One accent, used only for the small rules.",
+      "role": "typography",
+      "duration": "8:30",
+      "durationSeconds": 8.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/editorial-poster.mp4",
+      "poster": "/showcase/editorial-poster.jpg"
+    },
+    {
+      "id": "explainer-ui",
+      "title": "Explainer",
+      "family": "motion-graphics",
+      "description": "A screen assembles piece by piece, then a callout draws to the one element that matters.",
+      "prompt": "A 7s explainer on a black canvas. A product screen drawn from shapes assembles: the frame strokes in (0.0-0.7s), the title bar fills (0.6-1.0s), rows fade up in sequence (1.1-2.3s), the chart well's bars grow (2.4-3.4s). A callout line draws to its target and the callout text fades up (3.6-4.4s). The button presses once (4.8s). Hold, then exit. One accent.",
+      "role": "ui-entrance",
+      "duration": "7:00",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/explainer-ui.mp4",
+      "poster": "/showcase/explainer-ui.jpg"
+    },
+    {
+      "id": "flat-lay-product",
+      "title": "Flat Lay Product",
+      "family": "motion-graphics",
+      "description": "A top-down field of drawn parts: the kit assembles piece by piece, and each piece takes a number and a name.",
+      "prompt": "A 7s flat-lay product film on paper. The title \"ACME brew kit\" sets at the top left with an accent rule under it (0.0-0.6s). Drawn parts — coffee bag, grinder, filter box — arrive one at a time (0.6-2.9s), each with a number and a name. \"Price on request\" sets last (3.4-4.1s). Hold, then exit. Everything is drawn from shapes: there is no photograph of a real product in this film.",
+      "role": "typography",
+      "duration": "7:00",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/flat-lay-product.mp4",
+      "poster": "/showcase/flat-lay-product.jpg"
+    },
+    {
+      "id": "google-display",
+      "title": "Google display",
+      "family": "google-ads",
+      "description": "A lockup, a headline, two lines of copy, and a button that fills and settles.",
+      "prompt": "A 4s Google display ad, 1200x1200. A small logo lockup fades up (0.0-0.6s). The headline mask-reveals (0.5-1.1s). Two short lines of copy fade up (1.2-1.9s). The CTA button fills and settles (2.0-2.6s). Hold, then exit. One accent, legible at small sizes.",
+      "role": "ad",
+      "duration": "4:00",
+      "durationSeconds": 4,
+      "format": {
+        "width": 1200,
+        "height": 1200,
+        "aspect": "1:1"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/google-display.mp4",
+      "poster": "/showcase/google-display.jpg"
+    },
+    {
+      "id": "isometric-card-flight",
+      "title": "Isometric Card Flight",
+      "family": "motion-graphics",
+      "description": "Cards fly in on a perspective stack and settle into one, and the last card carries the product name.",
+      "prompt": "A 7.4s isometric card flight on a black canvas. Cards fly in from off-frame on a perspective stack, each landing with a short settle (0.0-4.3s), and the stack resolves to a single card carrying \"ACME notes\" with its standfirst and an accent rule (4.8-5.6s). Hold, then exit. Every card is a drawn shape; no photograph is used.",
+      "role": "typography",
+      "duration": "7:24",
+      "durationSeconds": 7.4,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/isometric-card-flight.mp4",
+      "poster": "/showcase/isometric-card-flight.jpg"
+    },
+    {
+      "id": "liquid-blob",
+      "title": "Liquid Blob",
+      "family": "motion-graphics",
+      "description": "A shape swells and drifts, splits into three, and resolves into the product card it was hiding.",
+      "prompt": "A 7.4s liquid blob film on paper. A soft blob swells and drifts across the field (0.0-2.5s) under the line \"Shapes that move\", splits into three (2.5-3.5s), and the field turns dark as the blob resolves into the product card \"ACME planner\" with its standfirst (3.2-5.5s). Hold, then exit. The blob is drawn from shapes, not a 3D render.",
+      "role": "typography",
+      "duration": "7:24",
+      "durationSeconds": 7.4,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/liquid-blob.mp4",
+      "poster": "/showcase/liquid-blob.jpg"
+    },
+    {
+      "id": "manifesto",
+      "title": "Manifesto",
+      "family": "motion-graphics",
+      "description": "One statement at a time: each arrives, and the one before it steps back.",
+      "prompt": "A 5.5s manifesto on a black canvas. Three short statements, one at a time. Each mask-reveals in turn and the previous one shrinks and fades as the next arrives (0.0s, 1.6s, 3.2s). An accent rule grows behind the current line. Hold, then exit. One accent, no decoration.",
+      "role": "typography",
+      "duration": "5:30",
+      "durationSeconds": 5.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/manifesto.mp4",
+      "poster": "/showcase/manifesto.jpg"
+    },
+    {
+      "id": "meta-ad-square",
+      "title": "Meta ad, square",
+      "family": "meta-ads",
+      "description": "The product wipes in, the headline reveals, the copy fades up, the button fills.",
+      "prompt": "A 5s Meta feed ad, 1:1. The product shape enters with a wipe (0.0-0.8s). The headline mask-reveals (0.7-1.3s). Two lines of copy fade up (1.5-2.3s). The CTA pill fills (2.6-3.2s). Hold, then exit. One accent, room for the copy to breathe.",
+      "role": "ad",
+      "duration": "5:00",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1080,
+        "aspect": "1:1"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/meta-ad-square.mp4",
+      "poster": "/showcase/meta-ad-square.jpg"
+    },
+    {
+      "id": "meta-ad-vertical",
+      "title": "Meta ad, vertical",
+      "family": "meta-ads",
+      "description": "The hook slams in, the product rises, the price reveals, and the button fills.",
+      "prompt": "A 6s Meta ad, 9:16. The hook \"Slow mornings, delivered\" slams in with a short shake settle (0.0-0.5s). The product block for \"ACME coffee\" rises (0.6-1.4s). The price line mask-reveals (1.8-2.4s). The CTA pill draws its outline then fills (2.8-3.6s). Hold, then exit. One accent, no clutter.",
+      "role": "ad",
+      "duration": "6:00",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/meta-ad-vertical.mp4",
+      "poster": "/showcase/meta-ad-vertical.jpg"
+    },
+    {
+      "id": "monochrome-magazine",
+      "title": "Monochrome Magazine",
+      "family": "motion-graphics",
+      "description": "A black-and-white magazine cover where the one live word is the accent, and everything else stays out of the way.",
+      "prompt": "A 7.8s monochrome magazine cover. The masthead sets at the top left with the issue marker and folio at the top right, separated by a hairline. The word \"KEYWORD\" sets enormous in the accent (0.0-1.0s), with \"Words as picture\" and the standfirst beneath it. The accent appears once, on the active word. Hold, then exit.",
+      "role": "typography",
+      "duration": "7:48",
+      "durationSeconds": 7.8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/monochrome-magazine.mp4",
+      "poster": "/showcase/monochrome-magazine.jpg"
+    },
+    {
+      "id": "paper-collage-explainer",
+      "title": "Paper Collage Explainer",
+      "family": "motion-graphics",
+      "description": "Cut-paper shapes land on a paper field one layer at a time, until the stack is the whole point.",
+      "prompt": "An 8s paper collage explainer on paper. A cut-paper label \"PIECES ON THE BEAT\" and an accent strip land first (0.0-0.7s). Cut shapes then arrive one layer at a time — a disc, an arch, a wave, a halftone square (0.7-3.3s) — and the headline turns to \"EVERY LAYER SEPARATE\" (4.1-4.7s). The stack is complete and held (5.5-7.4s). Every shape is cut from flat colour; nothing is photographed.",
+      "role": "typography",
+      "duration": "8:00",
+      "durationSeconds": 8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/paper-collage-explainer.mp4",
+      "poster": "/showcase/paper-collage-explainer.jpg"
+    },
+    {
+      "id": "product-reveal",
+      "title": "Product reveal",
+      "family": "motion-graphics",
+      "description": "A panel wipes open to the product, the block settles, and each attribute arrives with its own tick.",
+      "prompt": "A 6s product reveal on a black canvas. A masked panel wipes open to reveal the product block \"ACME coffee\" (0.0-0.8s). The block settles with a short scale settle (0.6-1.1s). Three attribute labels arrive in turn, each with a small accent tick (1.4s, 2.0s, 2.6s). The descriptor \"Slow mornings, delivered\" draws in as a mask reveal (3.2-3.9s). Hold, then exit (5.4-6.0s). One accent, no decoration.",
+      "role": "product",
+      "duration": "6:00",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/product-reveal.mp4",
+      "poster": "/showcase/product-reveal.jpg"
+    },
+    {
+      "id": "quote-card",
+      "title": "Quote card",
+      "family": "motion-graphics",
+      "description": "A rule draws across, the quote reveals line by line, and the attribution follows.",
+      "prompt": "A 5s quote card on a black canvas. An accent rule draws across (0.0-0.6s). A two-line quote mask-reveals line by line (0.5-1.6s). The attribution fades up beneath it (1.9-2.4s). Hold, then exit. One accent, generous margins, no decoration.",
+      "role": "typography",
+      "duration": "5:00",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/quote-card.mp4",
+      "poster": "/showcase/quote-card.jpg"
+    },
+    {
+      "id": "retro-print-poster",
+      "title": "Retro Print Poster",
+      "family": "motion-graphics",
+      "description": "A two-colour riso poster: a halftone field, a black sun, orange rays, and a misregistration ghost under the type.",
+      "prompt": "A 5.5s retro print poster on paper. A halftone dot field grows toward the centre (0.0-1.2s) and a black sun rises with accent rays around it (0.6-2.0s). The words \"PRINT\" and \"RUN\" set large with a misregistration ghost (1.2-2.6s), and a date label sets at the bottom (2.8-3.4s). Hold, then exit. The halftone is ink, not the accent: a riso print is black plus one spot colour, and the spot colour stays on the rays and the ghost.",
+      "role": "typography",
+      "duration": "6:00",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1620,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/retro-print-poster.mp4",
+      "poster": "/showcase/retro-print-poster.jpg"
+    },
+    {
+      "id": "title-card",
+      "title": "Title card",
+      "family": "motion-graphics",
+      "description": "A headline mask-reveals from the baseline, an accent rule draws under it, and the card lifts away.",
+      "prompt": "A 5s title card on a black canvas. The headline \"Make the film\" mask-reveals from the baseline (0.0-0.5s). An accent rule draws left to right beneath it (0.35-0.75s). The sub-line \"A launch title, built from code\" fades up (0.7-1.1s). Hold, then the whole card lifts and fades (4.2-5.0s). One accent, hairline rules, no decoration.",
+      "role": "opening",
+      "duration": "5:00",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/title-card.mp4",
+      "poster": "/showcase/title-card.jpg"
+    },
+    {
+      "id": "ugc-caption-ad",
+      "title": "Caption ad",
+      "family": "ugc",
+      "description": "Big captions type on word by word, with the hook landing in the first second.",
+      "prompt": "A 6s UGC-style caption ad, 9:16. Burned-in captions, one word highlighted in the accent. Caption one \"I was tired of bad coffee\" types on word by word (0.0-1.2s). A hard cut on the beat (1.2s). Caption two \"so I made a better one\" (1.3-2.6s). A cut (2.6s). Caption three \"ACME coffee\" (2.7-4.0s). A product pack shape drops in (3.4-4.2s). Hold, then exit. Code-drawn, no real person in frame.",
+      "role": "ugc",
+      "duration": "6:00",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/ugc-caption-ad.mp4",
+      "poster": "/showcase/ugc-caption-ad.jpg"
+    },
+    {
+      "id": "ugc-pov",
+      "title": "POV caption ad",
+      "family": "ugc",
+      "description": "A POV caption lands, the frame pulses in, and the caption names the product.",
+      "prompt": "A 5.5s UGC-style POV caption ad, 9:16. Caption in, big, one word highlighted in the accent: \"POV: you finally found coffee that tastes like coffee\" (0.0-1.4s). A quick zoom scale pulse on the product (1.5-2.0s). The second caption replaces it, \"ACME coffee\" (2.1-3.2s). A third line fades up small (3.4-4.0s). Hold, then exit. Code-drawn, no real footage.",
+      "role": "ugc",
+      "duration": "5:30",
+      "durationSeconds": 5.5,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/ugc-pov.mp4",
+      "poster": "/showcase/ugc-pov.jpg"
+    },
+    {
+      "id": "ugc-slomo",
+      "title": "Slow-motion moment",
+      "family": "ugc",
+      "description": "A soft focus pull, then the product scales up in slow motion while a value counts.",
+      "prompt": "A 5s UGC-style slow-motion product moment, 9:16. A soft radial focus pull (0.0-1.0s) as the caption \"wait for it\" lands (0.3-1.0s). The product shape scales up in slow motion with the accent rule tracking its edge (1.2-3.0s). A value line counts up (2.4-3.2s). The caption clears. Hold, then exit. Code-drawn, no real footage.",
+      "role": "ugc",
+      "duration": "5:00",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/ugc-slomo.mp4",
+      "poster": "/showcase/ugc-slomo.jpg"
+    },
+    {
+      "id": "whiteboard-marker",
+      "title": "Whiteboard Marker",
+      "family": "motion-graphics",
+      "description": "A board, a marker, and three ideas that arrive in order and point at each other.",
+      "prompt": "A 6.8s whiteboard film on paper. The heading \"Three ideas, one board\" sets at the top left (0.0-0.5s). \"Ask first\" is written, a hand-drawn arrow points to \"Then build\", and a second arrow points to \"But keep it short\" set in the accent on a marker block (1.0-5.2s). Hold, then exit. The arrows are drawn as strokes, not clip art.",
+      "role": "typography",
+      "duration": "6:48",
+      "durationSeconds": 6.8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "stack": "hyperframes",
+      "src": "/showcase/whiteboard-marker.mp4",
+      "poster": "/showcase/whiteboard-marker.jpg"
+    }
+  ],
+  "styles": [
+    {
+      "id": "ad-script",
+      "name": "Ad Script",
+      "description": "Write a short product video script that plays like content rather than an ad: one angle, a concrete hook, the problem, on-screen proof, a payoff and one call to action, each beat mapped to a visual. Use before producing a product promo or creator-style ad.",
+      "useFor": "product promos, app launches and creator-style ads that need a script and shot plan before anything is made.",
+      "look": {
+        "script table": "Time · Beat · Line · Visual, one row per beat; active beat marked in coral `#FF6B4A`",
+        "preview": "A 9:16 or 16:9 frame per beat beside the table, matching the target format",
+        "captions": "Bold sans, white, one coloured keyword per line",
+        "tone": "Spoken first person or a viewer-facing line; plain words, no slogans"
+      },
+      "motion": [
+        "Hook in the first 1.5 s: a concrete outcome or a surprising, true line.",
+        "One beat every 2–5 s: hook, problem, proof, payoff, call to action.",
+        "Proof is shown on screen (a demo, a before/after, a real screen), not just said.",
+        "The call to action fills the last 2–3 s and asks for one thing."
+      ],
+      "avoid": [
+        "Invented prices, numbers, guarantees, reviews or endorsements; feature lists in place of benefits; more than one call to action; visuals the user cannot actually make; naming competitors."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-ad-script/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "adaptive-layout",
+      "name": "Adaptive Layout",
+      "description": "Make a product promo where one set of selling points re-flows between desktop, tablet and phone layouts on a dark grid, after a stretched-type opener. Use for design systems, responsive tools, multi-platform apps and any product that promises to fit every screen.",
+      "useFor": "responsive tools, design systems and multi-platform apps.",
+      "look": {
+        "background": "Deep navy `#0D1330` with a faint 40 px blueprint grid in sky blue at 6% opacity",
+        "accent": "Sky `#5CC8FF` for the lead card and highlights, amber `#FFB547` for icon tiles; everything else white or `#1B2556`",
+        "type": "One heavy grotesk (800 weight), 120–140 px for the opener, 34–54 px card titles, 19–22 px card lines",
+        "frame": "A thin rounded outline (2 px sky at 55%) that stands for the device; radius grows as the frame narrows (28 → 44 px)",
+        "cards": "Three cards with the same title, line and small visual in every layout; the first card is the filled lead card"
+      },
+      "motion": [
+        "Opener: the headline snaps out of a light streak (scaleX 2.4 → 1, scaleY 0.08 → 1, 550 ms, expo-out).",
+        "Layout changes are a single 700 ms power3-in-out move of the frame and all cards together, cards staggered by 50 ms. Never cut between layouts.",
+        "Each layout holds 1.2–1.6 s with a short side label (Desktop / Tablet / Phone) fading in after the move settles.",
+        "Close by collapsing the cards into the logo mark (500 ms), logo and tagline pop in with a small overshoot."
+      ],
+      "avoid": [
+        "Changing the wording between layouts, more than three cards, text that reflows mid-move into overlap, decorative device mockups that hide the cards, invented platform support."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-adaptive-layout/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "ai-assistant-tour",
+      "name": "AI Assistant Tour",
+      "description": "Make an AI assistant feature tour: orb intro, a prompt that types a real request, a tilted answer card that streams in, and quick result actions. Use for chatbot, copilot and AI feature launches.",
+      "useFor": "launching an AI assistant, copilot or chat feature step by step.",
+      "look": {
+        "background": "Soft pastel gradient, blue `#EEF4FF` → lilac `#F6F0FF` → pink `#FDEFFA`, with faint concentric rings",
+        "mark": "A glossy orb with a conic gradient of blue `#3E8BFF`, violet `#7B5CFF` and pink `#F27AD4`; small rotated-square sparkles",
+        "prompt box": "Large white rounded field (radius 36 px) with a violet outline, mode chips and a dark send button",
+        "answer card": "White card, radius 28 px, a gradient user bubble at the top right, short structured lines with tinted labels",
+        "type": "Clean neo-grotesk; 80–90 px for the wordmark, 40–46 px typed prompt, 24–26 px answer text"
+      },
+      "motion": [
+        "Orb spins in (700 ms, back-out) next to the wordmark; sparkles rotate slowly throughout.",
+        "Prompt box rises, placeholder swaps to typed text at a natural pace (about 18 characters per second) with a blinking caret.",
+        "Cursor clicks send; the answer card tilts up from 28° (600 ms) and lines appear one by one, 300 ms apart.",
+        "Feature beats such as edit, save or voice get one screen each with a cursor hover that reveals the actions."
+      ],
+      "avoid": [
+        "Answers the product cannot give, wall-of-text responses, unreadably fast typing, more than five feature beats in 30 s."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-ai-assistant-tour/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "archive-collage",
+      "name": "Archive Collage",
+      "description": "Make a retro biography explainer from paper-puppet cutouts, archive photos, op-art backdrops, big condensed numbers and taped notes on blueprint paper. Use for a person's life story, a founder story or a company history.",
+      "useFor": "biographies, founder and inventor stories, company milestones and \"how it started\" explainers.",
+      "look": {
+        "paper": "Cream `#EEE6D3`, navy blueprint `#1C3550` with a faint 40 px grid, torn edges between scenes",
+        "accents": "Mid blue `#2F6FA3` for op-art rings, mustard `#E3B23C` for result words, stamp red `#C8423A` for dates",
+        "subject": "Photo cutout or paper puppet with a thick white sticker outline and a soft shadow",
+        "type": "Condensed poster face for numbers and results (150–300 px); small tracked monospace for captions and file labels",
+        "props": "Taped note cards, ribbons, stamps and line-drawn schematics of the subject's work"
+      },
+      "motion": [
+        "Count meaningful numbers up beat by beat (one step every 0.6–0.8 s) with a short overshoot.",
+        "Change scene with a torn-paper sheet passing through in 0.8–1 s.",
+        "Draw schematics along their lines in 0.6 s per part; note cards drop in with 0.4 s back-ease.",
+        "Let the subject's object travel (a path, a launch, a delivery) to carry the story into the result word."
+      ],
+      "avoid": [
+        "Unsourced years or numbers, name-and-date lists with no cause and effect, generated images passed off as historical photos."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-archive-collage/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "article-illustrations",
+      "name": "Article Illustrations",
+      "description": "Turn the key ideas of an article into hand-drawn line-illustration cards with a small mascot and handwritten captions. Use for blog posts, newsletters and method write-ups that need a short visual summary.",
+      "useFor": "blog posts, newsletters and method articles where 2–5 ideas need one picture each.",
+      "look": {
+        "card": "White 16:9 card on a warm grey desk `#E9E6DF`, 14 px radius, soft shadow; one idea per card",
+        "line": "Black `#1E1E1E` 5 px round strokes with a slight hand-drawn wobble; few fills",
+        "accent": "At most two accents per card: orange-red `#E4572E`, blue `#2F6DB5`, light blue fill `#CFE3F7`",
+        "mascot": "A round outlined character with dot eyes and an orange scarf, doing the idea, not watching it",
+        "type": "Handwritten captions (Caveat) 42–54 px; a small spaced sans header with the article title and figure count"
+      },
+      "motion": [
+        "Draw the main line in 0.8–1.3 s, then let the mascot act it out (climb, push, carry) over 2–3 s.",
+        "Write captions left to right in 0.8–0.9 s; the second caption arrives once the action makes the point.",
+        "Slide cards like a carousel: out left and in from the right over 500 ms, slightly rotated.",
+        "Small payoffs (a flag, a growing shape) pop with a 400 ms overshoot."
+      ],
+      "avoid": [
+        "Infographic clutter, stock icons, more than one sentence of caption, numbers not in the article (or computed and stated plainly, like 1.01^365 ≈ 38), copying another illustrator's character."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-article-illustrations/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "aurora-gradient",
+      "name": "Aurora Gradient",
+      "description": "Make a SaaS hero film on a dark ground with slow, glowing aurora blobs, a short headline and a product dashboard that tilts into view. Use for app and dashboard launches that want a premium landing-page feel.",
+      "useFor": "SaaS launches, dashboard or analytics products, feature announcements and the first 10 s of a product page video.",
+      "look": {
+        "background": "Deep plum-black `#0B0610`",
+        "aurora": "2–3 large blurred blobs (blur 80–140 px): magenta `#E8459A`, amber `#FFB547`, optional violet `#7A4DFF`",
+        "type": "Clean geometric sans, 600 weight, 80–110 px white headline, max 5 words, subtle soft shadow",
+        "ui": "Real product dashboard on a white rounded card (radius 16–20 px), large soft shadow",
+        "logo": "Gradient app tile plus wordmark on a white rounded square or circle"
+      },
+      "motion": [
+        "Blobs drift slowly and continuously (one loop per 6–10 s), never pausing; they are the only always-moving layer.",
+        "Headline arrives word by word: fade up 24 px with blur clearing, 350 ms each, 120 ms apart.",
+        "Logo tile grows from a dot into a rounded square or circle in 500 ms, then shrinks away.",
+        "Dashboard enters as a 3D tilted card (rotateY 30–40°) that turns flat over 900 ms with a soft settle.",
+        "One cursor click (150 ms press) closes the film."
+      ],
+      "avoid": [
+        "Fast blob motion, more than three blob colours, invented metrics in the UI, text over the brightest blob without contrast, generic stock UI."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-aurora-gradient/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "before-after",
+      "name": "Before and After",
+      "description": "Make a before-and-after product video: show the problem, the product being used, then the visible result with a split wipe and clear labels. Use for cleaning, beauty, haircare, tools and fix-it products.",
+      "useFor": "products whose value is a visible change — stains removed, frizz calmed, scratches filled, rooms tidied.",
+      "look": {
+        "frames": "Same subject, same angle, same light for before and after; vertical or horizontal split",
+        "labels": "Small caps pills: `BEFORE` in slate `#5B6573`, `AFTER` in fresh green `#18B26B`, white text",
+        "divider": "4 px white line with a round handle, soft shadow",
+        "product": "A clean product shot between the two halves or in the corner, 20–30% of the frame",
+        "type": "One plain bold sans for a 3–6 word result line"
+      },
+      "motion": [
+        "Hold the before for 1–1.5 s so the problem is clear.",
+        "Show the product in use for 1.5–2.5 s (pour, spray, brush, wipe).",
+        "The divider wipes across in 900–1200 ms, revealing the after; a short sparkle or tick marks the end.",
+        "End on the after with the product and the result line, held 1.5 s."
+      ],
+      "avoid": [
+        "Changing angle, light or subject between before and after, exaggerated results, invented time claims, beauty filters on the after only."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-before-after/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "bilingual-captions",
+      "name": "Bilingual Captions",
+      "description": "Add two-line bilingual captions to a talking video: the spoken line on top, its translation underneath, timed and styled as one readable pair. Use for interviews, tutorials and talks published to two language audiences.",
+      "useFor": "interviews, tutorials, lessons and creator talks that need the original words and a translation on screen together.",
+      "look": {
+        "caption box": "Dark panel `rgba(14,18,16,.66)`, 16 px radius, centred in the bottom 15% safe area",
+        "original line": "Bold sans, white `#FFFFFF`, the word being spoken in `#FFD45C`",
+        "translation": "Same width, about 70% of the original size, light italic serif or the same sans in `#D9E6DC`",
+        "layout": "One line per language, about 42 characters each; use a font that covers both scripts"
+      },
+      "motion": [
+        "The pair cuts in on the first word of the phrase; no fade longer than 150 ms.",
+        "Word highlight on the original line follows the measured word timing, not an even spread.",
+        "The translation fades up 120–250 ms after the original, so the eye reads top line first.",
+        "Swap pairs on phrase boundaries with a 2–3 frame gap; clear the caption during silences over 1 s."
+      ],
+      "avoid": [
+        "Translating names or terms the glossary keeps; three-line captions; a translation that outlives its phrase; captions over the mouth."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-bilingual-captions/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "bold-type-poster",
+      "name": "Bold Type Poster",
+      "description": "Make a promotion poster built on one oversized word or number with the product overlapping it, plus a matching 3–6 second animated version. Use for launches, offers and benefit highlights.",
+      "useFor": "promotions, launches and benefit highlights, delivered as a still poster plus a 3–6 s animated version.",
+      "look": {
+        "type": "One oversized word or number filling 50–70% of the frame (condensed sans, heavy weight); one supporting line; small details",
+        "product": "One product photo or cutout overlapping the big type to create depth",
+        "colour": "Two flat colours plus black or white; the user's brand colours when supplied",
+        "hierarchy": "Big word → product → one line → small print. Nothing else"
+      },
+      "motion": [],
+      "avoid": [
+        "More than three type sizes, discount numbers or claims the user did not provide, text over the product's key detail."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-bold-type-poster/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/bold-type-poster.mp4",
+      "poster": "/showcase/bold-type-poster.jpg"
+    },
+    {
+      "id": "brandkit",
+      "name": "Prepare a Brandkit for motion",
+      "description": "",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-brandkit/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "bubble-field",
+      "name": "Bubble Field",
+      "description": "Make a playful brand promo on a full field of bobbing gradient bubbles that clear for heavy serif headlines, with one hero bubble that rolls across the type and floods the screen for the brand word. Use for consumer apps, audio and wellness products, and launches that want a bold, friendly opener.",
+      "useFor": "consumer, audio and wellness brands; teasers ending on one brand word.",
+      "look": {
+        "background": "Cool light grey `#E9EDF3`",
+        "bubbles": "Circles with a diagonal gradient pink `#FF4F7B` → violet `#9B5CFF` → cyan `#3ED6E8`; sizes 90–180 px; small ±20° hue variation between bubbles",
+        "type": "A heavy display serif, 150–250 px, navy `#14213D`; one supporting sans line at 34–40 px",
+        "hero bubble": "One 280–320 px bubble with a soft violet shadow; it is the only object that crosses the text",
+        "end": "Full-bleed version of the bubble gradient with the brand word in white"
+      },
+      "motion": [
+        "Fill the frame within 0.6 s: bubbles pop in (450 ms, back-out), then bob 10–12 px and pulse 4%.",
+        "Clear the field at about 2 s: bubbles push outward and fade in 700 ms while the hero bubble pops in at centre.",
+        "Headline lines rise 40 px in 500 ms; the hero bubble rolls across them in 1–1.5 s arcs, covering a few letters at a time.",
+        "The hero bubble scales up to flood the screen (700 ms); the brand word lands with a small overshoot."
+      ],
+      "avoid": [
+        "Flat single-colour bubbles, more than one bubble crossing text, thin serif weights that break at small sizes, letting the bubble cover the whole headline at once, copy the brand does not use."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-bubble-field/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "caption-styling",
+      "name": "Caption Styling",
+      "description": "Restyle the word-timed captions on a talking video and let the user compare a few looks, such as clean sentence captions, bold pop words or a marker box on key words. Use when a talking video needs captions or a new caption look.",
+      "useFor": "talking-head clips, podcasts and tutorials that need readable or more energetic captions.",
+      "look": {
+        "clean": "Sentence case, Inter 600 at about 40 px, white with a soft shadow; spoken words full, upcoming ones at 30%",
+        "pop": "Uppercase condensed (e.g. Anton) at 70–80 px, black outline, two or three words at a time, active word `#FFE14D`",
+        "marker": "Poppins 800 at about 56 px, two words at a time, key word on a `#FF6B4A` box",
+        "position": "Lower third over the chest, clear of face, mouth and platform UI",
+        "picker": "A small panel with one live sample per style so the user can choose"
+      },
+      "motion": [
+        "Time every word from the transcript; a word appears on its first frame of speech.",
+        "Pop: the active word scales from 70% to 100% with a short overshoot (about 180 ms).",
+        "Marker: the box wipes left to right behind the key word in about 200 ms.",
+        "Change chunks on phrase boundaries, never mid-phrase."
+      ],
+      "avoid": [
+        "Captions that paraphrase the speech, more than one emphasis colour, captions over the face, chunks longer than the line width."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-caption-styling/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "card-carousel",
+      "name": "Card Carousel",
+      "description": "Slide a row of bright benefit cards sideways like a carousel, each card one colour, one icon or object and two or three words. Use for product promos that list features, plans or use cases.",
+      "useFor": "feature round-ups, plan comparisons and \"what you can do\" promos with 4–8 short points.",
+      "look": {
+        "background": "Near-black `#0B0D14` stage",
+        "cards": "Portrait cards 3:4, radius 20 px, solid colours that rotate: tangerine `#F2643A`, violet `#5B4BF0`, mint `#1FA67A`, magenta `#E0459B`",
+        "type": "White bold sans, 2–4 words per card, set large; a small brand mark in one corner",
+        "object": "One glossy illustrated object or icon per card, centred, with soft highlight"
+      },
+      "motion": [
+        "The row glides left continuously at a steady speed (one card width per 0.8–1.2 s) with gentle ease at start and end.",
+        "The card crossing centre scales to 1.08 and lifts its shadow; others stay at 0.94.",
+        "Each card's object turns or bobs slightly (≤8°) while centred.",
+        "Words on the centre card stagger in by word, 80 ms apart.",
+        "End: the row slows, the centre card expands to the end card with logo and tagline in 500 ms."
+      ],
+      "avoid": [
+        "Paragraphs on cards, jittery speed changes, more than four card colours, cards that repeat within one screen width."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-card-carousel/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "cards-and-text",
+      "name": "Cards And Text",
+      "description": "Make a two-colour product promo that alternates bold short lines with stacks of duotone photo cards: cards fan in, gather, frame a big number, then line up under the closing line. Use for app launches, offers and feature lists that have a few strong images.",
+      "useFor": "launches, offers and feature lists backed by 3–5 strong images.",
+      "look": {
+        "palette": "Two tones only: deep maroon `#4B1430` and blush `#F4E4E1`, plus mid tone `#B07A89`; one orange accent `#FF8A3D` for numbers and check badges",
+        "cards": "Portrait cards 3:4, 24 px radius, deep soft shadow; every image converted to the two-tone duotone; light halftone or stripe texture allowed",
+        "type": "One tight grotesk, 800 weight, 78–110 px, letter spacing -0.04 em; numbers 200 px in the accent colour",
+        "layout": "Text on one side, cards on the other; never text on top of a card",
+        "background": "Maroon to start, blush after a circular wipe; text colour flips with it"
+      },
+      "motion": [
+        "Cards slide in tilted ±10–16° (600 ms, 150 ms stagger); words rise in 120–140 ms apart.",
+        "Change scene with a circular wipe (700 ms) while the cards regroup in the same move.",
+        "For a number, push cards to the corners and count up over ~1 s, ending with one pulse.",
+        "Close with the cards in a single row under the final line, slight alternating tilt; hold at least 1.5 s."
+      ],
+      "avoid": [
+        "Full-colour photos next to duotone ones, more than four cards on screen, lines longer than five words, numbers the brief does not supply, text placed over card images."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-cards-and-text/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "chalk-blueprint",
+      "name": "Chalk Blueprint",
+      "description": "Sketch the product in thin chalk-white lines on a dark blue grid, then light the key parts in cyan and resolve to the logo. Use for developer tools, APIs and technical product promos.",
+      "useFor": "developer tools, APIs, infrastructure and planning apps where structure and precision are the story.",
+      "look": {
+        "background": "Deep blueprint `#13202E` with a faint chalk-dust texture and a 40 px grid at 8% white",
+        "lines": "1.5–2 px chalk white `#DCE6EF`, construction circles and diagonals, small node dots",
+        "accent": "Cyan `#3AA0F0` for the active path, node and the second half of the wordmark",
+        "type": "Thin geometric sans, light weight, wide tracking; short lines typed on beside the drawing"
+      },
+      "motion": [
+        "Lines draw on with stroke-dash animation, 400–900 ms per shape, construction lines first and the final shape last.",
+        "Nodes pop in (120 ms) where lines meet; one path at a time turns cyan to show flow.",
+        "The camera drifts slowly across a tiled pattern of the drawing (≤20 px/s) between beats.",
+        "Captions type on at 25–35 characters per second next to the shape they describe.",
+        "End: the drawing clears, the wordmark draws on, an underline extends, tagline types; hold 1.5 s."
+      ],
+      "avoid": [
+        "Filled shapes or gradients, more than one accent colour, drawing every UI detail, fast camera moves."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-chalk-blueprint/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "cinematic-logo",
+      "name": "Cinematic Logo",
+      "description": "Reveal a logo like a film studio ident: dark set, warm light rays, drifting dust, a metallic mark drawn in light and a slow camera pull. Use for channel intros, brand openers and premium launch stings.",
+      "useFor": "brand openers, channel intros, end idents and premium launch stings where the logo is the whole shot.",
+      "look": {
+        "set": "Near-black navy `#0A0B12` with a soft radial lift behind the mark; optional 2.39:1 letterbox bars",
+        "light": "Warm volumetric rays `#FFD696` at 15–20% opacity, one horizontal lens streak in cool `#AAD2FF`",
+        "mark": "The supplied logo as vector, filled with a brushed metal gradient (gold `#D9A75A` or steel `#C9D1D9`) and a soft glow",
+        "type": "Wordmark in a wide geometric sans, tracked 0.4em; tagline smaller, muted, tracked wider",
+        "texture": "40–80 dust motes at three depths, far ones blurred; light vignette"
+      },
+      "motion": [
+        "Open on light already in frame: rays and dust are visible from frame one, never a black start.",
+        "Draw the logo outline in light over 1.2–1.8 s, then fill with metal in 0.6 s while the outline fades.",
+        "Fire one lens streak and glint as the fill lands (300 ms in, 900 ms out), then sweep a highlight across the mark in 1.1 s.",
+        "Resolve the wordmark letter by letter from blur (120 ms stagger), add the tagline 1 s later.",
+        "The camera eases from 110% to 100% across the whole shot; hold the final lock-up at least 2 s."
+      ],
+      "avoid": [
+        "Redrawing or restyling the logo's shape, more than one streak or flare, spinning or flipping the mark in 3D, glow so strong the edges blur, text that the brand did not supply."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-cinematic-logo/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/cinematic-logo.mp4",
+      "poster": "/showcase/cinematic-logo.jpg"
+    },
+    {
+      "id": "clay-explainer",
+      "name": "Clay Explainer",
+      "description": "Tell a simple science or story idea with plasticine characters, soft studio light and stop-motion timing. Use for kids' lessons, science basics and friendly brand stories.",
+      "useFor": "children's lessons, everyday science and gentle brand stories with one or two characters.",
+      "look": {
+        "material": "Rounded plasticine shapes with lumpy edges, a top-left highlight and a grounded shadow",
+        "palette": "Mint sky `#A6D8CB`, grass `#7DB86A`, soil `#A9784F`, water `#3C8FD1`, sun `#F2A93B`, warm brown text `#5A2E1A`",
+        "characters": "Simple faces: two dot eyes, a curved mouth, pink cheeks; expressions change by swapping the mouth shape",
+        "type": "A rounded sans (Fredoka or similar) on clay plaques and a step chip"
+      },
+      "motion": [
+        "Animate on twos: hold each pose for 1/12 s and let the clay surface shift slightly between poses.",
+        "Grow and squash with overshoot: a character fills up over 2–3 s, then settles with a 5–8% bounce.",
+        "Show a process as repeating small actions: drops rise or fall in loops of 0.9–1.6 s, staggered 300–400 ms.",
+        "Change the step chip at each new idea with a quick 250 ms bump."
+      ],
+      "avoid": [
+        "Glossy plastic or 3D-render looks, realistic people, more than two characters talking at once, science claims the brief does not support."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-clay-explainer/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "color-pop-poster",
+      "name": "Color Pop Poster",
+      "description": "Animate a colour-pop promo poster: two high-contrast saturated colours, a huge headline that slams in, the product in the centre and callout arrows. Use for sales, drinks, snacks and launch promos that need to stop the scroll.",
+      "useFor": "promotions, flavour launches, seasonal offers and any product post that needs one loud message.",
+      "look": {
+        "colours": "Two clashing brights plus white, e.g. cobalt `#1D3FE0` and tangerine `#FF7A1A` on off-white `#F7F3EA`",
+        "headline": "Heavy rounded or grotesque sans, 2–3 words, 140–200 px at 720p, tight leading 0.9",
+        "product": "Centre-bottom, 50–65% of the frame height, slight shadow, rays or circles behind it",
+        "callouts": "Hand-drawn-style arrows with 2–3 word labels in the accent colour",
+        "footer": "Small offer line and call to action in caps"
+      },
+      "motion": [
+        "The headline slams in word by word, scale 1.3 → 1.0 in 180–250 ms with a short 2–4 px shake.",
+        "Background rays or rings spin slowly (20–30° over the shot) or pulse once on the beat.",
+        "The product pops up from the bottom with a 6% overshoot, 400 ms.",
+        "Callout arrows draw on in 300 ms each, then their labels type in; offer line lands last."
+      ],
+      "avoid": [
+        "More than two bright colours, headline longer than one line per word group, fake discounts, rays so busy the product disappears."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-color-pop-poster/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "content-cover",
+      "name": "Content Cover",
+      "description": "Read a video or article, pull its strongest line, and lay out a set of cover options in bold and safe styles, then pick and finish one. Use for video thumbnails, social covers and article headers.",
+      "useFor": "Video thumbnails, vertical social covers, podcast episode art and article headers made from the content itself.",
+      "look": {
+        "format": "3:4 vertical or 16:9 thumbnail, as the platform needs; show options side by side, the pick enlarged",
+        "bold set": "Yellow `#FFD43B` or red `#E8322B` ground, heavy condensed caps 3–5 words, a rotated sticker tag",
+        "safe set": "Off-white `#F4EFE6` or navy `#1C2340`, a serif or clean sans headline, one quiet accent",
+        "person": "A real frame of the creator, cut out, face large and unobstructed",
+        "proof": "Source panel showing the transcript line the title came from, highlighted in `#FFE24A`"
+      },
+      "motion": [
+        "Highlight the chosen transcript line in 0.6 s and pop 2–3 keywords as chips.",
+        "Generate four options, two bold and two safe, each popping in 350 ms apart.",
+        "Mark the pick with a check, fade the rest in 0.5 s, then scale the pick to fill the frame in 0.9 s.",
+        "Finish on the chosen cover held for 2 s with a label of its format."
+      ],
+      "avoid": [
+        "Titles the content does not deliver on, expressions the creator never made, more than six words, small text."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-content-cover/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "coral-title-cards",
+      "name": "Coral Title Cards",
+      "description": "Make an app launch video that alternates full-screen coral title cards with phone mockups of the real app. Use for mobile app launches and app store videos.",
+      "useFor": "mobile app launches where short title lines set up each app screen.",
+      "look": {
+        "title cards": "Full-frame coral `#FF6A48` (a second, slightly deeper `#FF5B37` for variety); deep brown-black text `#2A1712`",
+        "app scenes": "Peach background `#FFE6DC`; phone mockups with a dark frame, rounded 46 px, real app screens inside",
+        "type": "Rounded geometric sans, bold, 90–120 px on cards; 60–64 px headings beside the phone with the key word in coral",
+        "layout": "One phone left with a heading right, or three phones fanned with a caption above",
+        "logo": "A simple mark plus the app name on the final coral card, store line underneath"
+      },
+      "motion": [
+        "Title words rise in with a 70–90 ms stagger (400 ms each) and the card scales 4% slowly while held.",
+        "Hard cut between title cards; the last card slides up or sideways (500 ms, expo in-out) to reveal the app scene.",
+        "A tap ripple on a key button shows one real action, and the screen state changes (e.g. a check mark).",
+        "Phones fan in from left, centre and right 100 ms apart; the middle phone floats gently."
+      ],
+      "avoid": [
+        "Lorem ipsum in the mockups, more than two coral shades, title lines over seven words, store badges for stores the app is not in, invented ratings."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-coral-title-cards/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/coral-title-cards.mp4",
+      "poster": "/showcase/coral-title-cards.jpg"
+    },
+    {
+      "id": "corner-frames",
+      "name": "Corner Frames",
+      "description": "Make a clean tech promo where four corner brackets glide from target to target: headline, product card, key number, logo. Use for developer tools, analytics and other technical SaaS.",
+      "useFor": "technical promos that point at one thing at a time: a dashboard, a metric, the logo.",
+      "look": {
+        "background": "Deep navy `#0A1220` with a faint 40 px grid at 6% opacity",
+        "brackets": "Four L-shaped corners, 46 px arms, 4 px stroke, cyan `#5BE0E6`; a small mono label (`TARGET 01`, metric name) rides above the top-left corner",
+        "type": "Grotesk sans for headlines (700, 90–110 px); mono for labels and small data, tracked +12%",
+        "accent": "One signal colour, lime `#B8F25C`, used only for live states and the key change",
+        "product": "Dark UI card `#101C2E` with a 1 px border, chart line in the bracket colour"
+      },
+      "motion": [
+        "Brackets start at the screen corners and slide in to frame the first headline (700 ms, expo in-out), each corner 30 ms after the last.",
+        "Every new beat moves the same four brackets to the next target instead of cutting; the label text swaps halfway through the move.",
+        "Zoom the product card 1.2× toward the key metric while the brackets tighten around it; count the number to its value over ~1 s.",
+        "A soft scan line crosses the frame every few seconds; on the end card the corners flash the accent colour twice."
+      ],
+      "avoid": [
+        "Framing more than one thing at once, metrics without a source, brackets drifting off the target, glow effects everywhere, more than one accent colour."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-corner-frames/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "dark-premium-poster",
+      "name": "Dark Premium Poster",
+      "description": "Animate a dark premium product poster: near-black stage, one spotlight, slow reveal of the product with a light sweep and refined condensed type. Use for perfume, drinks, audio gear and launch teasers that should feel expensive.",
+      "useFor": "premium launches, limited editions and teasers for perfume, spirits, sparkling drinks, headphones and watches.",
+      "look": {
+        "stage": "Near-black `#0B0B0F` with a soft spotlight pool, `#2A2A33` at the centre; faint film grain at 4%",
+        "product": "Centre or slightly right, 55–70% of the frame height, rim light on one edge, reflection on a dark floor",
+        "accent": "One metal or brand tone only, e.g. warm gold `#C9A45C` or violet `#7B4DFF`",
+        "type": "Large condensed caps for the name, wide-tracked small caps (letter-spacing 0.25–0.35 em) for details",
+        "details": "Two or three thin spec lines in the corners, hairline rules at 30% white"
+      },
+      "motion": [
+        "Open in darkness; the spotlight fades up over 800–1200 ms to reveal the product.",
+        "A diagonal light sweep crosses the product once in 700–900 ms.",
+        "The product rises 10–20 px or rotates ≤8°, slow and eased (power2), never bouncy.",
+        "Name letters fade in with tracking tightening from 0.5 em to 0.3 em over 1 s; spec lines follow."
+      ],
+      "avoid": [
+        "Glows on every element, more than one accent colour, fast cuts, busy backgrounds, crushed blacks that hide the product edge."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-dark-premium-poster/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "design-remix",
+      "name": "Motion Design Remix",
+      "description": "",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0",
+      "source": "vendor/openmotion/style-skills/openmotion-design-remix/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "design-styles",
+      "name": "Design Styles",
+      "description": "Apply a named design style to a short video: pick one of 21 style cards",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-design-styles/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "doc-promo",
+      "name": "Doc Promo",
+      "description": "Tell a short documentary-style brand story: one real person, a specific moment, honest subtitles, a cut to the product doing its job, and a quiet end card. Use for app and service promos that show a moment instead of listing features.",
+      "useFor": "app, tool and service promos, customer stories and founder notes where one believable moment sells better than a feature list.",
+      "look": {
+        "frame": "2.39:1 letterbox inside 16:9; handheld drift of 4–6 px; warm practical light against teal shadows",
+        "grade": "Soft teal shadows `#173037`, warm highlights `#F2A55E`, lifted blacks, gentle vignette",
+        "type": "Lower-third name and role in a plain sans with a 4 px accent bar; mono timestamp in a corner; centred subtitles with soft shadow",
+        "product": "The real interface shown full screen, scaled to fill 80% of the frame",
+        "end card": "Product name in a serif, one honest line underneath, same warm light"
+      },
+      "motion": [
+        "Three beats in about 8–15 s: the person and the problem, the product working, the person afterwards with the end card.",
+        "Hard cuts between beats; each shot carries a slow push or pull of 8–12%.",
+        "Subtitles reveal word by word at the spoken pace and never sit over the face.",
+        "On the product beat, show a before-to-after change happening on screen (a scan, a progress pass, a check appearing every 400–500 ms)."
+      ],
+      "avoid": [
+        "Invented testimonials or numbers, fake interfaces, stock montage, more than one claim, a generated person presented as a real customer."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-doc-promo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "echo-stack-type",
+      "name": "Echo Stack Type",
+      "description": "Stack one word many times in solid and outline rows that echo, offset and collapse to a beat, then resolve to a calm logo end card. Use for punchy product promos, manifestos and feature teasers.",
+      "useFor": "short product promos and teasers with one strong word per beat: the problem word, the verb that fixes it, the brand.",
+      "look": {
+        "background": "Ink navy `#14172A` for tension beats, warm paper `#EFE8DA` for resolution beats",
+        "type": "One ultra-condensed heavy sans in caps; the same word repeated 4–7 rows, alternating solid and 2 px outline",
+        "accent": "A single orange `#F2602B` mark per beat: a brush cross, a stamp or one solid row",
+        "layout": "Rows fill the full frame height; words may bleed past the edges on purpose, the hero row never does"
+      },
+      "motion": [
+        "Rows stamp in top to bottom on the beat, 60–90 ms apart, each with a 4–8% scale settle.",
+        "Echo rows trail the hero row with a 2–6 frame delay and a small x-offset, so the word visibly reverberates.",
+        "On the next beat the stack collapses to one row (250 ms) and the new word bursts from it.",
+        "Allow one rotation or skew moment per film (≤12°) for the turning point.",
+        "End: everything clears to paper and the logo plus one-line tagline fade up over 400 ms and hold 1.5 s."
+      ],
+      "avoid": [
+        "Sentences in stacks, more than one accent colour, echoes on the logo card, easing that bounces, beats faster than 4 per second."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-echo-stack-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "edit-to-script",
+      "name": "Edit To Script",
+      "description": "Assemble a rough cut from the creator's takes by following their target script line by line, then play it back for review. Use when someone has a script and a folder of recorded takes.",
+      "useFor": "talking-head, tutorial and explainer recordings where the creator already has the script they want.",
+      "look": {
+        "review layout": "Script card on the left, preview monitor top right, takes and rough-cut track below",
+        "script card": "Off-white `#FFFDF8`, a serif such as Lora at 26–30 px; the active line gets a `#FFE58A` marker",
+        "takes": "Small chips with take number and duration; unused takes dim to 35% with a strikethrough reason",
+        "rough cut": "Dark track `#26252A`; clip widths follow real durations; a yellow playhead",
+        "captions": "Plain sentence-case captions on a dark pill under the speaker"
+      },
+      "motion": [
+        "Mark a script line (300–400 ms), then move the matching take from the bin into its slot (500–600 ms).",
+        "Tick each script line once its take is placed.",
+        "After assembly, sweep a playhead across the cut and sync the preview caption to the clip under it.",
+        "Keep pacing natural: trim fillers and long gaps but never cut inside a word."
+      ],
+      "avoid": [
+        "Writing words the creator never said, reordering inside a sentence, using a take that only partly matches without flagging it, mixing two speakers' takes into one line."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-edit-to-script/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "editorial-explainer",
+      "name": "Editorial Explainer",
+      "description": "Package a presenter video as a calm news explainer: lined-notebook agenda pages, grey-paper data charts with serif figures and one yellow accent. Use for current affairs, money explainers and data stories recorded by the creator.",
+      "useFor": "news explainers, personal-finance talks and data stories where one or two numbers carry the argument.",
+      "look": {
+        "agenda page": "Notebook paper `#F7F5EF`, pale blue rules `#CBD6E2`, one red margin line `#E2A0A0`",
+        "chart page": "Warm grey paper `#D3D0CA` with light grain; axis and labels in `#3A3A3A`",
+        "type": "One editorial serif for headlines and figures; small italic serif for axis notes and sources",
+        "accent": "Yellow `#FFE500`: the highlighted agenda line, the answer bar, the lower-third tick. Everything else grey",
+        "layout": "Full-screen pages alternate with clean presenter shots; lower third sits bottom-left"
+      },
+      "motion": [
+        "Agenda lines fade up 250–350 ms apart; the highlighter sweeps behind the current line in 400–500 ms.",
+        "Lower third: yellow tick grows first (200 ms), then name and role slide 12 px from the left.",
+        "Chart bars grow from the baseline over 0.8–1.2 s while the figure above counts up; the comparison bar starts only after the first one settles.",
+        "Hold each finished chart at least 1.5 s."
+      ],
+      "avoid": [
+        "More than two bars per comparison, colour beyond grey and yellow, unsourced figures, 3D charts."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-editorial-explainer/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "editorial-poster",
+      "name": "Editorial Poster",
+      "description": "Make a calm magazine-style poster with generous white space, one object, a large serif word and small grid type, then animate it as a short series. Use for product drops, issue announcements and quiet brand campaigns.",
+      "useFor": "lifestyle product drops, magazine or newsletter issues, gallery and event posters, and quiet brand series.",
+      "look": {
+        "paper": "Warm off-white `#F2EFE8`; series variants on pale sage `#DCE0D3` or stone `#E6E0D6`; faint dot grain",
+        "type": "One large italic serif word (180–240 px at 1280×720); labels in a small sans, caps, tracked 0.18em",
+        "grid": "Hairline rules `#1E1D1A` at 1 px; 48–56 px margins; issue number set large in the serif",
+        "object": "One hero object, centred or on the right third, with a soft contact shadow; no props",
+        "space": "At least 40% of the frame stays empty"
+      },
+      "motion": [
+        "Rules draw in first (0.8–0.9 s), so the grid reads before anything else.",
+        "The object rises 30–40 px into place over 1.1 s; any fine details (stems, steam) draw on after it.",
+        "The title word sets letter by letter from below (80 ms stagger), then labels and copy fade up.",
+        "For a series, wipe the next poster up from the bottom in 0.9 s while the old one drifts up 60 px; repeat the same build.",
+        "Keep a slow 3% push across each poster so the hold never feels frozen."
+      ],
+      "avoid": [
+        "Filling the empty space, more than one accent colour, drop shadows on type, decorative icons, stretched or distorted serif lettering."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-editorial-poster/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/editorial-poster.mp4",
+      "poster": "/showcase/editorial-poster.jpg"
+    },
+    {
+      "id": "editorial-webinar",
+      "name": "Editorial Webinar",
+      "description": "Build calm paper-textured course slides with typewriter type, staged timelines, comparisons and checklists, plus a round presenter bubble. Use for lessons, webinars and framework explainers.",
+      "useFor": "online courses, webinars and teaching outlines where one idea is explained per slide.",
+      "look": {
+        "paper": "Warm off-white `#EFEBE3` with faint grain; no gradients, cards or shadows",
+        "type": "One typewriter face (Courier Prime or similar): titles 76–92 px bold, body 25–34 px, small spaced kickers in `#8A8378`",
+        "accent": "Brick red `#C2492F` only for the current item, the active node and ticks; ink `#24221F` for lines and text",
+        "diagrams": "Hairline rules (2 px), hollow circle nodes, outlined boxes; one diagram per slide",
+        "presenter": "The creator's recording cropped into a 210 px circle, lower right, with a thin ink ring"
+      },
+      "motion": [
+        "Type the title in 1–1.2 s with a red block caret; draw the rule under it in 500 ms.",
+        "Reveal diagram parts in reading order, 300–420 ms apart: line draws, then nodes pop, then labels fade up 14 px.",
+        "Switch slides with a 300 ms fade-up; never overlap two slides.",
+        "Draw checkmarks in 350 ms on the spoken word; the chosen option gets a soft 4 px red halo."
+      ],
+      "avoid": [
+        "Icons, stock photos, a second accent colour, prices or results the lesson does not state."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-editorial-webinar/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "electric-impact-type",
+      "name": "Electric Impact Type",
+      "description": "Add electric big-number graphics to a presenter video: deep navy backdrop, giant condensed figures that glow white then red, growth bars and one punchline card. Use for startup stories, growth recaps and strong opinions recorded by the creator.",
+      "useFor": "founder stories and growth recaps built around a few hard numbers.",
+      "look": {
+        "backdrop": "Deep navy gradient `#0F1C2E` → `#1E3350`, soft vignette",
+        "figures": "Heavy condensed sans in caps, 300–420 px tall beside the presenter; tabular digits",
+        "accent": "Signal red `#E8262F` with a soft outer glow; steel blue `#3D6FD8` for earlier, smaller values",
+        "labels": "Small spaced monospace caps, `#C9D3E0`, one hairline rule",
+        "layout": "Number beside the face, never over it; full-screen beats for bars and the punchline"
+      },
+      "motion": [
+        "A figure punches in at 108% and settles to 100% in 250 ms, white first, then shifts to red over 300 ms when it is the headline.",
+        "Growth bars extend left to right one row at a time (500–700 ms each); only the last, biggest row turns red and glows.",
+        "Punchline card: kicker label appears, then the key word slams in, then the rest of the line in a lighter weight; the last word is red.",
+        "One short glow flicker on impact, never a strobe."
+      ],
+      "avoid": [
+        "More than one red element per screen, glow on body text, numbers rounded beyond what was said, unlabelled bars."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-electric-impact-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "felt-stop-motion",
+      "name": "Felt Stop Motion",
+      "description": "Make warm handmade felt scenes with stitched edges, cosy props and stop-motion wobble. Use for gentle brand spots, seasonal greetings and small product stories.",
+      "useFor": "cosy brand moments, seasonal greetings and small product stories for cafés, shops and makers.",
+      "look": {
+        "material": "Wool felt: fuzzy edges, fibre texture, dashed cream stitching `#FFF4E2` 6–9 px inside each shape, soft drop shadows",
+        "palette": "Dusty rose wall `#E7B49B`, teal `#3E8E8A`, tomato `#C8553D`, mustard `#F2D27A`, wood `#9A6A47`",
+        "props": "Rounded household objects with simple happy faces; one hero object and one partner object per scene",
+        "type": "A rounded sans (Fredoka or similar) on stitched felt banners and badges"
+      },
+      "motion": [
+        "Hold every pose for 1/12 s and add a 1–2 px wobble between poses, as if hand-placed.",
+        "Enter with a hop (one or two bounces over 900 ms), then do one clear action: pour, wrap, open.",
+        "Draw yarn lines (pour, steam, ribbon) as growing strokes over 500–1200 ms.",
+        "End on a small payoff shape, such as steam that curls into a heart, held for 1 s."
+      ],
+      "avoid": [
+        "Shiny or plastic materials, more than two moving props, real logos drawn in felt without permission, copy that promises what the brand does not offer."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-felt-stop-motion/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "flat-beat",
+      "name": "Flat Beat",
+      "description": "Make a punchy product promo that hard-cuts full-screen solid colours on the music beat, one rounded word or simple shape per cut, ending on a big wordmark. Use for consumer apps, courses and launches with an upbeat track and a short, chantable message.",
+      "useFor": "consumer apps, courses and teasers set to an upbeat track.",
+      "look": {
+        "palette": "Cream `#F7F1E8`, coral `#FF5A5F`, navy `#16213E`, sun `#FFD166`, teal `#2EC4B6`; each cut is one flat background colour",
+        "type": "One rounded heavy sans, 180–260 px for single words, 100–120 px for stacked lines, colour from the same palette",
+        "shapes": "Simple flat props between words: a striped ball, three dots, a sunburst of 18 rays; no outlines, no gradients",
+        "grid": "Everything centred; at most three short lines on screen",
+        "progress": "Optional thin bottom bar filling over the video"
+      },
+      "motion": [
+        "Cut on the beat: measure the track's beats first and place every colour change on one (about 0.5–0.8 s apart at 100–120 BPM).",
+        "Each cut gets one entrance: scale pop from 1.25 or 0.6 with back-out (300–400 ms), a letter-by-letter rise (40 ms stagger), a drop with bounce, or a roll-in for shapes.",
+        "Lists build on consecutive beats on one colour (one item per beat) instead of cutting.",
+        "End on the wordmark with a slightly longer hold (1.5 s+) and one final pulse on the last beat."
+      ],
+      "avoid": [
+        "Cuts off the beat, gradients or photos, more than three words per cut, two colours in one background, holding any cut longer than 1.5 s before the end card."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-flat-beat/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "flat-card-explainer",
+      "name": "Flat Card Explainer",
+      "description": "Make a SaaS explainer from flat UI cards: scattered windows show the problem, a cursor tidies them, a simple board shows the product working. Use for workflow, task and collaboration tools.",
+      "useFor": "showing how a SaaS product works in 3–4 steps without screen recordings.",
+      "look": {
+        "background": "Very light grey `#F2F2F6` with a white centre glow",
+        "cards": "Flat white windows with an indigo `#5458E8` title bar, yellow `#F7C744` text bars and pink `#F0507A` blocks; radius 8 px, soft drop shadow",
+        "type": "Geometric sans in italics for captions (500, 54–60 px) with the key words in extra bold indigo or pink",
+        "ui": "Simplified boards, lists and avatars rebuilt from the user's product; real labels, no lorem ipsum",
+        "cursor": "Dark arrow cursor with a white outline that performs every action"
+      },
+      "motion": [
+        "Problem: 6–8 cards pop in across the frame (60 ms stagger) and drift slowly.",
+        "Gather: the cursor arrives and the cards fly into one neat stack (600 ms each, power3 in-out, 50 ms stagger).",
+        "Show: the stack opens into the product view; the cursor drags one item to its next state in ~700 ms and a check mark pops.",
+        "Close: the view scales away and the call to action rises with a hand-drawn underline drawn in 500 ms."
+      ],
+      "avoid": [
+        "Pixel-perfect UI with tiny unreadable text, more than one cursor action per step, captions longer than six words, invented customer numbers."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-flat-card-explainer/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "flat-lay-product",
+      "name": "Flat Lay Product",
+      "description": "Turn product shots into an overhead flat-lay animation where each item drops onto a coloured surface in rhythm, then the label and price settle. Use for product ranges, kits, bundles and what's-in-the-box posts.",
+      "useFor": "product ranges, gift sets, kits and what's-in-the-box overviews.",
+      "look": {
+        "surface": "Two or three bold colour blocks split on a diagonal, e.g. cobalt `#1F4FD8`, leaf `#2E9E5B`, cream `#F3EBDD`; flat, no gradient",
+        "products": "Cut-out top-down stills, soft contact shadow 18–24 px at 25% black, light from the top left",
+        "props": "3–6 small props tied to the product, never covering a label",
+        "type": "One heavy condensed sans for the name, one plain sans for numbers; numbers like `01 02 03` on or beside each item",
+        "layout": "Items on a loose diagonal grid filling 70–85% of the frame; nothing cropped by the edge except props"
+      },
+      "motion": [
+        "Each product drops in from above with a 1.06 → 1.0 scale and a short shadow tighten, 350–450 ms, 250–400 ms apart.",
+        "Props scatter in after their product, 60–90 ms stagger, small random rotation (±12°).",
+        "A slow camera push of 3–5% runs the whole shot; no spins.",
+        "Name and price land last and hold at least 1.5 s."
+      ],
+      "avoid": [
+        "Perspective angles mixed into the overhead view, props hiding labels, more than three surface colours, invented flavours or prices."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-flat-lay-product/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/flat-lay-product.mp4",
+      "poster": "/showcase/flat-lay-product.jpg"
+    },
+    {
+      "id": "folder-pop",
+      "name": "Folder Pop",
+      "description": "Make a product promo where feature icons burst out of a folder and settle in a ring around the logo. Use for SaaS and all-in-one app launches with 4–8 named features.",
+      "useFor": "launches where one product holds many parts: files, workspaces, suites.",
+      "look": {
+        "background": "Soft cool grey `#EDF1F4` with a white centre glow; no texture",
+        "container": "One flat folder or app window in a deep ink `#13303A`, rounded 16–18 px",
+        "feature tiles": "Rounded squares (radius ≈ 27% of size), one solid colour each from a 4–6 colour set, e.g. `#3B74FF`, `#9C5CFF`, `#FF6F5B`, `#2DC9A0`, `#F4B532`; white glyph inside",
+        "labels": "Geometric sans, bold, 22–26 px, on small white pills under each tile",
+        "layout": "Tiles on an ellipse filling ~70% of the frame width; a thin dashed orbit line joins them; logo and tagline in the centre"
+      },
+      "motion": [
+        "Container scales in (400 ms, slight overshoot), then wiggles ±5° for ~400 ms as anticipation.",
+        "Lid opens; tiles pop out one by one every 100–120 ms, travelling 500–650 ms with a back-out ease and a small rotation that settles elastically.",
+        "The dashed orbit draws around the ring in about 1.2 s once the last tile lands.",
+        "The container shrinks into the product mark while the wordmark and tagline rise underneath (500 ms)."
+      ],
+      "avoid": [
+        "More than eight tiles, long feature names that wrap, icons that all share one colour, tiles crossing the logo, invented feature names or user counts."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-folder-pop/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "footage-to-handpainted",
+      "name": "Footage to Handpainted",
+      "description": "Turn real footage into a hand-painted look: live clips open into flat, brush-edged painted versions of the same shot, framed by a bold-caps and italic-serif title pair. Use for travel, lifestyle and reflective explainers without an on-camera host.",
+      "useFor": "travel diaries, lifestyle essays and calm idea pieces built from B-roll, where one moving subject (a ferry, a train, a cyclist) carries each beat.",
+      "look": {
+        "footage": "Real clips, warm graded, 1–3 s each, one clear moving subject",
+        "painted layer": "Flat brush-edged colour blocks with paper grain, e.g. coral `#D9533F`, teal `#4F9BA8`, cream `#F1E6CF`, moss `#6E8B3D`",
+        "type": "Heavy sans caps word plus a large italic serif line, cream on colour",
+        "layout": "Rounded painted window over the footage, ending on a full-frame painted hold"
+      },
+      "motion": [
+        "Open on live footage for 1–1.5 s.",
+        "A rounded window grows from one corner (600–800 ms, ease-out) and shows the same frame painted; the subject keeps moving inside it.",
+        "Wipe the whole frame to the painted version along a brush-shaped edge in 500–700 ms.",
+        "Title pair arrives after the paint settles: caps word fades up (300 ms), the italic line writes on 200 ms later.",
+        "Hold the final painted frame at least 1.5 s; no camera shake."
+      ],
+      "avoid": [
+        "Painting real people's faces without consent, filter-style posterising, more than two type families, text over busy footage."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-footage-to-handpainted/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "giant-flip-type",
+      "name": "Giant Flip Type",
+      "description": "Fill the frame edge to edge with giant caps and huge numbers that flip like a split-flap board from one statement to the next. Use for bold product promos, launch stats and countdown-style teasers.",
+      "useFor": "promos built on three or four short statements or one hero number (\"2× faster\", \"10,000 teams\") that must hit hard.",
+      "look": {
+        "background": "Cool paper `#ECEFF4`; ink `#10141F`",
+        "type": "Grotesque black weight, caps, set so each line spans the full frame width; numbers in tabular figures",
+        "accent": "One orange block `#FF5A26` with paper-coloured text for the single key word",
+        "layout": "Three stacked lines filling 80–90% of the height, or one number filling the frame; small logo end card"
+      },
+      "motion": [
+        "Each line is a flap: top half folds down over a hairline split in 160–220 ms, the bottom half follows with a small bounce-free settle.",
+        "Lines flip in a 70–100 ms stagger, top to bottom.",
+        "Numbers roll digit by digit through the flap, landing on the real value; hold 1 s.",
+        "The accent block slides in behind its word in 200 ms after the flip.",
+        "End: the board flips to blank paper and the logo appears small and still for 1.5 s."
+      ],
+      "avoid": [
+        "Lines too long to fill the width at large size, invented statistics, more than one accent per board, shadow-heavy 3D flaps."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-giant-flip-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "glitch-logo-sting",
+      "name": "Glitch Logo Sting",
+      "description": "Make a 2–4 second glitch logo reveal with RGB split and slice displacement built from editable CSS/SVG layers. Use for openings and end cards of tech, music, gaming and fashion brands.",
+      "useFor": "2–4 s logo openings and end cards for tech, music, gaming and fashion brands.",
+      "look": {
+        "background": "Near black `#050505` or the brand's dark colour",
+        "logo": "The user's SVG or transparent PNG, unchanged in shape and colour once settled",
+        "glitch": "RGB channel split (red and cyan copies offset 4–12 px), horizontal slice displacement, brief scan lines"
+      },
+      "motion": [
+        "1. 0–0.6 s: signal noise and scan lines; logo fragments flash in displaced slices.",
+        "2. 0.6–1.4 s: two or three sharp glitch bursts (2–4 frames each) with RGB split.",
+        "3. 1.4 s: the logo snaps clean and holds; one final 2-frame flicker is optional.",
+        "4. Add a short digital sound hit on the snap; keep it optional and replaceable.",
+        "Build with CSS/SVG layers (three logo copies with `mix-blend-mode: screen` and clip-path slices) so timing stays editable. Generated video is not needed."
+      ],
+      "avoid": [
+        "Distorting the logo in the final hold, flashing faster than three times per second for more than a moment (photosensitivity), glitch that lasts longer than the clean hold."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-glitch-logo-sting/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "growth-teardown",
+      "name": "Growth Teardown",
+      "description": "",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-growth-teardown/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "hand-drawn-explainer",
+      "name": "Hand-Drawn Explainer",
+      "description": "Make a narrated explainer in black-and-white line-art cartoon scenes with simple characters, push-ins to the detail that matters and handwritten notes. Use for everyday science, life tips and \"why does this happen\" questions.",
+      "useFor": "everyday science, life tips, money and habit explainers narrated without a presenter.",
+      "look": {
+        "paper": "Light warm grey `#E9E9E6`, no texture beyond a faint vignette",
+        "line art": "Black `#1E1E1E` outlines, 3–5 px, white `#FAFAF7` fills and one or two flat greys `#C9C9C4`; no colour",
+        "characters": "Round heads, dot eyes, simple bodies; consistent across scenes",
+        "notes": "Handwritten labels and arrows on the drawing, four words or fewer",
+        "captions": "Small cream chip `#F7F3E3` with a thin black border at the bottom centre"
+      },
+      "motion": [
+        "Reveal each new scene as a sketch: strokes draw in 0.5 s, staggered 20–40 ms, fills follow.",
+        "Push the camera in to the detail the sentence explains (2–2.5×, 0.8–1 s ease-in-out) and pull back when it is done.",
+        "Write notes left to right in 0.4–0.6 s after their arrow is drawn.",
+        "Keep small acting beats between lines: a blink, a raised arm, a changed mouth."
+      ],
+      "avoid": [
+        "Colour accents, crowded backgrounds that compete with the subject, notes that state facts the script does not, push-ins on details the narration skips."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-hand-drawn-explainer/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "hidden-feature-demo",
+      "name": "Hidden Feature Demo",
+      "description": "Make a hidden-feature product demo: a hook asks if viewers knew this trick, a close-up shows the exact press or move, and a callout names the result. Use for appliances, gadgets and apps with a useful feature people miss.",
+      "useFor": "appliances, gadgets, tools and apps where one lesser-known button, gesture or setting saves time.",
+      "look": {
+        "shots": "Wide shot of the product in its real setting, then tight close-ups on the control and the result",
+        "hook": "Bold white sans with a dark rounded backing, `#111317` at 80%, top third, 4–8 words",
+        "focus": "A soft circle or ring, accent `#FFD23F`, around the exact button or part",
+        "steps": "Numbered chips `1 2 3` with two-word actions",
+        "result": "One line naming what the feature gives, with a tick"
+      },
+      "motion": [
+        "Open on the hook within the first 0.5 s, over the wide shot.",
+        "Push in on the control over 600–900 ms; the focus ring draws on in 300 ms as the finger arrives.",
+        "Hold the press long enough to see it (≥600 ms) and pulse the ring once.",
+        "Cut to the result close-up; step chips and the result line land 300 ms apart."
+      ],
+      "avoid": [
+        "Features the product does not have, button labels that change between shots, more than three steps, hiding the finger action behind text."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-hidden-feature-demo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "highlighter-notes",
+      "name": "Highlighter Notes",
+      "description": "Add calm highlighter-note graphics to a presenter video: off-white paper cards, charcoal text and one yellow highlighter stroke on the key line. Use for study tips, book notes and knowledge talks recorded by the creator.",
+      "useFor": "study tips, book notes and calm knowledge talks with one presenter.",
+      "look": {
+        "paper": "Off-white card, `#F4F1EA`, faint paper grain; full-frame insert or a side card beside the presenter",
+        "text": "Charcoal `#2B2B2B`; one serif for quotes, one plain sans for labels",
+        "accent": "A single yellow highlighter stroke, `#FFE14D` at 85% opacity, behind the key words only",
+        "everything else": "No icons, gradients or badges. One accent per screen"
+      },
+      "motion": [
+        "Write the line onto the card with a short fade-up (300–400 ms), then hold it still.",
+        "Draw the highlighter left to right behind the key phrase in 400–600 ms, starting on the spoken word. Slightly uneven stroke ends read as hand-made.",
+        "Cut back to the presenter between notes. A note stays at least as long as it takes to read twice.",
+        "Lower-third captions stay small and separate from the note card."
+      ],
+      "avoid": [
+        "Highlighting more than one phrase per card, bouncy easing, music louder than the voice, notes that paraphrase what was not said."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-highlighter-notes/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "in-hand-product",
+      "name": "In-Hand Product",
+      "description": "Make a close-up in-hand product clip: one hand presents the item against a clean colour backdrop, it turns gently and short benefit tags pop beside it. Use for skincare, gadgets and small products in social posts.",
+      "useFor": "small products that fit in one hand, in recommendation and launch posts.",
+      "look": {
+        "backdrop": "One saturated colour with a soft radial light, e.g. electric blue `#2F6BFF` to `#1C45C9`; or a colour taken from the packaging",
+        "hand": "Relaxed open palm or light pinch from the lower edge; neutral nails",
+        "product": "Centre of frame, filling 45–60% of the height, crisp edges, one soft highlight",
+        "tags": "White rounded pills, `#FFFFFF` with `#14213D` text, plain sans 600, 2–4 words each",
+        "name": "Bottom or top line, bold sans, high contrast to the backdrop"
+      },
+      "motion": [
+        "The hand rises into frame from below in 500–700 ms and settles with a tiny overshoot.",
+        "The product tilts ±6° over 3–4 s, as if the hand is showing it off; no full spins.",
+        "Tags pop in one by one beside the product, 250 ms each, 400–600 ms apart.",
+        "End on the name and one call to action held 1.5 s."
+      ],
+      "avoid": [
+        "Warped fingers, the product changing shape or text between frames, more than four tags, claims the user did not supply."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-in-hand-product/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "ink-ribbon",
+      "name": "Ink Ribbon",
+      "description": "Make a promo where one glossy ribbon sweeps through the frame and ties together outlined type, icon steps and the product name. Use for fintech, payments and workflow products whose story is a smooth flow from start to finish.",
+      "useFor": "payments, banking, logistics and workflow tools that can be told as three steps joined by one continuous motion.",
+      "look": {
+        "palette": "Deep green `#0E3A2C` or paper grey `#E9ECEF` grounds; ribbon blue `#2EA8F0` to pale `#BDE6FF`; ink `#111`",
+        "ribbon": "A wide SVG path with a gradient across its width and a soft highlight edge",
+        "type": "Clean grotesk; outlined repeat of the product name as a background pattern; solid black for the closing lockup",
+        "icons": "2–3 circular line icons (document, shield, check) in one row",
+        "accent": "One sparkle mark that leads the eye; highlight the key word with a blue box"
+      },
+      "motion": [
+        "The ribbon draws itself along its path in 900–1200 ms and keeps a slow drift; it passes behind type, never over the read word.",
+        "Copy writes on word by word behind a moving sparkle (about 150 ms per word).",
+        "Icons pop in left to right with a 150 ms stagger; the last one morphs into a check.",
+        "Close on the product name typing on, a tagline with one highlighted word, held 1.5 s."
+      ],
+      "avoid": [
+        "More than one ribbon, ribbons crossing the read text, busy textures, steps that the product does not actually perform."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-ink-ribbon/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "isometric-card-flight",
+      "name": "Isometric Card Flight",
+      "description": "Fly real product screenshots as tilted isometric cards through a shallow 3D space, with bold copy on bright colour cards, settling flat on the key screen. Use for software and app promos with rich UI.",
+      "useFor": "SaaS and app launches where the product UI is the proof: dashboards, calendars, booking flows, editors.",
+      "look": {
+        "background": "Soft sage `#C9DCD2` or the brand's lightest tint",
+        "cards": "Rounded 24 px cards in 3–4 saturated colours, e.g. coral `#F07A4C`, cobalt `#2F5BEA`, sun `#F4C542`, pink `#EC5C8E`; screenshots on white cards with soft shadow",
+        "type": "Large lowercase grotesque, 2–3 short lines per card, tight leading",
+        "layout": "Cards tilted about rotateX 55°, rotateZ -40° in flight; one card at a time owns the frame"
+      },
+      "motion": [
+        "Cards enter from below the frame on an isometric path (700–900 ms, ease-out) with a 120 ms stagger.",
+        "The hero card rotates from tilted to flat and scales up to fill 70–80% of the frame in 600 ms; hold 1–1.5 s.",
+        "Screens stack and fan in depth: each layer 30–60 px apart on z, sliding at slightly different speeds.",
+        "Transitions are card swaps: the current card flies out along the same diagonal as the next one arrives.",
+        "End on a flat logo card with tagline, still for 1.5 s."
+      ],
+      "avoid": [
+        "Fake metrics inside screenshots, steep angles that make UI unreadable on the hero card, more than four card colours, spinning cards."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-isometric-card-flight/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/isometric-card-flight.mp4",
+      "poster": "/showcase/isometric-card-flight.jpg"
+    },
+    {
+      "id": "juicy-splash-poster",
+      "name": "Juicy Splash Poster",
+      "description": "Create a juicy splash product poster: liquid bursts around a drink or food pack, fruit pieces fly out, drops freeze mid-air and the flavour name lands. Use for drinks, juices, sauces and snack flavour launches.",
+      "useFor": "beverages, juices, dairy, sauces and snack flavour launches where freshness is the selling point.",
+      "look": {
+        "backdrop": "Clean gradient in the flavour colour, e.g. mango `#FFB347` to `#FF7B2C`, light at the top",
+        "splash": "Glossy liquid crown or wave around the product, highlights at 70% white, edges sharp",
+        "ingredients": "3–6 real fruit or ingredient pieces flying outward, sharp in front, blurred behind",
+        "product": "Centre, 55–70% of the frame height, cold drops on the surface",
+        "type": "Bold rounded sans for the flavour name in white with a soft shadow; one small detail line"
+      },
+      "motion": [
+        "The splash erupts from behind the product in 400–600 ms, then slows almost to a freeze (time-ramp).",
+        "Ingredients fly out on arcs at different depths and spin slowly while frozen.",
+        "Drops trail down the product continuously, 1–2 px per frame.",
+        "The flavour name scales up with a small bounce once the splash peaks; a gentle push-in of 4% runs underneath."
+      ],
+      "avoid": [
+        "Liquid that covers the label, ingredients the product does not contain, muddy colours mixing two flavours, endless chaos with no settled frame."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-juicy-splash-poster/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "light-shadow-product",
+      "name": "Light Shadow Product",
+      "description": "Stage a product in warm directional light: window-blind and leaf shadows travel across a plinth, the cast shadow answers the light, and the camera slowly pushes in. Use for skincare, fragrance, home and design product ads.",
+      "useFor": "skincare, fragrance, candles, ceramics, homeware and any premium product that should feel calm and tactile.",
+      "look": {
+        "set": "Warm plaster wall `#E6D3B6`, a travertine plinth, a low floor plane `#C9AA80`",
+        "light": "One warm sun patch `#FFE2AA` from the side; blind stripes at 115° with 20% multiply and 9 px blur",
+        "shadow": "A soft leaf or branch silhouette in one corner; the product's own cast shadow on the plinth",
+        "product": "The real product cut-out, filling 60–70% of the frame height, with a narrow glass highlight",
+        "type": "A serif headline (60–70 px) and a small sans line on the empty side"
+      },
+      "motion": [
+        "The light travels slowly across the whole shot: stripes move 200–260 px over 8 s, the sun patch follows.",
+        "The cast shadow skews and shortens with the light so the scene stays physically believable.",
+        "Leaves sway on two slow sine waves (about 2° and 0.6°).",
+        "Camera pushes from 100% to 112% with a small lateral drift; nothing crops the product's top.",
+        "Copy fades up in the first 2 s and stays; one word may warm in colour late in the shot."
+      ],
+      "avoid": [
+        "Harsh black shadows, coloured gels, several light directions, props that crowd the product, an altered label or bottle shape, claims about ingredients that were not given."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-light-shadow-product/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "liquid-blob",
+      "name": "Liquid Blob",
+      "description": "Make a soft product promo where one rounded colour blob splits, stretches, floods the screen and melts into the next scene and finally the app icon. Use for calm consumer apps, planners, wellness and productivity tools.",
+      "useFor": "friendly app promos where the transitions carry the mood: planners, wellness, finance.",
+      "look": {
+        "background": "Pale blue-white `#EEF3F9`",
+        "blob": "One saturated colour, e.g. `#2F6BFF`; shapes are circles and squircles merged with a goo filter (blur ≈ 22 px, alpha threshold)",
+        "end icon": "The final squircle takes a two-stop gradient, blue to mint `#2BD4A4`",
+        "type": "Rounded geometric sans, extra bold, 84–110 px; white on the blob, deep navy `#0D1B33` on the background",
+        "layout": "Blob centred and large (300–480 px); short lines centred over or under it"
+      },
+      "motion": [
+        "Every scene change is a shape change: the squircle shrinks to a circle, splits into three droplets that stretch apart (900 ms, power3 in-out), then rushes back and merges.",
+        "The merged blob grows to flood the frame (≈ 700 ms) and becomes the background for the next line.",
+        "A secondary white droplet can pull a smaller drop away to illustrate one idea, such as no clashes.",
+        "Finish by draining the colour back into one gradient squircle that springs to size with the wordmark (600 ms, back-out), then a slow squash-and-stretch breath."
+      ],
+      "avoid": [
+        "Several blob colours at once, text on top of a moving blob edge, hard cuts between scenes, sharp corners, sound-effect-heavy bounces."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-liquid-blob/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/liquid-blob.mp4",
+      "poster": "/showcase/liquid-blob.jpg"
+    },
+    {
+      "id": "liquid-glass-logo",
+      "name": "Liquid Glass Logo",
+      "description": "Make a 4 second logo reveal where a glossy glass app icon ripples into focus, then slides aside for the wordmark. Use for app openers, end cards and launch teasers.",
+      "useFor": "app openers, end cards and launch teasers that need a premium 3–5 s logo moment.",
+      "look": {
+        "background": "Pure black `#000000` or very dark grey",
+        "glass tile": "Rounded square (22% corner radius), translucent fill, white inner highlight, iridescent rim from cyan `#6FE3FF` through violet `#A98BFF` to warm `#FFD38A`",
+        "mark": "The user's logo inside the tile, white, slightly refracted while the glass moves",
+        "wordmark": "Rounded geometric sans (e.g. Unbounded 600) in white",
+        "glow": "Soft outer glow at 20–30% under the tile"
+      },
+      "motion": [
+        "0–1.2 s: the tile grows from 80% with a ripple distortion that settles to zero.",
+        "1.2–2 s: one specular streak sweeps across the glass in 600 ms.",
+        "2–3 s: the tile shrinks and slides left; the wordmark resolves from a brief colour-fringed blur (≤250 ms).",
+        "3–4 s: hold the lockup clean; a slow sheen may pass again on longer versions."
+      ],
+      "avoid": [
+        "Distorting the logo in the final hold, rainbow rims on the wordmark, glass tiles with no contrast against the background."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-liquid-glass-logo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "liquid-logo",
+      "name": "Liquid Logo",
+      "description": "Make a logo reveal where glossy liquid drops flow in, merge and settle into the logo mark. Use for drinks, beauty, wellness and any brand with a fluid, friendly feel.",
+      "useFor": "logo openers and end cards for drinks, beauty, wellness and friendly consumer brands.",
+      "look": {
+        "background": "Deep blue `#06224A` to `#0A3C7A` gradient with soft light rays from the top",
+        "liquid": "Merging blobs built with an SVG goo filter (blur then alpha threshold); aqua `#3BD2FF` to blue `#1E6BFF` gradient fill; specular highlight on top",
+        "mark": "The logo as a solid shape that the liquid settles into; must be simple and closed",
+        "wordmark": "Rounded sans (e.g. Nunito 800) in white",
+        "extras": "A few floating bubbles at 30–50% opacity"
+      },
+      "motion": [
+        "Drops enter from the frame edges and orbit the centre for 1.5–2.5 s, merging and splitting.",
+        "They pull into the logo shape over 1–1.5 s; the goo filter makes the joins look wet.",
+        "Swap the liquid for the crisp logo with a 300 ms crossfade so the final mark is exact.",
+        "The wordmark rises 20 px and fades in; hold 2 s with a slow shine."
+      ],
+      "avoid": [
+        "Thin or detailed logos that the goo destroys, more than two liquid colours, the liquid still wobbling in the final hold."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-liquid-logo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "livestream-clips",
+      "name": "Livestream Clips",
+      "description": "Cut a recorded livestream sale into short product clips: one product per clip, a real hook first, then proof, the offer and one call to action. Use for live shopping replays that must become posts or ads.",
+      "useFor": "live shopping replays with several products that need one standalone vertical clip each.",
+      "look": {
+        "format": "9:16, host centred, product beside the face, never over it",
+        "hook": "Top 12%, heavy sans, white with one yellow `#FFE14D` keyword",
+        "product tag": "White card lower left: name and one plain fact",
+        "offer and cta": "Red bar `#FF3D5A` for the deal mechanic; white pill button for the call to action"
+      },
+      "motion": [
+        "Open on the strongest spoken line about this product, verbatim, inside the first 2 s.",
+        "Hook text pops in (scale 1.4 → 1, about 350 ms).",
+        "Product tag slides in when the host names the product; offer bar at the move from proof to deal.",
+        "Call to action in the last 2–3 s; pulse at most three times."
+      ],
+      "avoid": [
+        "Prices or discounts nobody said; two products in one clip; countdowns or 'today only' lines in clips posted later; banned claims for the market (miracle, cure, best ever); captions covering the product."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-livestream-clips/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "magnet-particles",
+      "name": "Magnet Particles",
+      "description": "Make a minimal brand reveal where a loose cloud of dots is pulled into a line of text, scattered into an orbit, then pulled again into the logo. Use for product intros, collaboration and planning tools, and launches whose message is bringing things together.",
+      "useFor": "logo intros and tools whose message is bringing scattered parts together.",
+      "look": {
+        "background": "Flat warm paper `#F4F1EA`; no gradient (it bands and costs file size)",
+        "particles": "800–1,500 square dots, 3–4 px, charcoal `#1E2A2F` at 90%; the logo mark's dots switch to teal `#0F9C8C`",
+        "type": "Text targets drawn from a bold grotesk at 170–200 px so the dot shapes stay legible; supporting line in a clean sans at 32–36 px",
+        "accent": "Teal only on the logo mark and one phrase of the tagline",
+        "caption": "Optional small uppercase label top-left, letter spacing 0.18 em, grey"
+      },
+      "motion": [
+        "Open on the dot cloud already filling the frame, sliding slowly as one body (about 30 px/s).",
+        "Pull into the first line with expo-in-out over 0.9 s per dot, start times spread by 0.3 s so the word assembles from many directions; hold 1–1.5 s perfectly still.",
+        "Release into an elliptical orbit (800 ms power3-out), rotate slowly, then pull into the logo with a slight sideways curve (1 s).",
+        "Teal fades into the logo dots after they land; tagline fades up 600 ms later and holds 1.5 s."
+      ],
+      "avoid": [
+        "Thin or script fonts as targets, jittering dots during holds, more than one line of particle text, thousands of tiny dots (they turn to noise and bloat the file), colour on every dot."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-magnet-particles/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "manifesto-pop",
+      "name": "Manifesto Pop",
+      "description": "Make a manifesto-style promo: blurred pop-art dots on warm paper, then heavy stacked words building toward the product reveal. Use for brand launches and problem-to-solution teasers.",
+      "useFor": "launch teasers that argue a point in big words: problem, turn, product.",
+      "look": {
+        "paper": "Warm off-white `#F3EFE6` with a fine dot grain at ~35%",
+        "pop dots": "Large soft circles in a teal-to-mustard gradient (`#0F6E6E` → `#E9A126`), blurred ~14 px, laid out on a grid",
+        "type": "Ultra-black geometric sans (weight 900), tight tracking, line height 0.9; 90–120 px for lines, 200+ px for the one number",
+        "accent": "Teal for the number or list highlight, mustard for the turning phrase; gradient fill only on the product name",
+        "props": "Oversized curly braces in the gradient to hold a list; a thin ring behind the logo"
+      },
+      "motion": [
+        "Dots pulse from the centre outward, then pour into one big dot that carries the first short line (≈ 600 ms).",
+        "Manifesto lines build word by word every 100–120 ms with a back-out pop (300 ms).",
+        "Braces slide in from the centre and clamp the list; list items drop in one by one, then the braces open and leave.",
+        "The turning line arrives with its accent words; the product name pops in last with the ring drawing around it."
+      ],
+      "avoid": [
+        "Full sentences longer than eight words, more than one number, decorative fonts, mixing gradient fills across many words, invented statistics."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-manifesto-pop/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "monochrome-magazine",
+      "name": "Monochrome Magazine",
+      "description": "Package a presenter video as a black-and-white magazine spread: alternating black and warm-white pages, giant keywords that frame the speaker, thin page furniture and an outlined closing line. Use for lifestyle, fashion and personal interviews recorded by the creator.",
+      "useFor": "lifestyle routines, outfit and packing talks, personal stories and interview portraits.",
+      "look": {
+        "pages": "Alternate warm white `#F2EEE6` and black `#121212`; the presenter stays in full colour on both",
+        "keyword": "Heavy grotesque, 240–320 px, filled with footage or a colour gradient taken from the scene; sits behind the presenter's shoulders, never over the face",
+        "headline": "Rounded geometric sans, 56–72 px, short phrase",
+        "furniture": "14 px tracked uppercase labels in the top corners (issue name, section number) and a hairline rule",
+        "ending": "One outlined line, 2 px stroke, no fill"
+      },
+      "motion": [
+        "Wipe between black and white pages left to right in 400–500 ms on a sentence boundary.",
+        "Slide each keyword through the frame behind the speaker over 1.8–2.4 s with a gentle ease-out; the section number changes with it.",
+        "Small tags and numbers fade up 300 ms after the keyword.",
+        "Reveal the closing outline line with a 0.8–1 s left-to-right wipe."
+      ],
+      "avoid": [
+        "Desaturating the presenter, a keyword per sentence, letters crossing the face, cutouts from blurry or occluded footage, labels with facts the speaker did not give."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-monochrome-magazine/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/monochrome-magazine.mp4",
+      "poster": "/showcase/monochrome-magazine.jpg"
+    },
+    {
+      "id": "motion-graphic-placement",
+      "name": "Motion Graphic Placement",
+      "description": "Plan where motion graphics go in a talking video: tie each graphic to a line that earns it, such as a number, a list or a quote, match the graphic type to that line and keep face and captions clear. Use for talking-head, lecture, tutorial and podcast edits.",
+      "useFor": "talking-head, lecture, tutorial, interview and podcast videos that need graphics placed with intent.",
+      "look": {
+        "number card": "Saturated blue `#1F3BFF`, white figures, before → after",
+        "steps card": "White card, numbered blue dots, one short line per step",
+        "quote card": "Charcoal `#15171C`, serif quote, amber `#FFC53D` on the key words",
+        "position": "Opposite the face; above the caption zone; one card family for the whole video"
+      },
+      "motion": [
+        "Each graphic lands on its trigger word (±3 frames) and enters in 300–400 ms.",
+        "Hold at least twice the reading time; exit before the next trigger.",
+        "Density: one meaningful graphic every 5–8 s in landscape, every 3–5 s in vertical; tighter in the first 15 s.",
+        "Match type to the line: number → counter, steps → list, choice → split card, opinion → quote, name → lower third, call to action → button card.",
+        "After a full-screen graphic, leave at least 1.5 s before the next one."
+      ],
+      "avoid": [
+        "Graphics on a timer; the same form twice in a row unless it is a deliberate series; covering face, hands, product or captions; full-screen takeovers where a card is enough; illustrating filler words."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-motion-graphic-placement/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "multi-clips-to-reels",
+      "name": "Multi Clips To Reels",
+      "description": "Turn a folder of short clips into one vertical reel: review every clip, skip the weak ones, order the keepers and cut them on the beat with a short title. Use for trips, events, product footage and recaps.",
+      "useFor": "trips, events, product shoots and weekly recaps made from many short clips.",
+      "look": {
+        "format": "9:16 vertical, 15–30 s; a short title in a heavy display font with one accent such as `#C8F03C`",
+        "framing": "Reframe each landscape clip around its subject; never squash or letterbox by default",
+        "cut rhythm": "Cuts land on beats, usually every 2 beats; faster in the middle, a longer last shot",
+        "overlays": "Thin progress bar and the title only; no stickers over faces",
+        "review board": "Grid of source clips with a pick number or skip reason on each"
+      },
+      "motion": [
+        "Review the source clips first and mark picks and skips with a reason (shaky, duplicate, dark, no subject).",
+        "Order the picks for a small arc: opener, detail, wide, people, closer.",
+        "Cut on the beat with a 6–8% punch-in that eases out over the shot; an optional 1–2 frame flash on hard cuts.",
+        "Bring the title in on the first beat and keep it at most 3 s unless the user wants it throughout."
+      ],
+      "avoid": [
+        "Using every clip, cutting off the beat, cropping away the subject, repeating the same shot twice, music louder than any speech kept in the reel."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-multi-clips-to-reels/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "multicam-edit",
+      "name": "Multicam Edit",
+      "description": "Sync a multi-camera recording and cut a speaker-follow draft: show whoever is talking, go wide for crosstalk and keep reaction shots short. Use for podcasts, interviews and panels shot on several cameras.",
+      "useFor": "podcasts, interviews and panels recorded on two or more cameras plus separate microphones.",
+      "look": {
+        "program": "16:9; a close-up for one speaker, the wide for overlap, laughter and openings",
+        "reactions": "Listener close-up, 0.5–1 s, only on a visible response",
+        "review board": "Colour per camera in the cut track: teal `#2BD9B4`, blue `#7FA8FF`, amber `#FFB547` for reactions",
+        "masters": "Synced master and cut draft on separate timelines; never a nested multicam object"
+      },
+      "motion": [
+        "Cut 4–8 frames after a new speaker starts, or on their breath.",
+        "Minimum shot 1.5 s; reactions are the only exception.",
+        "Go wide when two voices overlap for more than 0.8 s.",
+        "At most two reaction shots per minute; on long turns, break with the wide every 20–40 s."
+      ],
+      "avoid": [
+        "Guessing offsets; silent time-stretching (a drifting offset means a bad match, clock drift or dropped frames to report); cutting on every word; a reaction shot that steals the punchline; editing the user's existing main timeline."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-multicam-edit/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "mystery-box-reveal",
+      "name": "Mystery Box Reveal",
+      "description": "Build a playful product reveal around a choice of mystery boxes: pick one, shake, pop the lid and lift the product out with its name and price. Use for launches, drops, giveaways and gift ideas.",
+      "useFor": "launches, limited drops, giveaways and gift guides.",
+      "look": {
+        "set": "Soft studio colour, e.g. `#F3C9CF` to `#E7AFB8`, with a floor line and one warm spotlight",
+        "boxes": "Two to four plain kraft boxes `#C99A66` with a cream `?` sticker; no logos until the reveal",
+        "product": "Clean, centred, at least half the frame height after the reveal",
+        "type": "One heavy display font for the headline and name, one plain sans for details; ink `#2B1A2E`",
+        "accent": "A single accent such as `#E0507A` for the label, price tag and confetti"
+      },
+      "motion": [
+        "Open on the choice: a headline such as \"Pick a box\" and a highlight that hops between boxes every 350–400 ms before landing.",
+        "Clear the other boxes (400–500 ms) and bring the chosen one forward; shake it for about 1 s with growing amplitude.",
+        "Pop the lid off in 600–800 ms with a light burst and a short confetti fall (2–3 s, gravity, no loops).",
+        "Lift the product out with a soft overshoot, then slide in the name and swing in the price tag."
+      ],
+      "avoid": [
+        "Fake prizes or prices, more than four boxes, a reveal that comes after 6 s in an 8–15 s clip."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-mystery-box-reveal/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "neon-outline-type",
+      "name": "Neon Outline Type",
+      "description": "Make a dark kinetic-type promo where outlined words glow, fill letter by letter and sit inside nested light frames. Use for hardware, gaming, audio and performance claims that need a bold short tagline.",
+      "useFor": "hardware teasers, gaming gear, audio products and any promo built on two or three punchy words per beat.",
+      "look": {
+        "background": "Near-black `#0C0A10`, a faint vignette, no texture",
+        "outline": "2 px stroke in amber `#FF8A3D` with a soft glow (blur 8–14 px, 60% opacity)",
+        "fill": "Warm white `#FFF6EC` for filled letters; one optional hot accent `#FF3D7F` for a closing rule",
+        "type": "Heavy condensed or grotesk caps, 120–180 px, 1–3 words per line, max 3 lines",
+        "frames": "2–4 nested rectangles or chevrons in the outline colour, 1.5 px, around the word block"
+      },
+      "motion": [
+        "Each word enters as outline only, drawn with a stroke-dash sweep in 400–600 ms.",
+        "Letters fill left to right with a 40–60 ms stagger, as if switched on; add one flicker (2 frames off) on the first fill.",
+        "Frames scale out from the text block in a 120 ms stagger and settle with a slight overshoot.",
+        "Change beats every 1.5–2 s: frames rotate into chevrons or collapse to a single line that carries the next word in.",
+        "Close on a thin accent line that hands off to the logo."
+      ],
+      "avoid": [
+        "Glow on body copy, more than one accent colour per beat, lines longer than three words, outlines thinner than 1.5 px at 1080p, flicker loops."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-neon-outline-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "nova-intro",
+      "name": "Nova Intro",
+      "description": "Make a cinematic opener on a dark nebula sky: stars spiral in and form a glowing ring, the product name resolves inside it, a mint ripple carries the hook, and the ring returns for the end card. Use for app launches, astronomy, AI and tech products that want a premium night-sky intro.",
+      "useFor": "launch openers, astronomy, AI and tech products, event teasers.",
+      "look": {
+        "sky": "Navy `#070B1A` with 2–3 blurred nebula glows: violet `#6B4BFF`, teal `#19D3C5`, magenta `#E85AB4` at 30–55%",
+        "stars": "300–450 soft white dots, 2–4.5 px, varying opacity",
+        "ring": "Pale cyan `#DDF7FF` stroke 8–12 px with an outer and inner glow; radius about a third of frame height",
+        "type": "One geometric sans, 100–120 px for the name, 28–32 px light subline in `#A9B4E6`",
+        "ripple": "Mint concentric bands `#2FD8C4` / `#8FF0E2` with a pale centre disc carrying one short dark navy hook line"
+      },
+      "motion": [
+        "Stars are visible from frame 0 and spiral inward over about 2 s (power3-in-out, staggered 0.6 s), landing exactly on the ring path.",
+        "The ring ignites where the stars land (600 ms) and pulses once; stars fade out as it takes over.",
+        "Name letters rise and de-blur one by one (60 ms stagger, 450 ms each); subline follows 400 ms later.",
+        "The ring blows outward into the mint ripple (600 ms), ripple expands slowly for 1.4 s, then the dark sky returns with a dimmed ring, twinkling stars and four-point sparkles for the end card."
+      ],
+      "avoid": [
+        "Busy star fields that fight the text, more than one ring, hard cuts from dark to mint without the ring transition, lens flares, availability claims the user has not confirmed."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-nova-intro/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "one-bit-dither",
+      "name": "One Bit Dither",
+      "description": "Make a two-colour product promo where pixel-grid dither patterns assemble into shapes, product UI and headline cards. Use for developer tools, infrastructure and SaaS launches that want a crisp technical feel.",
+      "useFor": "software launches, API and infrastructure products, changelog teasers and feature promos with 3–5 short claims.",
+      "look": {
+        "palette": "Exactly two inks: deep navy `#0F1830` and warm paper `#F5F1E8`. One small accent (`#FF4F6D`) only on the logo mark",
+        "texture": "Ordered 4×4 dither on a canvas, 6–10 px cells; 40–80 px checker blocks for transitions",
+        "type": "One grotesk sans, 600 weight, tight leading (1.0), set on solid navy or paper cards so it never sits on noise",
+        "layout": "Full-frame dither field, one headline card, product UI shown as a dithered thumbnail inside a hard-edged frame"
+      },
+      "motion": [
+        "Fields resolve from sparse dots to full pattern by raising the dither threshold over 600–900 ms; never blur.",
+        "Shapes (rings, waves, a product screenshot) form from noise in 1–1.5 s, then hold still for at least 1 s.",
+        "Scene changes use a checkerboard wipe: blocks flip in a diagonal stagger of 20–30 ms per block, about 500 ms in total.",
+        "Headline cards pop in with a 2-frame offset glitch, then stay perfectly still while read."
+      ],
+      "avoid": [
+        "More than two inks in the dither, text placed over moving noise, smooth gradients, dithering the logo itself, claims the site does not make."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-one-bit-dither/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "orange-unfiltered",
+      "name": "Orange Unfiltered",
+      "description": "Stamp grainy orange keywords straight onto a presenter video: heavy uppercase words typed in letter by letter around the face, with no boxes or panels. Use for fitness tips, hot takes and outdoor vlogs recorded by the creator.",
+      "useFor": "fitness and sport tips, quick opinions and walk-and-talk vlogs where the keyword is the whole graphic.",
+      "look": {
+        "words": "Heavy geometric sans, uppercase, tight tracking; 90–160 px on a 1080 p frame",
+        "colour": "Orange `#FF6A13` with fine film grain inside the letters; no outline, a very soft shadow for contrast",
+        "placement": "Corners and the sky or ground around the presenter; never across eyes or mouth",
+        "everything else": "No boxes, bars, icons or panels. One or two words on screen at a time"
+      },
+      "motion": [
+        "Type each word letter by letter, 35–50 ms per letter, each letter popping from 115% to 100%.",
+        "Stack a second word under the first only when it finishes the phrase; it starts after the first word completes.",
+        "Cut words off hard on the next beat; no fade-outs longer than 100 ms.",
+        "Contrast pairs (\"slow\" / \"fast\") use opposite corners so the eye travels."
+      ],
+      "avoid": [
+        "Full sentences, words that were not said, more than two words at once, other colours, text crossing the face, slow fades."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-orange-unfiltered/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "paper-collage-explainer",
+      "name": "Paper Collage Explainer",
+      "description": "Make a narrated explainer or story ad from large paper-cutout collage scenes assembled on the narration beats. Use for video essays and explainers with no presenter on camera.",
+      "useFor": "narrated explainers, video essays and story-led ads without a presenter on camera.",
+      "look": {
+        "scene": "6–8 large, separate cutout pieces per scene: one hero subject, two or three context pieces, texture and a headline strip",
+        "material": "Torn paper edges, halftone photo cutouts, newsprint and kraft textures, a visible drop shadow under each piece",
+        "palette": "Muted base (cream, newsprint grey) plus one saturated accent per film",
+        "type": "Bold condensed headline on a paper strip; short phrases, not sentences"
+      },
+      "motion": [
+        "Assemble each scene piece by piece on the narration beats: pieces slide or drop in 250–400 ms with a small overshoot, never fly from off-screen corners.",
+        "Keep a slow camera drift (2–3% over the scene) so a still collage feels alive.",
+        "Move between scenes by reusing one piece as the bridge, or with a paper-tear wipe.",
+        "Keep generated pieces as separate layers so each one stays editable in Studio."
+      ],
+      "avoid": [
+        "Collages with more than eight pieces, small pieces that read as clutter, flattened single-image scenes, archival-looking images presented as real history."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-paper-collage-explainer/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/paper-collage-explainer.mp4",
+      "poster": "/showcase/paper-collage-explainer.jpg"
+    },
+    {
+      "id": "paper-diorama",
+      "name": "Paper Diorama",
+      "description": "Turn a history or process story into layered cut-paper diorama scenes with a slow camera push between paper planes. Use for history lessons, how-it-was-made stories and cultural explainers.",
+      "useFor": "history lessons, craft and process stories, short cultural explainers narrated by a voice.",
+      "look": {
+        "planes": "4–6 flat paper layers per scene (sky, far hills, mid buildings, near water, foreground prop), each with a soft drop shadow, `0 10px 8px` at 35% black",
+        "palette": "Warm dusk set: sky `#E58E5A` to `#F6DDB2`, sea `#2C5466`, hills `#7C918F`, buildings `#C9A27E` / `#B9805F`; night shifts the sky to `#1E2F4C`",
+        "texture": "Fine paper grain over everything (fractal noise, multiply, about 30%)",
+        "type": "One display serif for chapter titles on a torn paper label, a small spaced sans kicker for era or chapter"
+      },
+      "motion": [
+        "Open each scene as a pop-up: layers rise into place back to front, 280 ms apart, with a slight overshoot (700–1000 ms each).",
+        "Move the camera slowly (6–8% push over the whole scene); nearer layers move more than far ones.",
+        "Show change through light, not cuts: sky darkens over 2–3 s, windows switch on one by one at random 100–250 ms gaps.",
+        "Hold each finished scene at least 1.5 s before the next pop-up."
+      ],
+      "avoid": [
+        "Photo textures inside layers, more than one moving prop at a time, dates or numbers the brief does not supply."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-paper-diorama/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "paper-map-journey",
+      "name": "Paper Map Journey",
+      "description": "Make a paper-cut map video: a red route drawn between stops with pop-up landmarks and one fact per stop. Use for travel itineraries, destination introductions and expansion stories.",
+      "useFor": "travel explainers, itineraries, destination introductions and expansion stories (offices, stores, launches).",
+      "look": {
+        "map": "Cream paper base `#F3EEDF`, mint paper terrain `#BFE3D0`, water in pale blue; layered cut-paper edges with soft shadows",
+        "route": "One red line `#D7263D`, dashed while travelling, solid once completed",
+        "stops": "Paper-cut landmark or photo cutout per stop, with a small label tag",
+        "type": "Clean sans for place names; a bigger number for day or stop order"
+      },
+      "motion": [
+        "Open on the whole country or region, then zoom to the first stop (1–1.5 s ease-in-out).",
+        "Draw the route between stops along an SVG path; the camera follows the line head.",
+        "At each stop, pop the landmark up from the map like a pop-up book (300 ms), hold 2–4 s with one fact.",
+        "Close by pulling back to show the full completed route."
+      ],
+      "avoid": [
+        "Wrong geography or invented borders, more than five stops in 30 seconds, labels that overlap the route."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-paper-map-journey/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "paper-stop-motion",
+      "name": "Paper Stop Motion",
+      "description": "Explain how something works with flat cut-paper pieces, sticky notes and red marker notes, moved frame by frame. Use for science, engineering and how-it-works explainers.",
+      "useFor": "how-it-works topics (flight, weather, machines) explained in one or two scenes.",
+      "look": {
+        "cut-outs": "Flat paper shapes with a 6 px white border and a hard offset shadow `5px 7px` at 25% navy",
+        "palette": "Sky paper `#7EC3E6`, cream clouds `#F4EBD8`, red `#E8503A`, teal `#2E8FA3`, grass `#7DB65B`",
+        "notes": "Yellow `#FFE77A` and mint `#9FE0C8` sticky notes with tape, handwritten font (Caveat); red marker text `#D7322B` (Permanent Marker)",
+        "labels": "A torn cream title strip top left; a dark readout tag top right for one measured value"
+      },
+      "motion": [
+        "Move every piece on twos (12 poses per second) with a 1–2 px jitter so it feels shot by hand.",
+        "Show the mechanism with marker strokes drawn in 600–900 ms (arrows, squiggles), then let the object act.",
+        "Move the world, not the camera: background pieces slide past at different speeds while the hero stays near centre.",
+        "Slap notes on with a 400 ms overshoot; write marker text left to right in about 900 ms."
+      ],
+      "avoid": [
+        "Smooth tweens, gradients inside pieces, values not in the brief, marker text that crosses an arrow or a note."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-paper-stop-motion/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "pastel-flat-2d",
+      "name": "Pastel Flat 2D",
+      "description": "Make a narrated explainer in soft pastel flat 2D scenes: rounded shapes, gentle light changes, small character actions and short uppercase caption chips. Use for product introductions, brand education and calm how-it-works stories.",
+      "useFor": "product introductions, brand stories, onboarding and \"how it works\" explainers narrated without a presenter.",
+      "look": {
+        "palette": "Lavender `#B9A7D6`, peach `#F8D9C4`, mint `#BFE3D6`, blush `#F4A9A8`, butter `#FFD98A`; no pure black or white fills",
+        "shapes": "Flat vector, rounded corners (8–40 px), no outlines, at most one soft shadow tone per object",
+        "characters": "Simple round heads, dot eyes, small bodies; same proportions in every scene",
+        "light": "Sky and window colours shift to show time or progress",
+        "captions": "Dark rounded chip `#24212B`, cream uppercase monospace text, 18–22 px, bottom centre, two to five words"
+      },
+      "motion": [
+        "Hold each shot 3–5 s with a slow 4–8% push or pull so nothing is static.",
+        "Show progress through small changes: windows lighting one by one (250 ms each, 300–400 ms apart), a shutter rising in 0.9 s, bread rising over 1.5–2 s.",
+        "Change shots with a 300–400 ms cross-fade on a sentence boundary.",
+        "Swap captions on the spoken phrase with a small 200 ms scale-in."
+      ],
+      "avoid": [
+        "Saturated or neon colours, gradients on every object, long captions, characters changing proportions between shots, product claims the brief does not support."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-pastel-flat-2d/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "pixel-art-explainer",
+      "name": "Pixel Art Explainer",
+      "description": "Explain a topic as a retro pixel-art game scene with a character, a dialogue box and a facts counter. Use for gaming, retro and science topics aimed at a young or playful audience.",
+      "useFor": "game, retro-tech and simple science topics told as a tiny side-scrolling level.",
+      "look": {
+        "canvas": "Draw at 160×90 logical pixels and scale ×8 with nearest-neighbour; no anti-aliased edges",
+        "palette": "16 colours or fewer: night sky `#1B1F3B` → `#7C63A6`, sea `#2E6FB0` / `#4FA3D9`, sand `#E8C27A`, hero red `#D64545`, coin gold `#FFD447`",
+        "type": "A pixel font (Press Start 2P or similar) for HUD and dialogue, cream `#FFF6D8` on `#14162B` boxes with a 6 px cream border",
+        "layout": "HUD chips in the top corners, the scene in the middle, a dialogue box with a speaker tag along the bottom"
+      },
+      "motion": [
+        "Step all motion at 12 frames per second; sprites use 2-frame walk cycles.",
+        "Type dialogue at about 25 characters per second with a blinking caret; hold the full line 1 s.",
+        "Show the idea as an event in the level (water rises, a door opens) over 3–4 s, not as a text slide.",
+        "Reward each fact with a 600 ms pickup: sprite hop, star in the HUD, `+1 FACT` pop that fades in 400 ms."
+      ],
+      "avoid": [
+        "Smooth tweens or blur on sprites, real game characters or logos, facts the brief does not supply."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-pixel-art-explainer/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "pop-style",
+      "name": "Pop Style",
+      "description": "Cut a loud pop-art promo: flat primary colour blocks, Ben-Day dots, thick black outlines, speech bubbles, starbursts and a cut every second. Use for app launches, offers and announcements that must stop the scroll.",
+      "useFor": "app and feature launches, limited offers, event teasers and short social hooks aimed at a young audience.",
+      "look": {
+        "colour": "Flat blocks of yellow `#FFD21F`, hot pink `#FF3E8A`, cyan `#22C3E6`, off-white `#FFFDF5`; outlines `#111`",
+        "texture": "Ben-Day dot overlay (22 px grid, 15% black); sunburst stripes behind the hero",
+        "type": "Heavy condensed caps with a 5 px black stroke and a 9 px hard offset shadow",
+        "shapes": "Speech bubbles, starburst stickers, comic panels; every shape has a 6–8 px black outline and hard shadow",
+        "product": "The UI on a flat outlined phone, tilted 4–8°"
+      },
+      "motion": [
+        "Change background colour on every cut, roughly every 1.0–1.4 s, with a 3-frame white flash.",
+        "Titles punch in: scale from 140–160% to 100% in 0.3–0.45 s with an overshoot ease.",
+        "Words slam in from opposite sides in 0.28 s; stickers spin in from 0 with a back ease.",
+        "Comic panels drop in one by one (300 ms apart) with a slight tilt.",
+        "Land on a logo and slogan scene and hold it for at least 2 s with a small wiggle."
+      ],
+      "avoid": [
+        "Gradients, soft shadows, thin outlines, more than three colours plus black and white per scene, long sentences, real comic characters or anyone else's mascot."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-pop-style/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "premium-halo",
+      "name": "Premium Halo",
+      "description": "Make a high-end product promo on deep blue: a comet draws a glowing halo around the headline, the halo tilts into a light floor, the product rises into it and frosted glass spec chips orbit in. Use for premium hardware, wearables, audio and flagship app launches.",
+      "useFor": "premium hardware, wearables and flagship launches.",
+      "look": {
+        "background": "Radial deep blue: `#12306E` centre to `#040A20` edges",
+        "halo": "Cyan `#5CE1FF` ring, 8–10 px stroke with a strong glow, comet head in white-to-cyan, faint full-circle guide at 12%",
+        "product": "Centred, 70–75% of frame height, soft cyan rim glow, slow light sweep",
+        "type": "One clean geometric sans; 60–70 px headline with one cyan phrase; wordmark 40–46 px with 0.4 em letter spacing",
+        "chips": "Frosted glass cards (white 5–16% fill, 12 px blur, 1 px cyan edge), 30 px title and 18 px detail"
+      },
+      "motion": [
+        "The comet starts drawing the halo at frame 0 and closes the ring in about 1.7 s, then keeps orbiting.",
+        "Headline lines de-blur and rise inside the ring (600 ms, 300 ms stagger); the ring pulses once when it closes.",
+        "The ring tilts into a flattened floor ellipse below the product (1 s power3) while the product rises 260 px into place (1.1 s), then floats a few pixels.",
+        "Spec chips arrive from their corners (550 ms, 220 ms stagger) and drift ±8 px; the wordmark tightens in from wide spacing."
+      ],
+      "avoid": [
+        "More than four chips, chips covering the product, warm or neon accents next to the cyan, spec numbers not on the official spec sheet, fast spins of the product."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-premium-halo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "presenter-story",
+      "name": "Presenter Story",
+      "description": "",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-presenter-story/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "push-in-type",
+      "name": "Push-In Type",
+      "description": "Make a product promo where the camera keeps pushing forward through layers of big words until it lands on the logo. Use for app and SaaS launch teasers, feature one-liners and short brand openers.",
+      "useFor": "app and SaaS launch teasers, 6–15 s feature one-liners and brand openers built from a few short words.",
+      "look": {
+        "background": "Warm paper `#F2EEE6`, flat; thin crop-mark corners and faint guide lines in `#16161A` at 25%",
+        "type": "One heavy grotesk (e.g. Inter Tight 800), all caps, 2–3 words per layer, ink `#16161A`",
+        "accents": "One signal colour `#F0532B` for the key word, short yellow `#F7C534` slashes that fly past",
+        "layout": "Every layer centred on the same axis so the push reads as one camera move",
+        "end card": "Logo, product name and a one-line promise at normal scale on the paper"
+      },
+      "motion": [
+        "The camera never stops: each layer grows from about 60% to 100% over 0.8–1.2 s, then rushes past to 600–900% in 0.4–0.6 s with 6–12 px blur and fades out.",
+        "The next layer is already emerging behind the one leaving; overlap the two by 150–250 ms so there is no empty frame.",
+        "Push through a letter's counter (the hole in an O or A) when the copy allows it; it sells the depth.",
+        "Accent slashes cross the frame on each pass in 300 ms.",
+        "Ease into the end card over 0.8 s and hold it at least 2 s."
+      ],
+      "avoid": [
+        "More than three words per layer, rotating or tilting the camera, cutting instead of pushing, small body copy in the push."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-push-in-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "quantum-particles",
+      "name": "Quantum Particles",
+      "description": "Make a tech promo where thousands of fine particles drift, gather into shapes, swirl and finally form the logo mark. Use for AI, data, cloud and developer-tool launches.",
+      "useFor": "AI, data, cloud and developer-tool promos and logo openers of 6–15 s.",
+      "look": {
+        "background": "Deep navy `#050A1A` with a soft centre lift",
+        "particles": "700–3,000 dots of 2–4 px; white `#EAF0FF` and electric blue `#4C7DFF`, additive blending",
+        "shapes": "Simple geometric targets: ring, sphere, hex cluster, dot grid, the logo mark",
+        "type": "Clean geometric sans (e.g. Manrope 600–800) in white; one short line at a time below the shape",
+        "layout": "Shape centred and large (40–60% of frame height); type never overlaps the cloud"
+      },
+      "motion": [
+        "Start with particles already drifting so the first frame is alive.",
+        "Each gather takes 0.8–1.2 s with per-particle stagger of up to 300 ms, so the shape assembles rather than snaps.",
+        "Between shapes, break into a swirl or flow field for 1–1.5 s; keep velocities continuous.",
+        "Copy lines fade in 200 ms after a shape settles and out before it breaks.",
+        "The last gather forms the logo mark; the wordmark fades up beneath and the particles keep a subtle shimmer."
+      ],
+      "avoid": [
+        "Particles too large to read as dust, random jitter that hides the shape, text placed inside the cloud, more than two particle colours."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-quantum-particles/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "red-pen-archive",
+      "name": "Red-Pen Archive",
+      "description": "Add archive-paper graphics to a presenter video where one red pen circles, strikes and corrects claims with cited sources. Use for history, investigations and fact-checks.",
+      "useFor": "history, investigations and fact-checks where a claim is examined and corrected.",
+      "look": {
+        "paper": "Aged archive paper `#EFE6D2`, light fold lines and edge wear",
+        "type": "Typewriter face for documents and quotes; dates in larger type",
+        "accent": "One red pen `#C8102E`: circles, strike-throughs, margin notes and corrected numbers",
+        "evidence": "Documents, photos and screenshots the user supplied or cited, shown as paper inserts"
+      },
+      "motion": [
+        "Slide documents in like they are placed on a desk (slight rotation, 200–300 ms), then hold.",
+        "The red pen acts only on the spoken claim: circle it, strike it, write the correction beside it, each stroke 300–600 ms.",
+        "Push in slowly (2–4% scale over the shot) on the evidence being read.",
+        "Cut back to the presenter for the conclusion."
+      ],
+      "avoid": [
+        "Fabricated documents or quotes presented as real, correcting a claim without a source, more than one red mark per beat."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-red-pen-archive/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "relight-reveal",
+      "name": "Relight Reveal",
+      "description": "Reveal a product in a dark scene with sweeping light beams and a final full relight, with short lines of type between passes. Use for premium hardware, security and night-mode product promos.",
+      "useFor": "premium hardware, audio, security and \"see what was hidden\" product promos of 6–15 s.",
+      "look": {
+        "background": "Near black `#05080D` with a faint cool vignette",
+        "light": "One soft beam in warm amber `#FFB547` or the brand colour, 120–220 px wide with a heavy blur; a hot white core at 60%",
+        "product": "Product still or cutout, mostly in shadow; only the area under the beam is lit, plus a thin rim light",
+        "type": "Condensed bold sans (e.g. Barlow Condensed 700) in off-white `#EEF4F8`, 2–6 words per line",
+        "relight": "One moment where the whole frame floods with the beam colour and the product is fully lit"
+      },
+      "motion": [
+        "Open on darkness with the beam already moving; it crosses the product in 1.2–1.8 s and lights only what it touches.",
+        "A second pass comes from the opposite side, 0.3 s after a line of type fades up.",
+        "Build to the relight: two beams cross, then the frame floods in 250–400 ms and holds 1–1.5 s.",
+        "Drop back to dark for the logo lockup with a slow 3 s shimmer across the mark."
+      ],
+      "avoid": [
+        "Lighting the whole product before the relight, more than one beam colour, strobing faster than three flashes per second, text sitting on the beam's hot core."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-relight-reveal/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "retro-flat-scene",
+      "name": "Retro Flat Scene",
+      "description": "Make a two-tone flat illustration story on orange, with a character at a computer, big gesture close-ups and a burst reveal of the product. Use for AI tools and apps that want a warm, story-led promo instead of screenshots.",
+      "useFor": "AI builders, productivity apps and launch films that tell a \"before → click → result\" story in 4–6 shots.",
+      "look": {
+        "palette": "Orange ground `#F07F3C`, brown-black ink `#22140C`, cream `#FFF1DF` highlights; nothing else",
+        "drawing": "Flat vector shapes, 3–4 px ink outlines, rounded corners, no gradients; a soft cream glow allowed around screens",
+        "characters": "Simple silhouettes: round head, hoodie, no facial detail beyond two dots or closed eyes",
+        "type": "One display serif or wide sans for the hero word on screen; plain sans for small UI labels",
+        "ui": "Product screens redrawn as simple line icons, not screenshots"
+      },
+      "motion": [
+        "Establish the scene (person at desk, screen glowing) with a slow 3–4% push-in over 2 s.",
+        "Cut to a big hand or icon close-up; the gesture lands with a squash (90% → 105% → 100%) in 300 ms.",
+        "The reveal is a burst: cream rays shoot out from the screen in 400 ms, then shrink to a spiky badge behind the product mark.",
+        "Screen text types on at 40 ms per letter.",
+        "End on the icon, burst and product name in cream, held 1.5 s."
+      ],
+      "avoid": [
+        "Detailed faces, extra colours, real screenshots, more than one character, text longer than 5 words on any screen."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-retro-flat-scene/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "retro-print-poster",
+      "name": "Retro Print Poster",
+      "description": "Build a two-ink risograph-style poster: cream paper, halftone shapes, condensed type, slight misregistration and grain, with each ink layer stamping in. Use for gigs, events, sales and nostalgic announcements.",
+      "useFor": "gig and event posters, pop-ups and markets, seasonal sales and nostalgic brand moments.",
+      "look": {
+        "paper": "Cream `#F1E6CF` with fine noise grain and a soft warm edge burn",
+        "inks": "Two spot colours that overprint with multiply, such as red `#E2483A` and blue `#1F3F94`; never more than two plus paper",
+        "shapes": "Halftone dots (12–16 px grid) whose size grows toward one side; simple bold forms such as sun, waves, stripes",
+        "type": "Condensed display caps (150–180 px) for the headline; condensed sans caps for details",
+        "details": "A round badge, a rotated stamp or a ring of circular text; 1–3 px misregistration between inks"
+      },
+      "motion": [
+        "Halftone blooms from the centre outward over 1.5 s, so frame one already shows dots.",
+        "Line work slides in 0.5 s per layer with a 100 ms stagger, like a second pass through the press.",
+        "Headline lines stamp in one by one (320 ms, fast-in ease) with a short offset ghost in the other ink that settles into register.",
+        "Details type on in steps (0.6–0.7 s); a stamp lands at about 60% of the timeline with a 2-frame shake.",
+        "Keep a stepped 1 px registration wobble (6 per second) on one ink and slow drift on the big shape."
+      ],
+      "avoid": [
+        "Gradients, glossy highlights, photos of people, more than two inks, decorative text the user did not supply, misregistration so large the headline doubles."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-retro-print-poster/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/retro-print-poster.mp4",
+      "poster": "/showcase/retro-print-poster.jpg"
+    },
+    {
+      "id": "ring-mask-reveal",
+      "name": "Ring Mask Reveal",
+      "description": "Make a flat geometric promo where circles, pills and bars act as masks that open, overlap and carry words between scenes. Use for modular or design-led SaaS products that want a clean, playful brand film.",
+      "useFor": "design tools, builders, modular products and brand intros with a three-word idea (for example \"plan, build, ship\").",
+      "look": {
+        "palette": "Ink `#24183F`, orange `#FF8A3D`, sky `#7CC4FF`, paper `#EEF0F6`; flat fills only",
+        "shapes": "Circles, rounded pills and full-height bars; overlaps change colour where two shapes cross",
+        "type": "One tight sans, 600–700 weight; words sit inside a shape and are clipped by it",
+        "layout": "Shapes fill most of the frame; a small logo stays top right on every scene"
+      },
+      "motion": [
+        "Circles expand from points to full size in 500–700 ms with a soft overshoot, revealing the word inside.",
+        "Three circles slide together and morph into three vertical bars (700 ms), each carrying one word.",
+        "A bar widens to fill the frame and becomes the next background; that is the scene cut, no fades.",
+        "Text is masked, never faded: it slides through the shape edge and is clipped by it (300–400 ms).",
+        "End on one circle closing onto the logo, held 1.5 s."
+      ],
+      "avoid": [
+        "Gradients, drop shadows, more than four colours, words split across two shapes for longer than a transition, linear easing."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-ring-mask-reveal/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "runway-rebel",
+      "name": "Runway Rebel",
+      "description": "Pair bold white uppercase words with thin yellow serif numerals over a presenter video, plus an occasional full-screen yellow card. Use for creator advice, fashion talk and hot takes recorded by the creator.",
+      "useFor": "creator advice, fashion and lifestyle opinions, and short punchy talks with one or two numbers.",
+      "look": {
+        "words": "Extra-bold geometric sans, uppercase, white `#FFFFFF`, stacked in two lines with a staggered indent",
+        "numerals": "Hairline high-contrast serif in yellow `#F2F21B`, larger than the words and overlapping them",
+        "card": "Full-screen yellow `#F2F21B` with navy `#10204A` words filled by a slice of the presenter shot",
+        "layout": "Words in the lower third or beside the face; numerals behind or beside the words"
+      },
+      "motion": [
+        "Words rise 20 px with a short fade (200–250 ms) one line at a time.",
+        "Thin numerals draw or fade in slowly (500–700 ms) after the words, so the weight contrast reads.",
+        "The yellow card cuts in on the strongest line, holds 1–1.5 s, then cuts back on the next sentence.",
+        "Keep the presenter shot steady; a gentle 2% push-in at most."
+      ],
+      "avoid": [
+        "Yellow on the bold words, more than one numeral on screen, cards on every line, words over the face, invented counts."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-runway-rebel/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "sale-carousel",
+      "name": "Sale Carousel",
+      "description": "Turn 3 to 7 sale products into one carousel video: a title card, one card per product",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-sale-carousel/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "sale-countdown",
+      "name": "Sale Countdown",
+      "description": "Make a short sale countdown teaser: giant digits roll down to the true number of",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-sale-countdown/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "sale-promo",
+      "name": "Sale Promo",
+      "description": "Turn one sale offer into a punchy 10 or 15 second promo video: the occasion, the",
+      "useFor": "",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-sale-promo/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "shortlist-shorts",
+      "name": "Shortlist Shorts",
+      "description": "Cut one long podcast, interview, course or livestream into stand-alone vertical shorts by building a scored shortlist first, then finishing one short for approval before the batch. Use when the user wants clips, highlights or shorts from a long recording.",
+      "useFor": "cutting one long podcast, interview, course or livestream into several stand-alone vertical shorts.",
+      "look": {},
+      "motion": [],
+      "avoid": [],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-shortlist-shorts/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "shot-breakdown",
+      "name": "Shot Breakdown",
+      "description": "Break a reference video into a shot-by-shot board: one card per shot with a frame grab, timecode, shot size, lens, movement, why it cuts there and what it adds to the story. Use before recreating a reference or briefing a shoot.",
+      "useFor": "studying a reference film, ad or trailer before recreating its rhythm, or briefing a shoot from it.",
+      "look": {
+        "board": "Charcoal `#131518`, cards `#1C1F24`, cream text `#EDE6D6`",
+        "accent": "Amber `#F2A541` only on the turning-point shots and the playhead",
+        "type": "Plain sans for notes, monospace for timecodes and shot numbers",
+        "layout": "Three-column grid, one card per shot: grab on top, then Frame, Lens, Cut and Why rows; a strip of all shots above"
+      },
+      "motion": [
+        "When the board is rendered as video, a playhead crosses the shot strip and each card fills as it passes that cut.",
+        "Grab wipes in over 0.4 s; note rows follow with a 100 ms stagger.",
+        "Six shots build in about 3 s; then the turning points get the amber outline and the rest dim to 55%.",
+        "Finish on the one-line visual rule for the whole sequence."
+      ],
+      "avoid": [
+        "Describing only what is visible without saying why; stating lens or focal length as fact when it is an estimate (mark it); notes about frames nobody inspected; copying the reference's text or footage into the user's own video."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-shot-breakdown/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "shutter-bands",
+      "name": "Shutter Bands",
+      "description": "Make a bold typographic promo where horizontal colour bands slide across like a shutter to switch between scenes of big condensed words. Use for brand launches, service promos and short social teasers.",
+      "useFor": "punchy promos built from a few strong words, a promise and a logo.",
+      "look": {
+        "palette": "Three flat colours: navy `#0E1A2B`, ivory `#F2EEE6`, one loud accent such as orange `#FF5A1F`",
+        "type": "A tall condensed display face in caps for single words (180–220 px); a heavy grotesk for sentences (130–150 px)",
+        "bands": "Six equal horizontal strips covering the frame, each a single flat colour",
+        "rows": "Scenes are built from three full-width rows, alternating dark and light, each holding one word or one short phrase",
+        "end card": "Logo and one plain tagline on navy"
+      },
+      "motion": [
+        "Opening rows carry marquee words that drift sideways at a steady pace, alternate rows moving in opposite directions.",
+        "Shutter transition: bands slide in from alternating sides in 300–350 ms with 30–40 ms stagger, the scene swaps underneath, then the bands exit to the opposite side.",
+        "Inside a scene, each row slides in on its own (450 ms, expo out) so the sentence builds row by row.",
+        "Hold every scene 1.2–1.8 s; use a slow 3–4% scale push on held text so it never freezes."
+      ],
+      "avoid": [
+        "More than three colours, words over eight letters in condensed rows, invented stats, more than four shutters in 15 s."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-shutter-bands/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "smooth-wipes",
+      "name": "Smooth Wipes",
+      "description": "Make a punchy product promo where flat colour panels with rounded corners wipe across the frame between big type beats. Use for app launches, offers and short social promos.",
+      "useFor": "app launches, feature promos and offers told in 4–6 short beats.",
+      "look": {
+        "colours": "Three flat brand colours, e.g. forest `#0E3B2E`, cream `#F3EFE4`, coral `#FF6B4A`; text always in one of the other two",
+        "panels": "Full-frame rectangles with 60–120 px corner radius on the leading edge",
+        "type": "Heavy condensed sans (e.g. Anton or Oswald 700), all caps, 2–3 words per beat, 30–60% of frame height",
+        "product": "One product UI card or phone frame for the proof beat",
+        "logo": "Small logo top left on every beat; large lockup on the end card"
+      },
+      "motion": [
+        "Each wipe crosses the frame in 450–650 ms with a strong ease-in-out; the rounded leading edge leads.",
+        "The new beat's type rides in on the panel, 80–150 ms behind its edge, so text and panel move as one.",
+        "Alternate wipe directions (right, up, left) to keep rhythm; one beat every 1.2–1.8 s.",
+        "The proof beat can count a number up or tick a UI state while it holds.",
+        "End on the logo with a 2 s hold."
+      ],
+      "avoid": [
+        "Sharp-cornered or diagonal wipes, gradients, more than three colours, numbers the user did not give."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-smooth-wipes/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "spec-sheet",
+      "name": "Spec Sheet",
+      "description": "Add a spec-table overlay to a presenter review: black dot-matrix table, condensed type and a red row for the spec being discussed, with values appearing as they are spoken. Use for gadget, software and pricing reviews.",
+      "useFor": "gadget, camera, software and pricing reviews where numbers matter.",
+      "look": {
+        "table": "Black panel `#0B0B0B`, dot-matrix or monospace figures, hairline row rules `#333`",
+        "type": "Condensed sans in caps for labels, tabular numbers for values",
+        "accent": "One red highlight row, `#E5322D`, for the spec currently being discussed",
+        "placement": "Side panel (16:9) or lower half (9:16); the presenter stays visible"
+      },
+      "motion": [
+        "Add a row the moment the spec is said: label slides in 6–8 px, value counts or flips to its final number in 300–500 ms.",
+        "Move the red highlight to the active row; previous rows stay visible in grey.",
+        "Comparisons use two aligned columns, never two separate tables.",
+        "Collapse the panel when the talk moves away from specs."
+      ],
+      "avoid": [
+        "Numbers that were not spoken or sourced, more than eight rows, animated counters on values that are not quantities, red used for anything except the active row."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-spec-sheet/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "splash-float-product",
+      "name": "Splash Float Product",
+      "description": "Burst a product into a splash with its ingredients — fruit slices, ice, leaves, droplets — that fly out and then hang weightless in layered depth around it. Use for drinks, snacks, beauty and fresh food ads.",
+      "useFor": "drinks, snacks, sauces, skincare and fresh food where the ingredients are the story.",
+      "look": {
+        "background": "A soft radial gradient in one fresh hue, such as mint `#E4F7EC` to `#6FBFA6`",
+        "product": "The real pack, tilted 6–10°, centred or on the right half, 65% of frame height",
+        "splash": "Liquid tongues in the product's own colour radiating behind the pack, semi-opaque with white highlights",
+        "floaters": "Three depth layers: far small and blurred, mid behind the pack, near large and sharp in front",
+        "type": "A heavy sans headline (80–100 px) on the empty side and one short pill tag"
+      },
+      "motion": [
+        "The pack rises in 0.7 s with a light overshoot; the splash erupts behind it 0.5 s later (0.7 s, strong ease out).",
+        "Ingredients burst out from the pack's top with exponential slowdown: most travel in 0.6 s, then hover.",
+        "While hovering, everything bobs on slow sines (8–10 px) and turns gently; the pack sways ±6°.",
+        "The camera pushes in 8% across the shot; copy builds line by line after the burst."
+      ],
+      "avoid": [
+        "Ingredients the product does not contain, splash colours that contradict the flavour, floaters covering the logo, chaotic motion with no hover phase, more than about 25 floating pieces."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-splash-float-product/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "split-slot-type",
+      "name": "Split Slot Type",
+      "description": "Cut words into slices that slide apart and reassemble, and spin a slot-machine column to swap one benefit word at a time. Use for product promos that rotate through features, audiences or use cases.",
+      "useFor": "promos that keep one fixed phrase and swap the last word (\"Back up your photos / notes / code\"), or a headline that breaks to reveal the next.",
+      "look": {
+        "background": "Deep night `#0A1018`, flat, no texture",
+        "type": "Rounded geometric heavy sans; white `#F2F5F8` for the fixed phrase, mint `#2FD6A3` for the word that lands",
+        "slot window": "Fixed word baseline; neighbours above and below dimmed to 35% and clipped by a soft mask",
+        "layout": "One line centred, or left-aligned phrase plus slot column; end card logo with a one-line tagline"
+      },
+      "motion": [
+        "Split: the word is cut into 3–5 horizontal slices that shoot apart sideways with motion blur (300–400 ms) and lock back into the next word.",
+        "Slot: the column spins with accelerating then decelerating easing (600–900 ms), overshoots 4–6 px and settles; the landed word turns mint.",
+        "Hold each landed word 700–1000 ms before the next spin.",
+        "Optional scatter: letters fly out as loose glyphs and regroup into the logo (≤1 s)."
+      ],
+      "avoid": [
+        "Swap words that differ wildly in length, spins with no hold, more than one accent colour, slicing the logo."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-split-slot-type/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "step-by-step-tutorial",
+      "name": "Step By Step Tutorial",
+      "description": "Turn one product into a short how-to: one close-up per step, a big step number, a short caption and a progress bar. Use for accessories, kitchen tools, skincare and gadgets that need a few clear steps.",
+      "useFor": "product how-tos with three to five steps.",
+      "look": {
+        "background": "Warm neutral set, `#F1E9DE` wall and `#C9A47E` counter; one product in focus",
+        "step badge": "Large serif numeral `01`–`05` in `#2A2420` with a small caps label, top left",
+        "caption": "White pill `#FFFBF5`, one sans font at 32–36 px, the key words in `#C2552F`",
+        "progress": "One thin segment per step across the top, filling while the step plays",
+        "framing": "Wide establishing shot, then a tight close-up on the part that matters for each step"
+      },
+      "motion": [
+        "Push in from the wide shot to each step's detail in 500–700 ms with an ease-in-out; hold the close-up while the action happens.",
+        "Each step lasts 2–3 s. The badge rolls up and the next one rolls in (350–400 ms) on the cut.",
+        "Show the action itself changing: a level rising, a number counting, a part clicking in.",
+        "End on the finished result in a wider frame with a small \"done\" chip."
+      ],
+      "avoid": [
+        "More than five steps, captions longer than seven words, steps the product cannot actually do, hands or faces that change between shots."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-step-by-step-tutorial/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "sticker-bounce",
+      "name": "Sticker Bounce",
+      "description": "Make a playful promo where benefits arrive as die-cut stickers with white borders and offset shadows that bounce, stack and wobble. Use for creator tools, social apps and consumer products with short, upbeat claims.",
+      "useFor": "creator and social apps, consumer launches, feature lists with 3–4 short benefits and upbeat ads for short-form feeds.",
+      "look": {
+        "background": "Flat sky blue `#93D0FF` (or one brand pastel)",
+        "stickers": "Shapes with a 6–10 px white border, 3 px navy `#121A3A` outline and a hard navy offset shadow (6–10 px down-right)",
+        "colours": "White, orange `#FF7A1A` and navy only on stickers",
+        "type": "Rounded heavy sans (800–900 weight), navy, short lowercase lines; the hero word in caps as its own sticker",
+        "shapes": "Star burst, arrow, blob hand, speech bubble, heart; 2–4 on screen"
+      },
+      "motion": [
+        "Each sticker pops: scale 0 → 112% → 96% → 100% with a slight rotation (±6°), 350–450 ms.",
+        "Stickers arrive in a 120–200 ms stagger, layered so later ones overlap earlier ones.",
+        "Held stickers wobble gently (±2° over 1.2 s) so the frame never feels frozen.",
+        "Benefit lines stack one per beat, each with a little drop-in of 20 px.",
+        "Exit by peeling: a sticker scales to 0 with a quick tilt in 200 ms; end on the logo as one big sticker."
+      ],
+      "avoid": [
+        "Soft blurred shadows, gradients, more than three sticker colours, stickers covering text, bounce on every element at once."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-sticker-bounce/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "sticker-peel",
+      "name": "Sticker Peel",
+      "description": "Peel each scene off like a sticker to reveal the next: a corner curls, the paper back shows, and the next frame sits underneath. Use for drops, announcements, playful promos and list videos.",
+      "useFor": "playful transitions in promos, drops and list videos.",
+      "look": {
+        "scenes": "Full-frame flat colours, e.g. `#FF6B35`, `#127C77`, `#F4EEE2`, each with one big line of type",
+        "paper back": "Off-white `#F1ECE3` shading to `#BFB5A6` at the fold, so the curl reads as paper",
+        "shadow": "Soft drop shadow under the lifted part, about 10 px offset and 14 px blur",
+        "stickers": "Small die-cut badges with an 8–12 px white outline and a short drop shadow",
+        "type": "One heavy display font plus one editorial serif; text stays inside the safe area"
+      },
+      "motion": [
+        "Start with a small corner lift (about 0.5 s) so the viewer sees what is about to happen.",
+        "Peel along a straight diagonal fold in 1.2–1.7 s with an ease-in-out; vary the corner between transitions.",
+        "The next scene's content is already in place underneath; only small stickers pop in after the peel (back-out, 400–500 ms).",
+        "Keep at least 1.5 s of readable hold between peels."
+      ],
+      "avoid": [
+        "Peeling in random directions, a flap with no shading (it reads as a wipe), two peels at once."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-sticker-peel/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "storyboard-to-motion",
+      "name": "Storyboard To Motion",
+      "description": "Turn an approved static storyboard into a multi-shot motion piece where every shot is its own editable composition that settles exactly on its storyboard frame. Use for product promos and launch films planned frame by frame first.",
+      "useFor": "product promos, launch films and feature explainers whose frames were approved as stills before animation.",
+      "look": {
+        "settled frame": "The approved storyboard frame itself: same layout, copy and crop",
+        "palette": "Taken from the storyboard or Brandkit; sample: navy `#16223A`, sun yellow `#FFD54A`, paper `#EEF1FA`",
+        "type": "The storyboard's display face for headlines and one text face for UI and body copy",
+        "text": "Headlines, numbers and labels stay live text so they can be edited later; never baked into images"
+      },
+      "motion": [
+        "One composition per shot, placed in order. Do not merge the film into one composition.",
+        "Each shot has three phases: enter 0.4–0.8 s, hold the exact storyboard state for at least 1.2 s, exit 0.3–0.5 s.",
+        "Layers enter in reading order: background, headline, product proof, labels, accent; 80–120 ms stagger.",
+        "Use one shared easing family for the whole film (fast-out entrances, ease-in exits).",
+        "The next shot enters already moving in the direction the last one left, so no frame between shots is blank."
+      ],
+      "avoid": [
+        "Animating before the stills are approved; simplifying product UI until it no longer explains the feature; idle drift, bounce or random rotation with no job; everything entering at once; an outgoing shot that fades to nothing on its last frame."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-storyboard-to-motion/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "storybook-myth",
+      "name": "Storybook Myth",
+      "description": "Tell a fable, myth or legend as painted picture-book scenes with a parchment text page and drifting light. Use for folk tales, bedtime stories and mythology explainers.",
+      "useFor": "fables, myths, legends and bedtime stories narrated over a few painted scenes.",
+      "look": {
+        "painting": "Watercolour-style night or dusk scenes: soft washes, wobbly hill edges, gentle paper grain (soft-light, about 55%)",
+        "palette": "Night sky `#0D1838` → `#6E5E8C`, hills `#283862` / `#131E3A`, moon `#F6E7B0`, lantern gold `#FFD27A`, hero orange `#E07A35`",
+        "type": "An old-style serif (Cormorant Garamond or similar): italic gold title `#F2D58A`, story lines in dark brown on a parchment page `#F1E4C6` with a red drop cap `#A33A2A`",
+        "layout": "Title top left, one painted scene full frame, the story page low on the left"
+      },
+      "motion": [
+        "Push the camera in slowly, 5–6% over a scene.",
+        "Move the hero along a path with a walk cycle; small props (tail, lantern) swing on their own sine.",
+        "Let light carry the magic: stars join into a shape line by line (300 ms apart), glows grow over 1.5–2 s, motes drift along an arc.",
+        "Write each story line onto the page in about 1.5 s; crossfade the page between lines in 300 ms."
+      ],
+      "avoid": [
+        "Retelling a protected modern book or film, scary imagery for young audiences, more than one story line on the page, claiming a myth's origin or date without a source."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-storybook-myth/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "surreal-3d-poster",
+      "name": "Surreal 3D Poster",
+      "description": "Build a surreal 3D product poster: the product stands in a soft sculptural world of tubes, arches or floating forms in one muted palette, with oversized thin type behind it. Use for beauty, wellness and design-led product launches.",
+      "useFor": "beauty, wellness and design-led products that sell on mood rather than specs.",
+      "look": {
+        "world": "Smooth clay-like forms — looping tubes, arches, spheres, steps — in one tone, e.g. stone `#D9D3C7` with shadows `#B8B0A2`",
+        "light": "Large soft key from the top left, gentle ambient occlusion, no hard specular spots",
+        "product": "Centre, 45–60% of the frame height, standing on or inside a form, crisp and true to the photo",
+        "type": "Oversized thin sans or serif word behind the product, `#FFFFFF` or a tone 10% lighter than the world; small script or caps tagline",
+        "icons": "Up to four thin line icons with two-word labels near the bottom"
+      },
+      "motion": [
+        "Forms drift and rotate slowly (5–10° over the whole shot), each on its own sine timing; nothing snaps.",
+        "The product rises from behind a form or a sphere rolls aside to reveal it, 900–1200 ms, ease in-out.",
+        "The big word scales from 1.08 to 1.0 behind the product over 2 s, so depth reads.",
+        "Icons fade up last, 120 ms apart."
+      ],
+      "avoid": [
+        "More than two hues, glossy plastic look, forms crossing the product label, physics-breaking speed."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-surreal-3d-poster/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "talking-head-recreation",
+      "name": "Talking Head Recreation",
+      "description": "Re-edit the creator's own talking-head footage with the cutting rhythm and packaging of a reference video they like: punch-ins, caption style, text cards, name tags and pacing, mapped beat by beat to their own words. Use when a creator asks to edit theirs like that one.",
+      "useFor": "creators who have their own talking-head recording and a reference edit whose style they want.",
+      "look": {
+        "captions": "Measured from the reference; sample: condensed caps, white, lime `#C6FF3D` keyword",
+        "punch-ins": "Reference zoom amount, usually 110–120%, centred above the eyes",
+        "text cards": "Reference card colour and two-word rhythm; sample: black with one lime word",
+        "name tag": "Reference position and length; sample: lower left, accent bar, 1.5 s"
+      },
+      "motion": [
+        "First build a beat map of the reference: every cut, zoom, card, tag and B-roll with its timecode and job.",
+        "Map each beat to the creator's line that does the same job (key line, number, list, call to action); match function, not timestamp.",
+        "Keep the average shot length within ±20% of the reference.",
+        "Punch-ins snap in about 120 ms on the key word; cards hold 1–1.5 s."
+      ],
+      "avoid": [
+        "Copying the reference's words, music, logos or footage into the output; forcing a beat where the creator says nothing that fits; punch-ins that crop the chin or forehead; captions that cover the mouth."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-talking-head-recreation/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "time-freeze",
+      "name": "Time Freeze",
+      "description": "Freeze one dramatic moment while the camera keeps moving: splash drops, leaves and people hang in the air, the frame dollies around them, then time resumes. Use for sports, dance, product splashes and action highlights.",
+      "useFor": "action highlights, dance moves and product splashes.",
+      "look": {
+        "frozen moment": "One clear subject at the peak of action, with particles (water, leaves, dust) around it",
+        "depth": "Three to five layers: far background, mid scenery, subject, foreground particles",
+        "freeze grade": "A cool tint over the frame while frozen, e.g. `rgba(40,60,110,.4)` at the edges",
+        "hud": "Small timecode and shutter label on dark pills `rgba(30,20,30,.45)`; the timecode stops on freeze",
+        "type": "One clean grotesk such as Space Grotesk; a short title after time resumes"
+      },
+      "motion": [
+        "Play real motion for 1.5–2 s, then freeze on the peak with a 60 ms white flash.",
+        "While frozen (3–4 s), move the camera: a slow lateral dolly plus a 15–25% push-in, each layer shifted by its depth (far 0.2×, mid 0.5×, subject 1×, foreground 1.5×).",
+        "Nothing in the scene moves during the freeze; only the camera does.",
+        "Release with a second, softer flash and let the action finish within about 1 s."
+      ],
+      "avoid": [
+        "Particles that keep drifting while frozen, a camera move faster than the action, freezing on a blurry frame, more than one freeze per clip."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-time-freeze/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "translucent-glass",
+      "name": "Translucent Glass",
+      "description": "Make a soft product promo on layered translucent gradient ribbons: a frosted glass card, short lines that swap one at a time and a thin line icon that changes with each line. Use for calm SaaS launches, productivity apps and feature intros that should feel premium and light.",
+      "useFor": "calm launches and feature intros told as problem → fix → name.",
+      "look": {
+        "background": "Off-white `#FFF4EE` with 3–4 large ribbons in peach `#FFB199`, coral `#FF6F7D`, apricot `#FFD39A`, rose `#F7A6C1`; 50–85% opacity, multiply, 6 px blur",
+        "glass card": "Centred, ~60% of frame width, 40 px radius, white 30–60% fill, 14 px backdrop blur, white edge",
+        "type": "One rounded geometric sans, bold 50–60 px for the line, one accent word in coral `#E2575B`; wordmark 90–110 px",
+        "icons": "Single-weight line icons (6–8 px stroke) with a peach-to-coral gradient, drawn inside the card",
+        "extras": "At most two small glass chips with feature names; one dotted sunburst above the final wordmark"
+      },
+      "motion": [
+        "Ribbons drift the whole time (60–140 px over 8 s, sine); the card only settles 6% on entry.",
+        "Swap lines every 1.5–2 s (out 350 ms, in 450 ms); one line at a time.",
+        "The icon follows the story: scattered shapes wobble on the problem, then collapse into one connected symbol on the fix (600–900 ms).",
+        "End on the wordmark under a rotating sunburst (1.4 s); hold at least 1.5 s."
+      ],
+      "avoid": [
+        "Saturated or dark backgrounds, more than one accent colour on the card, long paragraphs, hard cuts, icons in mixed stroke weights, claims the site does not make."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-translucent-glass/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "velocity-lines",
+      "name": "Velocity Lines",
+      "description": "Make a fast promo where blue speed streaks, motion-blurred words and pulsing rings sell performance. Use for fitness, sports, delivery and any product whose main claim is speed or power.",
+      "useFor": "fitness apps, sports gear, fast delivery, performance software and launch teasers with one strong verb.",
+      "look": {
+        "palette": "Night navy `#0D1220`, electric blue `#3D7BFF`, pale blue `#8EB4FF`, off-white `#EEF1F7`",
+        "streaks": "Thin horizontal lines, 2–6 px, 120–600 px long, white to blue, fading at the tail",
+        "type": "Extra-wide or extended heavy sans, 140–200 px, one word per beat; italic only on the speed word",
+        "rings": "Concentric blue rings from the frame centre behind a key word",
+        "icons": "Thin 3 px line icons in blue or white inside circles"
+      },
+      "motion": [
+        "Words arrive on the beat: slide in from the right with horizontal motion blur, 180–250 ms, then snap still.",
+        "Streaks rush right to left at varying speeds behind every word change; density peaks for 300 ms, then thins.",
+        "Rings pulse outward from the centre every 500 ms during the main claim.",
+        "Icons draw their outline in 400 ms while a circle draws around them.",
+        "Final card is calm: logo writes on letter by letter over 600 ms with no streaks."
+      ],
+      "avoid": [
+        "Streaks crossing text, blur left on a word that should be read, more than one word moving at once, rainbow colours."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-velocity-lines/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "website-launch",
+      "name": "Website Launch Film",
+      "description": "Make a 15–30 second launch film from a product website, using its real logo, colours, copy and screenshots in one motion style (kinetic type, isometric card flight or chalk blueprint). Use for product and feature launches.",
+      "useFor": "a 15–30 s product or feature launch made from the product's own website.",
+      "look": {},
+      "motion": [
+        "Cut on the beat of the music (pick the track first and mark beats). Each benefit holds long enough to read twice. Use one easing family for the whole film. Screens are real captures, never mock UI."
+      ],
+      "avoid": [
+        "Invented features or metrics, fake customer logos, more than three benefits, mixing two motion styles in one film."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-website-launch/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "whiteboard-doodle",
+      "name": "Whiteboard Doodle Explainer",
+      "description": "Make a narrated whiteboard-doodle explainer: simple line drawings drawn in sync with the voice and a camera that pans along one long board. Use for lessons and step-by-step processes.",
+      "useFor": "lessons, step-by-step processes and concept explainers narrated without a presenter.",
+      "look": {
+        "board": "Clean white, no frame",
+        "drawings": "Simple black line doodles (SVG paths, 3–4 px stroke), one flat accent colour for the focus object",
+        "text": "Handwritten-style labels, five words or fewer",
+        "layout": "One idea per board; boards connect left to right like a long whiteboard"
+      },
+      "motion": [
+        "Draw each doodle along its path in sync with narration (0.6–1.5 s per object), labels written after the object.",
+        "Pan the camera to the next empty area of the board instead of cutting; the board history stays visible.",
+        "Use the accent fill only when the narration names the key object.",
+        "Finish with a pull-back showing the whole board as the summary."
+      ],
+      "avoid": [
+        "Detailed illustrations, more than one accent colour, drawing that starts before the narration mentions it, a hand prop that covers the drawing."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-whiteboard-doodle/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    },
+    {
+      "id": "whiteboard-marker",
+      "name": "Whiteboard Marker",
+      "description": "Add hand-written whiteboard graphics to a presenter video: marker keywords in blue and coral, arrows that link ideas as they are said. Use for concept breakdowns and lessons recorded by the creator.",
+      "useFor": "concept breakdowns and whiteboard-style lessons over a presenter recording.",
+      "look": {
+        "board": "White `#FAFAF7` with a very light grid or none",
+        "ink": "Handwritten-style font for keywords; marker blue `#2F6BFF` for ideas, coral `#FF6F59` for the contrast or warning",
+        "connectors": "Hand-drawn arrows, circles and underlines as SVG paths with slightly irregular strokes",
+        "layout": "Ideas accumulate on one board; earlier items dim to 40% instead of disappearing"
+      },
+      "motion": [
+        "Animate keywords as if written: SVG stroke-dashoffset or a left-to-right mask, 400–700 ms per word.",
+        "Draw an arrow only when the presenter links two ideas; the arrow finishes before the second idea appears.",
+        "Use coral once per board for the \"but\" or the mistake.",
+        "End each section on the completed board for 1.5–2 s, then return to the presenter."
+      ],
+      "avoid": [
+        "Clip-art icons, typed computer fonts for keywords, boards with more than six ideas, arrows that do not match a spoken link."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-whiteboard-marker/SKILL.md",
+      "status": "rendered",
+      "film": "/showcase/whiteboard-marker.mp4",
+      "poster": "/showcase/whiteboard-marker.jpg"
+    },
+    {
+      "id": "wireframe-style",
+      "name": "Wireframe Style",
+      "description": "Package a presenter video with letter-by-letter wide red keywords, small script lead-ins and quick cuts to hollow line-drawn wireframes of the objects being named. Use for tech, gear and setup talks recorded by the creator.",
+      "useFor": "setup tours, gear talks and tech opinions with one presenter.",
+      "look": {
+        "base": "The real recording; object inserts sit on a dark teal backdrop `#10313A`",
+        "keyword": "Extra-wide sans in red `#E3264A`, 80–110 px, wide tracking, one or two words per beat",
+        "lead-in": "Small white handwritten script `#F4EFE6` above the keyword, three to five words",
+        "wireframe": "Hollow white line drawing `#EAF6F8`, 1.5 px strokes, mesh rings, thin grey dimension lines `#9FC3C9` with a short measurement label"
+      },
+      "motion": [
+        "Keywords appear letter by letter on the spoken word: each letter pops from 30% to 100% in 200–250 ms, 50–70 ms apart.",
+        "Cut to an object insert with a soft white flash (50% opacity, under 250 ms) when the speech names the object.",
+        "Draw the wireframe along its strokes in 0.8–1.2 s; dimension lines follow 200–300 ms later.",
+        "Push 3–5% on every insert; return to the presenter for the conclusion."
+      ],
+      "avoid": [
+        "Keywords on every sentence, wireframes of objects never mentioned, measurements that were not supplied, inserts longer than their sentence."
+      ],
+      "licence": "Apache-2.0 (upstream repository)",
+      "source": "vendor/openmotion/style-skills/openmotion-wireframe-style/SKILL.md",
+      "status": "recipe",
+      "film": "",
+      "poster": ""
+    }
+  ]
+}

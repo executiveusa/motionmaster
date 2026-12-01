@@ -18,6 +18,7 @@ import './styles/sections.css';
 import './styles/responsive.css';
 import './styles/film.css';
 import './styles/loop.css';
+import './styles/collection.css';
 
 import { initClips } from './modules/clips';
 import { initFilm, initHeroFilms, initFilmSound } from './modules/film';
@@ -33,6 +34,7 @@ import { initLoop } from './modules/loop';
 import { initPromptEnhancer } from './modules/prompt-enhancer';
 import { initLocale } from './modules/locale';
 import { initProjectEditor } from './modules/project-editor';
+import { initShowcase } from './modules/showcase';
 import { initProductShell } from './modules/product-shell';
 import './styles/simplified.css';
 import './styles/project-editor.css';
@@ -54,6 +56,7 @@ function boot(): void {
   initLoop();
   initPromptEnhancer();
   initProjectEditor();
+  initShowcase();
   initProductShell();
   initMobileBar();
   initLocale();

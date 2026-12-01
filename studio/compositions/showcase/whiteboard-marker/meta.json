@@ -1,0 +1,8 @@
+{
+  "title": "Whiteboard Marker",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A board, a marker, and three ideas that arrive in order and point at each other.",
+  "prompt": "A 6.8s whiteboard film on paper. The heading \"Three ideas, one board\" sets at the top left (0.0-0.5s). \"Ask first\" is written, a hand-drawn arrow points to \"Then build\", and a second arrow points to \"But keep it short\" set in the accent on a marker block (1.0-5.2s). Hold, then exit. The arrows are drawn as strokes, not clip art.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-whiteboard-marker/SKILL.md"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Retro Print Poster",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A two-colour riso poster: a halftone field, a black sun, orange rays, and a misregistration ghost under the type.",
+  "prompt": "A 5.5s retro print poster on paper. A halftone dot field grows toward the centre (0.0-1.2s) and a black sun rises with accent rays around it (0.6-2.0s). The words \"PRINT\" and \"RUN\" set large with a misregistration ghost (1.2-2.6s), and a date label sets at the bottom (2.8-3.4s). Hold, then exit. The halftone is ink, not the accent: a riso print is black plus one spot colour, and the spot colour stays on the rays and the ghost.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-retro-print-poster/SKILL.md"
+}

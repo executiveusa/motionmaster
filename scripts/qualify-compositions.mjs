@@ -82,6 +82,11 @@ const tokens = JSON.parse(
 const SETS = [
   { dir: "motion-library", kind: "composition" },
   { dir: "reelforge", kind: "block" },
+  /* The house's own showcase films are compositions too. They are measured
+     the same way — mounted, filled from the neutral brief, and put through
+     `hyperframes check` — because a scene the house shows on its page has
+     to survive being filled with somebody else's words. */
+  { dir: "showcase", kind: "composition" },
 ];
 
 function compositions() {
@@ -192,9 +197,13 @@ function qualify(composition) {
     const patched = declareFonts(localiseGsap(html, "./")).html;
     writeFileSync(join(dir, fileName), patched);
     cpSync(join(ROOT, "generator", "vendor", "gsap-3.14.2.min.js"), join(dir, "gsap-3.14.2.min.js"));
-    /* Any sibling files the composition needs — styles, presets, assets. */
+    /* Any sibling files the composition needs — styles, presets, assets.
+       The rendered film and its poster are not needed to measure the
+       composition, and copying a hundred megabytes of video into a work
+       directory to check it is not what anyone needs. */
     for (const entry of readdirSync(composition.directory, { withFileTypes: true })) {
       if (entry.isDirectory() || entry.name === fileName) continue;
+      if (entry.name.endsWith(".mp4") || entry.name.endsWith(".jpg")) continue;
       cpSync(join(composition.directory, entry.name), join(dir, entry.name), { recursive: true });
     }
   }

@@ -1,0 +1,145 @@
+{
+  "generated": "scripts/score-ads.mjs",
+  "note": "A ranking of the ads in the corpus by the public shape of a winner. This is not a performance claim and not a spend estimate: it says which ads survived longest and spread widest, and every score carries its parts.",
+  "weights": {
+    "longevity": 0.35,
+    "variants": 0.25,
+    "breadth": 0.2,
+    "velocity": 0.1,
+    "recency": 0.1
+  },
+  "corpus": "library/ads/candidates.json",
+  "counts": {
+    "corpus": 6,
+    "scored": 6,
+    "aboveZero": 6
+  },
+  "ranked": [
+    {
+      "score": 44.8,
+      "parts": {
+        "longevity": 1,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 0.979,
+        "recency": 0
+      },
+      "id": "AR18378488041124659201",
+      "advertiser": "Nike Retail BV",
+      "domain": "nike.com",
+      "daysShown": 1821,
+      "variants": null,
+      "firstShown": "2021-10-25",
+      "lastShown": "2026-11-28",
+      "copy": "",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/4889684215876289032\" height=\"425\" width=\"348\">",
+      "video": "",
+      "source": "google"
+    },
+    {
+      "score": 43.4,
+      "parts": {
+        "longevity": 0.966,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 0.957,
+        "recency": 0
+      },
+      "id": "AR16735076323512287233",
+      "advertiser": "Nike, Inc.",
+      "domain": "nike.com",
+      "daysShown": 1397,
+      "variants": null,
+      "firstShown": "2022-11-30",
+      "lastShown": "2026-11-28",
+      "copy": "",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/1404729411634211368\" height=\"184\" width=\"348\">",
+      "video": "",
+      "source": "google"
+    },
+    {
+      "score": 42,
+      "parts": {
+        "longevity": 0.959,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 0.843,
+        "recency": 0
+      },
+      "id": "AR14612997888104464385",
+      "advertiser": "NIKE GLOBAL TRADING B.V. SINGAPORE BRANCH",
+      "domain": "nike.com",
+      "daysShown": 1323,
+      "variants": null,
+      "firstShown": "2022-08-13",
+      "lastShown": "2026-11-28",
+      "copy": "",
+      "image": "",
+      "video": "",
+      "source": "google"
+    },
+    {
+      "score": 41.8,
+      "parts": {
+        "longevity": 0.919,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 0.962,
+        "recency": 0
+      },
+      "id": "AR06365026152670560257",
+      "advertiser": "WPP MEDIA MANAGEMENT",
+      "domain": "nike.com",
+      "daysShown": 978,
+      "variants": null,
+      "firstShown": "2024-02-16",
+      "lastShown": "2026-11-28",
+      "copy": "",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/14120661766315264665\" height=\"272\" width=\"348\">",
+      "video": "",
+      "source": "google"
+    },
+    {
+      "score": 40.7,
+      "parts": {
+        "longevity": 0.878,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 1,
+        "recency": 0
+      },
+      "id": "AR01437837420136497153",
+      "advertiser": "株式会社ナイキジャパン",
+      "domain": "nike.com",
+      "daysShown": 721,
+      "variants": null,
+      "firstShown": "2024-12-09",
+      "lastShown": "2026-11-28",
+      "copy": "",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/4514068792044738768\" height=\"361\" width=\"348\">",
+      "video": "",
+      "source": "google"
+    },
+    {
+      "score": 14.5,
+      "parts": {
+        "longevity": 0.4,
+        "variants": 0,
+        "breadth": 0,
+        "velocity": 0.053,
+        "recency": 0
+      },
+      "id": "AR17365672681860497409",
+      "advertiser": "NIKE SRL",
+      "domain": "",
+      "daysShown": 19,
+      "variants": null,
+      "firstShown": "2025-12-05",
+      "lastShown": "2025-12-22",
+      "copy": "",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/5369694199582718379\" height=\"200\" width=\"381\">",
+      "video": "",
+      "source": "google"
+    }
+  ]
+}

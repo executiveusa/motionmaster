@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"statement1","type":"string","label":"Statement one","default":"We don’t shoot. We build."},{"id":"statement2","type":"string","label":"Statement two","default":"Every frame is code."},{"id":"statement3","type":"string","label":"Statement three","default":"Nothing here was filmed."},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body { font-family: "Liberation Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; color: var(--foreground); }
+      .stage { position: absolute; inset: 0; padding: 0 200px; display: flex; flex-direction: column; justify-content: center; }
+      .statements { position: relative; height: 260px; }
+      .marker { position: absolute; left: 0; top: 0; width: 10px; height: 112px; background: var(--accent); }
+      .statement { position: absolute; left: 54px; right: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; transform-origin: 0 0; }
+      .statement .mask { display: block; overflow: hidden; padding-bottom: .08em; }
+      .statement .mask > span { display: block; font-size: 96px; line-height: 1.16; font-weight: 800; letter-spacing: -0.018em; }
+      .statement .srule { width: 620px; height: 12px; background: var(--accent); transform-origin: 0 50%; margin-top: 44px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.5" data-width="1920" data-height="1080">
+      <div class="stage" id="stage">
+        <div class="statements" id="statements" data-layout-allow-overlap>
+          <div class="marker" id="marker" data-layout-ignore></div>
+          <div class="statement" id="statementBox1">
+            <div class="mask" data-layout-allow-overflow><span id="statement1"></span></div>
+            <div class="srule" id="rule1" data-layout-ignore></div>
+          </div>
+          <div class="statement" id="statementBox2">
+            <div class="mask" data-layout-allow-overflow><span id="statement2"></span></div>
+            <div class="srule" id="rule2" data-layout-ignore></div>
+          </div>
+          <div class="statement" id="statementBox3">
+            <div class="mask" data-layout-allow-overflow><span id="statement3"></span></div>
+            <div class="srule" id="rule3" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const fallback = {
+        statement1: "We don’t shoot. We build.",
+        statement2: "Every frame is code.",
+        statement3: "Nothing here was filmed.",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.getElementById("statement1").textContent = v.statement1;
+      document.getElementById("statement2").textContent = v.statement2;
+      document.getElementById("statement3").textContent = v.statement3;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      /* Statement one is already on screen at 0 s: the claim is on the first frame. */
+      tl.fromTo("#statements", { y: 22 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
+      tl.fromTo("#rule1", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 0.1);
+
+      /* Statement two replaces one: one shrinks and fades as the next rises. */
+      tl.to("#statementBox1", { scale: 0.9, y: -40, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.45);
+      tl.fromTo("#statement2", { yPercent: 104 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 1.7);
+      tl.fromTo("#rule2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 1.8);
+
+      /* Statement three replaces two. */
+      tl.to("#statementBox2", { scale: 0.9, y: -40, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.05);
+      tl.fromTo("#statement3", { yPercent: 104 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 3.2);
+      tl.fromTo("#rule3", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 3.3);
+
+      tl.to("#stage", { y: -40, opacity: 0, duration: 0.35, ease: "power2.in" }, 5.15);
+      tl.seek(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

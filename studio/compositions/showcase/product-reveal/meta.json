@@ -1,0 +1,7 @@
+{
+  "title": "Product reveal",
+  "family": "motion-graphics",
+  "role": "product",
+  "description": "A panel wipes open to the product, the block settles, and each attribute arrives with its own tick.",
+  "prompt": "A 6s product reveal on a black canvas. A masked panel wipes open to reveal the product block \"ACME coffee\" (0.0-0.8s). The block settles with a short scale settle (0.6-1.1s). Three attribute labels arrive in turn, each with a small accent tick (1.4s, 2.0s, 2.6s). The descriptor \"Slow mornings, delivered\" draws in as a mask reveal (3.2-3.9s). Hold, then exit (5.4-6.0s). One accent, no decoration."
+}

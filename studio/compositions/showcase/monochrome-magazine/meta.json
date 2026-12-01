@@ -1,0 +1,8 @@
+{
+  "title": "Monochrome Magazine",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A black-and-white magazine cover where the one live word is the accent, and everything else stays out of the way.",
+  "prompt": "A 7.8s monochrome magazine cover. The masthead sets at the top left with the issue marker and folio at the top right, separated by a hairline. The word \"KEYWORD\" sets enormous in the accent (0.0-1.0s), with \"Words as picture\" and the standfirst beneath it. The accent appears once, on the active word. Hold, then exit.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-monochrome-magazine/SKILL.md"
+}

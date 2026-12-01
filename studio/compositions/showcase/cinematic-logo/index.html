@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Brand name","default":"MOTION MASTER"},{"id":"tagline","type":"string","label":"Tagline","default":"FILMS BUILT FROM CODE"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Light","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted","default":"#8A8A85"},{"id":"canvas","type":"color","label":"Set","default":"#0D0D0D"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--canvas, #0D0D0D); color: var(--foreground, #F5F5F2);
+      }
+
+      /* 2.39:1 letterbox bars */
+      .bar { position: absolute; left: 0; width: 1920px; height: 138px; background: #000000; }
+      .bar.top { top: 0; }
+      .bar.bottom { bottom: 0; }
+
+      /* The set: a soft radial lift behind the mark. */
+      .set {
+        position: absolute; left: 0; top: 138px; width: 1920px; height: 804px;
+        background:
+          radial-gradient(ellipse 620px 380px at 50% 42%, rgba(245,245,242,0.10) 0%, rgba(245,245,242,0.0) 70%),
+          var(--canvas, #0D0D0D);
+      }
+      .vignette {
+        position: absolute; left: 0; top: 138px; width: 1920px; height: 804px;
+        background: radial-gradient(ellipse 1100px 620px at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%);
+      }
+
+      /* The camera: everything the pull-back moves. */
+      .camera { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+
+      .ray {
+        position: absolute; left: 50%; top: 540px; width: 150px; height: 620px;
+        margin-left: -75px; margin-top: -620px; transform-origin: 50% 100%;
+        background: linear-gradient(to top, rgba(245,245,242,0) 0%, rgba(245,245,242,0.17) 55%, rgba(245,245,242,0) 100%);
+        filter: blur(6px);
+      }
+      .mote {
+        position: absolute; border-radius: 50%; background: #F5F5F2;
+      }
+
+      .mark {
+        position: absolute; left: 760px; top: 196px; width: 400px; height: 400px;
+      }
+      .streak {
+        position: absolute; left: 160px; top: 392px; width: 1600px; height: 4px;
+        background: linear-gradient(to right, color-mix(in srgb, var(--accent, #FF4A1C) 0%, transparent) 0%, color-mix(in srgb, var(--accent, #FF4A1C) 55%, transparent) 32%, rgba(245,245,242,0.95) 50%, color-mix(in srgb, var(--accent, #FF4A1C) 55%, transparent) 68%, color-mix(in srgb, var(--accent, #FF4A1C) 0%, transparent) 100%);
+        transform-origin: 50% 50%;
+      }
+      .streak-glow {
+        position: absolute; left: 260px; top: 344px; width: 1400px; height: 100px;
+        background: radial-gradient(ellipse 700px 50px at 50% 50%, color-mix(in srgb, var(--accent, #FF4A1C) 42%, transparent) 0%, color-mix(in srgb, var(--accent, #FF4A1C) 0%, transparent) 72%);
+        filter: blur(10px); transform-origin: 50% 50%;
+      }
+      .glint {
+        position: absolute; left: 930px; top: 356px; width: 60px; height: 60px;
+        background: radial-gradient(circle, rgba(245,245,242,0.95) 0%, color-mix(in srgb, var(--accent, #FF4A1C) 35%, transparent) 45%, color-mix(in srgb, var(--accent, #FF4A1C) 0%, transparent) 72%);
+      }
+      .sweep {
+        position: absolute; left: 700px; top: 120px; width: 520px; height: 560px;
+        background: linear-gradient(105deg, rgba(245,245,242,0) 38%, rgba(245,245,242,0.30) 50%, rgba(245,245,242,0) 62%);
+        transform: rotate(12deg);
+      }
+
+      .lockup {
+        position: absolute; left: 0; top: 646px; width: 1920px;
+        text-align: center;
+      }
+      .wordmark {
+        margin: 0; font-size: 96px; line-height: 1.1; font-weight: 700;
+        letter-spacing: 0.4em; text-indent: 0.4em; color: var(--foreground, #F5F5F2);
+      }
+      .wordmark .ltr { display: inline-block; will-change: opacity, filter, transform; }
+      .wordmark .sp { display: inline-block; width: 0.34em; }
+      .tagline {
+        margin: 34px 0 0; font-size: 34px; line-height: 1.2; font-weight: 500;
+        letter-spacing: 0.5em; text-indent: 0.5em; color: var(--muted, #8A8A85);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <div class="bar top" data-layout-ignore></div>
+      <div class="bar bottom" data-layout-ignore></div>
+      <div class="set" data-layout-ignore></div>
+      <div class="vignette" data-layout-ignore></div>
+
+      <div class="camera" id="camera" data-layout-allow-overflow>
+        <div class="rays" id="rays" data-layout-ignore></div>
+        <div class="dust" id="dust" data-layout-ignore></div>
+
+        <div class="mark" id="mark" data-layout-ignore>
+          <svg viewBox="0 0 400 400" width="400" height="400" aria-hidden="true">
+            <defs>
+              <linearGradient id="metal" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0%" stop-color="#F5F5F2" />
+                <stop offset="55%" stop-color="#F5F5F2" />
+                <stop offset="100%" stop-color="#FF4A1C" />
+              </linearGradient>
+            </defs>
+            <circle id="ghost" cx="200" cy="200" r="170" fill="none" stroke="#F5F5F2" stroke-width="7" opacity="0.22" />
+            <circle id="trace" cx="200" cy="200" r="170" fill="none" stroke="#F5F5F2" stroke-width="7"
+                    stroke-linecap="round" transform="rotate(-90 200 200)" />
+            <path id="wedge" d="M200 78 L312 262 L88 262 Z" fill="url(#metal)" opacity="0" />
+          </svg>
+        </div>
+
+        <div class="streak-glow" id="streakGlow" data-layout-ignore></div>
+        <div class="streak" id="streak" data-layout-ignore></div>
+        <div class="glint" id="glint" data-layout-ignore></div>
+        <div class="sweep" id="sweep" data-layout-ignore></div>
+
+        <div class="lockup">
+          <h1 class="wordmark" id="wordmark">MOTION MASTER</h1>
+          <p class="tagline" id="tagline">FILMS BUILT FROM CODE</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "MOTION MASTER",
+        tagline: "FILMS BUILT FROM CODE",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85",
+        canvas: "#0D0D0D"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.documentElement.style.setProperty("--canvas", v.canvas);
+
+      /* --- the set: rays and dust, built once, deterministically ---------- */
+      const RAYS = [-34, -21, -12, 9, 17, 26, 38];
+      const rayHost = document.getElementById("rays");
+      RAYS.forEach((angle, i) => {
+        const ray = document.createElement("div");
+        ray.className = "ray";
+        ray.style.transform = "rotate(" + angle + "deg)";
+        ray.style.opacity = String(0.55 + (i % 3) * 0.15);
+        rayHost.appendChild(ray);
+      });
+
+      /* A tiny fixed-seed generator: same dust on every render, every seek. */
+      let seed = 20261128;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+      const dustHost = document.getElementById("dust");
+      const motes = [];
+      for (let i = 0; i < 64; i++) {
+        const deep = i % 3 === 0;
+        const size = deep ? 7 : 2 + Math.round(rand() * 3);
+        const mote = document.createElement("div");
+        mote.className = "mote";
+        const x = 120 + rand() * 1680;
+        const y = 180 + rand() * 720;
+        mote.style.width = size + "px";
+        mote.style.height = size + "px";
+        mote.style.left = x + "px";
+        mote.style.top = y + "px";
+        mote.style.opacity = String((deep ? 0.16 : 0.3) + rand() * 0.4);
+        if (deep) mote.style.filter = "blur(2.5px)";
+        dustHost.appendChild(mote);
+        motes.push({ el: mote, x: x, y: y, drift: 8 + rand() * 26, phase: rand() * 6.28 });
+      }
+
+      /* --- the wordmark, letter by letter -------------------------------- */
+      const wordmark = document.getElementById("wordmark");
+      wordmark.innerHTML = v.headline.split("").map((ch) =>
+        ch === " " ? '<span class="sp"></span>' : '<span class="ltr">' + ch + "</span>"
+      ).join("");
+      document.getElementById("tagline").textContent = v.tagline;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /* Camera eases from 110% to 100% across the whole shot. */
+      tl.fromTo("#camera", { scale: 1.1 }, { scale: 1, duration: 7, ease: "power2.inOut" }, 0);
+
+      /* Dust drifts through the light for the length of the shot. */
+      motes.forEach((m) => {
+        tl.fromTo(m.el,
+          { x: 0, y: 0 },
+          { x: -m.drift, y: -m.drift * 1.6, duration: 7, ease: "none" }, 0);
+      });
+
+      /* The outline of the mark is drawn in light over 1.4 s. */
+      const C = 2 * Math.PI * 170;
+      tl.fromTo("#trace",
+        { strokeDasharray: C, strokeDashoffset: C },
+        { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0.1);
+      tl.fromTo("#ghost", { opacity: 0.22 }, { opacity: 0.0, duration: 0.5, ease: "power2.out" }, 0.1);
+
+      /* Then the mark fills with warm metal while the outline fades. */
+      tl.fromTo("#wedge", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 1.5);
+      tl.fromTo("#trace", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 1.5);
+
+      /* One lens streak and glint fire as the fill lands. */
+      tl.fromTo("#streak", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.1);
+      tl.fromTo("#streakGlow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.1);
+      tl.fromTo("#glint", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 2.1);
+      tl.to("#streak", { scaleX: 1.35, opacity: 0, duration: 0.9, ease: "power2.in" }, 2.4);
+      tl.to("#streakGlow", { scaleX: 1.35, opacity: 0, duration: 0.9, ease: "power2.in" }, 2.4);
+      tl.to("#glint", { opacity: 0, scale: 1.7, duration: 0.9, ease: "power2.in" }, 2.4);
+
+      /* A highlight sweeps across the mark. */
+      tl.fromTo("#sweep", { x: -620, opacity: 0 }, { x: 620, opacity: 1, duration: 1.1, ease: "power2.inOut" }, 2.2);
+      tl.to("#sweep", { opacity: 0, duration: 0.4, ease: "power2.out" }, 3.3);
+
+      /* The wordmark resolves letter by letter from blur. */
+      tl.fromTo(".ltr",
+        { opacity: 0, filter: "blur(16px)", y: 16 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, stagger: 0.12, ease: "power2.out" }, 2.6);
+
+      /* Tagline a second later. */
+      tl.fromTo("#tagline", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.5);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "title": "Slow-motion moment",
+  "family": "ugc",
+  "role": "ugc",
+  "description": "A soft focus pull, then the product scales up in slow motion while a value counts.",
+  "prompt": "A 5s UGC-style slow-motion product moment, 9:16. A soft radial focus pull (0.0-1.0s) as the caption \"wait for it\" lands (0.3-1.0s). The product shape scales up in slow motion with the accent rule tracking its edge (1.2-3.0s). A value line counts up (2.4-3.2s). The caption clears. Hold, then exit. Code-drawn, no real footage."
+}

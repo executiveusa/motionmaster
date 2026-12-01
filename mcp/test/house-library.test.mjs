@@ -20,6 +20,7 @@ import {
   planHouseTemplate,
 } from "../dist/houselibrary.js";
 import { loadTokens } from "../dist/tokens.js";
+import { verdictKeyForPath } from "../dist/verdicts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..", "..");
@@ -46,9 +47,9 @@ test("every house scene passed the gate", { skip }, () => {
   const library = loadHouseLibrary(repoRoot);
   for (const template of library.templates) {
     if (template.source?.kind === "local") {
-      const key = Object.keys(compositions).find(
-        (k) => k.endsWith(`/${template.source.id}`),
-      );
+      /* The key is `<set>/<id>`, and a name can live in more than one set.
+         The scene knows where it came from. */
+      const key = verdictKeyForPath(template.source.path ?? "");
       const verdict = key ? compositions[key] : undefined;
       assert.ok(verdict, `${template.id} has a verdict`);
       assert.equal(verdict.ok, true, `${template.id} passed the gate`);

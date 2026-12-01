@@ -123,7 +123,16 @@ try {
   /* ---- 2 — the house library ---- */
   const scenes = await call("list_house_templates");
   check("the house library is listed", scenes.data.total >= 1, `${scenes.data.total} scenes`);
-  check("all ten shot roles are covered", Object.keys(scenes.data.byRole ?? {}).length === 10);
+  /* The ten shot roles are the house's vocabulary. A library may hold
+     more than ten roles — the ad and UGC films carry their own — so this
+     checks that the ten are all covered, not that there are only ten. */
+  const shotRoles = ["opening", "typography", "camera", "data", "effects", "interaction", "ui-entrance", "rhythm", "transition", "outro"];
+  const missingRoles = shotRoles.filter((role) => !((scenes.data.byRole ?? {})[role] > 0));
+  check(
+    "all ten shot roles are covered",
+    missingRoles.length === 0,
+    missingRoles.length ? `missing: ${missingRoles.join(", ")}` : `${Object.keys(scenes.data.byRole ?? {}).length} roles in the library`,
+  );
   check("the house library has no problems", (scenes.data.problems ?? []).length === 0);
 
   const byRole = await call("list_house_templates", { role: "opening" });

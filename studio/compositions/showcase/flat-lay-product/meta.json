@@ -1,0 +1,8 @@
+{
+  "title": "Flat Lay Product",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A top-down field of drawn parts: the kit assembles piece by piece, and each piece takes a number and a name.",
+  "prompt": "A 7s flat-lay product film on paper. The title \"ACME brew kit\" sets at the top left with an accent rule under it (0.0-0.6s). Drawn parts — coffee bag, grinder, filter box — arrive one at a time (0.6-2.9s), each with a number and a name. \"Price on request\" sets last (3.4-4.1s). Hold, then exit. Everything is drawn from shapes: there is no photograph of a real product in this film.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-flat-lay-product/SKILL.md"
+}

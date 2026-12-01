@@ -1,0 +1,8 @@
+{
+  "title": "Liquid Blob",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A shape swells and drifts, splits into three, and resolves into the product card it was hiding.",
+  "prompt": "A 7.4s liquid blob film on paper. A soft blob swells and drifts across the field (0.0-2.5s) under the line \"Shapes that move\", splits into three (2.5-3.5s), and the field turns dark as the blob resolves into the product card \"ACME planner\" with its standfirst (3.2-5.5s). Hold, then exit. The blob is drawn from shapes, not a 3D render.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-liquid-blob/SKILL.md"
+}

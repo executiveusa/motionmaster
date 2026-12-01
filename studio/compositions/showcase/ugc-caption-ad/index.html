@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"caption1","type":"string","label":"Hook caption","default":"Bad coffee again."},{"id":"caption2","type":"string","label":"Second caption","default":"I made mine."},{"id":"caption3","type":"string","label":"Product caption","default":"ACME coffee"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text colour","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; }
+      body { font-family: "Liberation Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; color: var(--foreground); }
+      .stage { position: absolute; inset: 0; }
+      .pack { position: absolute; left: 390px; top: 420px; width: 300px; height: 440px; }
+      .caption { position: absolute; left: 70px; right: 70px; bottom: 470px; font-size: 84px; line-height: 1.2; font-weight: 800; text-align: center; letter-spacing: -0.01em; }
+      .caption .w { display: inline-block; }
+      .note { position: absolute; left: 70px; right: 70px; bottom: 92px; font-size: 32px; font-weight: 500; text-align: center; color: var(--muted); letter-spacing: .03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div class="stage" id="stage">
+        <svg class="pack" id="pack" width="300" height="440" viewBox="0 0 300 440" aria-hidden="true">
+          <g id="packGroup">
+            <path d="M14 62 L286 62 L300 116 L300 424 Q300 440 284 440 L16 440 Q0 440 0 424 L0 116 Z" fill="#F5F5F2" />
+            <path d="M14 62 L286 62 L300 116 L0 116 Z" fill="#2A2A2A" />
+            <rect x="44" y="186" width="212" height="124" fill="#0D0D0D" />
+            <rect id="packStripe" x="44" y="186" width="212" height="13" fill="#FF4A1C" />
+          </g>
+        </svg>
+        <div class="caption" id="caption1"></div>
+        <div class="caption" id="caption2"></div>
+        <div class="caption" id="caption3"></div>
+        <div class="note" id="note"></div>
+      </div>
+    </div>
+    <script>
+      const fallback = {
+        caption1: "Bad coffee again.",
+        caption2: "I made mine.",
+        caption3: "ACME coffee",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85",
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("packStripe").style.fill = v.accent;
+      document.getElementById("note").textContent = "Drawn in code. No camera.";
+
+      /*
+       * The beat sheet: when each word lands, how many words are already on
+       * screen at 0 s, and when the caption is cut.
+       */
+      const CAPTIONS = [
+        { id: "caption1", times: [0, 0.35, 0.65], pre: 1, cut: 1.2 },
+        { id: "caption2", times: [1.3, 1.55, 1.8], pre: 0, cut: 2.6 },
+        { id: "caption3", times: [2.7, 2.95], pre: 0, cut: null },
+      ];
+      const wordsOf = (id) => String(v[id] || "").split(/\s+/).filter(Boolean);
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      for (const spec of CAPTIONS) {
+        const box = document.getElementById(spec.id);
+        const words = wordsOf(spec.id);
+        box.textContent = "";
+        words.forEach((word, index) => {
+          const span = document.createElement("span");
+          span.className = "w";
+          span.id = `${spec.id}w${index}`;
+          span.textContent = word;
+          /* The word on screen at 0 s is already in the accent. */
+          if (index < spec.pre) span.style.color = index === spec.pre - 1 ? v.accent : v.foreground;
+          box.appendChild(span);
+          if (index < words.length - 1) box.appendChild(document.createTextNode(" "));
+        });
+        words.forEach((word, index) => {
+          const selector = `#${spec.id}w${index}`;
+          const at = spec.times[index] !== undefined
+            ? spec.times[index]
+            : spec.times[spec.times.length - 1] + 0.16 * (index - spec.times.length + 1);
+          if (index >= spec.pre) {
+            /* The word lands and hands the accent to the next word. */
+            tl.fromTo(selector, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, at);
+          }
+          const next = spec.times[index + 1];
+          if (next !== undefined) {
+            tl.fromTo(selector, { color: v.accent }, { color: v.foreground, duration: 0.22, ease: "none" }, next);
+          } else {
+            /* The last word of a caption keeps the accent until the cut. */
+            document.querySelector(selector).style.color = v.accent;
+          }
+        });
+        /* The cut lands on the beat: the caption leaves in under one frame. */
+        if (spec.cut !== null) tl.to(`#${spec.id}`, { opacity: 0, duration: 0.02, ease: "none" }, spec.cut);
+      }
+
+      /* The pack drops in behind the captions. */
+      tl.fromTo("#packGroup", { opacity: 0, y: -170 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.4);
+      tl.to("#stage", { y: -40, opacity: 0, duration: 0.6, ease: "power2.in" }, 5.4);
+      tl.seek(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

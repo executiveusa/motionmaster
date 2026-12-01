@@ -413,11 +413,58 @@ const price = await evaluate(`(() => {
   const text = document.body.innerText;
   const hits = [];
   for (const line of text.split('\\n')) {
-    if (/\\$\\s?\\d|pricing|per month|subscription|\\/mo\\b/i.test(line)) hits.push(line.trim().slice(0, 80));
+    /* A price is a number or a subscription promise. The bare word
+       "pricing" is not one: the style catalogue describes what the styles
+       are *for*, and one of them says "pricing reviews". The old check
+       caught that sentence and called it a price. */
+    if (/\\$\\s?\\d|per month|subscription|\\/mo\\b|pricing (?:plan|table|page|tier|starts)/i.test(line)) hits.push(line.trim().slice(0, 80));
   }
   return JSON.stringify(hits.slice(0, 5));
 })()`);
 check('there is no price on the page', price === '[]', price);
+
+// 10b. the collection is on the page: real films, real descriptions, a remix
+const collection = await evaluate(`(() => {
+  const cards = [...document.querySelectorAll('.collection__card')];
+  const withFilm = cards.filter((c) => {
+    const v = c.querySelector('video');
+    return !!v && !!v.getAttribute('src');
+  });
+  const described = cards.filter((c) => (c.querySelector('.collection__description')?.textContent ?? '').trim().length > 10);
+  const remix = document.querySelectorAll('[data-collection-remix]').length;
+  const styles = document.querySelectorAll('.collection__style').length;
+  const rendered = document.querySelectorAll('.collection__chip--rendered').length;
+  return JSON.stringify({
+    cards: cards.length,
+    withFilm: withFilm.length,
+    described: described.length,
+    remix: remix,
+    styles: styles,
+    rendered: rendered,
+    firstFilm: cards[0]?.querySelector('video')?.getAttribute('src') ?? '',
+  });
+})()`);
+const collectionData = JSON.parse(collection);
+check(
+  'the collection shows the house\'s real films',
+  collectionData.cards >= 20 && collectionData.withFilm === collectionData.cards,
+  `${collectionData.cards} cards, ${collectionData.withFilm} with a film`,
+);
+check(
+  'every film carries a description',
+  collectionData.described === collectionData.cards,
+  `${collectionData.described} of ${collectionData.cards} described`,
+);
+check(
+  'every film can be remixed',
+  collectionData.remix === collectionData.cards,
+  `${collectionData.remix} remix buttons for ${collectionData.cards} films`,
+);
+check(
+  'the style catalogue is on the page, rendered and recipe alike',
+  collectionData.styles >= 100 && collectionData.rendered >= 1,
+  `${collectionData.styles} styles, ${collectionData.rendered} rendered`,
+);
 
 // 11. every touch target is big enough to hit
 const targets = await evaluate(`(() => {

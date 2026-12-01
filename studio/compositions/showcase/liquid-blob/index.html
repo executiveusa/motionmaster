@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Shapes that move"},{"id":"lineTwo","type":"string","label":"Second line","default":"See the week"},{"id":"product","type":"string","label":"Product name","default":"ACME planner"},{"id":"tagline","type":"string","label":"Tagline","default":"a demo app, in code"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Type on dark","default":"#F5F5F2"},{"id":"paper","type":"color","label":"Paper","default":"#F2EFE6"},{"id":"ink","type":"color","label":"Ink","default":"#1A1714"},{"id":"canvas","type":"color","label":"Canvas","default":"#0D0D0D"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--canvas, #0D0D0D); }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--canvas, #0D0D0D); color: var(--foreground, #F5F5F2);
+      }
+
+      .page { position: absolute; inset: 0; background: var(--paper, #F2EFE6); overflow: hidden; }
+
+      /* The blob: a squircle that shrinks to a circle, splits, merges and floods. */
+      .blob {
+        position: absolute; left: 960px; top: 600px; width: 620px; height: 620px;
+        margin-left: -310px; margin-top: -310px; border-radius: 46%;
+        background: var(--ink, #1A1714);
+      }
+      .drop {
+        position: absolute; left: 960px; top: 600px; width: 300px; height: 300px;
+        margin-left: -150px; margin-top: -150px; border-radius: 50%;
+        background: var(--ink, #1A1714); opacity: 0;
+      }
+
+      .line {
+        position: absolute; left: 0; right: 0; margin: 0; text-align: center;
+        font-size: 84px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em;
+      }
+      .line-one { top: 132px; color: var(--ink, #1A1714); }
+      .line-two { top: 132px; color: var(--foreground, #F5F5F2); opacity: 0; }
+
+      /* A secondary white droplet pulls one small drop away, then gives it back. */
+      .cream {
+        position: absolute; left: 960px; top: 620px; width: 440px; height: 440px;
+        margin-left: -220px; margin-top: -220px; border-radius: 50%;
+        background: var(--paper, #F2EFE6); opacity: 0;
+      }
+      .cream-small {
+        position: absolute; left: 960px; top: 620px; width: 180px; height: 180px;
+        margin-left: -90px; margin-top: -90px; border-radius: 50%;
+        background: var(--paper, #F2EFE6); opacity: 0;
+      }
+
+      /* The colour drains back into one squircle, and the wordmark rides it. */
+      .squircle {
+        position: absolute; left: 960px; top: 430px; width: 640px; height: 560px;
+        margin-left: -320px; margin-top: -280px; border-radius: 46%;
+        background: var(--paper, #F2EFE6); opacity: 0;
+      }
+      .panel {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        padding: 24px 30px; background: var(--paper, #F2EFE6);
+      }
+      .wordmark {
+        margin: 0; font-size: 68px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
+        color: var(--ink, #1A1714); opacity: 0;
+      }
+      .tagline {
+        position: absolute; left: 0; right: 0; top: 762px; margin: 0; text-align: center;
+        font-size: 44px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;
+        color: var(--foreground, #F5F5F2); opacity: 0;
+      }
+      .rule {
+        position: absolute; left: 50%; top: 700px; width: 132px; height: 8px;
+        margin-left: -66px; background: var(--accent, #FF4A1C); opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.4" data-width="1920" data-height="1080">
+      <div class="page" id="page">
+        <div class="blob" id="blob" data-layout-ignore></div>
+        <div class="drop" id="d1" data-layout-ignore></div>
+        <div class="drop" id="d2" data-layout-ignore></div>
+        <div class="drop" id="d3" data-layout-ignore></div>
+
+        <p class="line line-one" id="line1">Shapes that move</p>
+        <p class="line line-two" id="line2">See the week</p>
+
+        <div class="cream" id="cream" data-layout-ignore></div>
+        <div class="cream-small" id="creamSmall" data-layout-ignore></div>
+
+        <div class="squircle" id="squircle" data-layout-ignore>
+          <div class="panel" id="panel"><p class="wordmark" id="wordmark">ACME planner</p></div>
+        </div>
+
+        <div class="rule" id="rule" data-layout-ignore></div>
+        <p class="tagline" id="tagline">a demo app, in code</p>
+      </div>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "Shapes that move",
+        lineTwo: "See the week",
+        product: "ACME planner",
+        tagline: "a demo app, in code",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        paper: "#F2EFE6",
+        ink: "#1A1714",
+        canvas: "#0D0D0D"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--paper", v.paper);
+      document.documentElement.style.setProperty("--ink", v.ink);
+      document.documentElement.style.setProperty("--canvas", v.canvas);
+
+      document.getElementById("line1").textContent = v.headline;
+      document.getElementById("line2").textContent = v.lineTwo;
+      document.getElementById("wordmark").textContent = v.product;
+      document.getElementById("tagline").textContent = v.tagline;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // The wide squircle is on the page when the film opens.
+      tl.set("#blob", { scaleX: 1.4516, scaleY: 1 });
+
+      // It shrinks to a circle.
+      tl.to("#blob", { scaleX: 1, scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 0.2);
+      tl.to("#line1", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 1.05);
+
+      // It splits into three droplets that stretch apart, then rush back and merge.
+      tl.to("#blob", { scaleX: 0, scaleY: 0, duration: 0.3, ease: "power2.in" }, 1.4);
+      tl.set(["#d1", "#d2", "#d3"], { opacity: 1, x: 0, y: 0, scale: 0 });
+      tl.to("#d1", { x: -330, y: -170, scale: 1.13, duration: 0.9, ease: "power3.inOut" }, 1.4);
+      tl.to("#d2", { x: 190, y: -240, scale: 1, duration: 0.9, ease: "power3.inOut" }, 1.4);
+      tl.to("#d3", { x: -40, y: 250, scale: 1.07, duration: 0.9, ease: "power3.inOut" }, 1.4);
+      tl.to(["#d1", "#d2", "#d3"], { x: 0, y: 0, duration: 0.7, ease: "power3.in" }, 2.3);
+
+      // The merged blob grows to flood the frame, and the frame becomes the blob.
+      tl.to(["#d1", "#d2", "#d3"], { scale: 8.67, duration: 0.7, ease: "power2.out" }, 3.0);
+      tl.to("#page", { backgroundColor: v.canvas, duration: 0.5, ease: "power1.inOut" }, 3.2);
+
+      // A secondary white droplet pulls one small drop away, then gives it back.
+      tl.fromTo("#cream", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 3.7);
+      tl.fromTo("#creamSmall", { opacity: 0, scale: 0.5, x: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 3.9);
+      tl.to("#creamSmall", { x: 330, duration: 0.5, ease: "power2.inOut" }, 4.0);
+      tl.to("#creamSmall", { x: 0, duration: 0.4, ease: "power2.inOut" }, 4.6);
+      tl.to("#creamSmall", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.7);
+      tl.to("#line2", { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.75);
+      tl.to("#line2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.95);
+
+      // The colour drains back into one squircle that springs to size with the wordmark.
+      tl.to("#cream", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.9);
+      tl.fromTo("#squircle", { opacity: 0, scale: 0.62 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 4.9);
+      tl.to("#wordmark", { opacity: 1, duration: 0.4, ease: "power2.out" }, 5.3);
+      tl.to("#tagline", { opacity: 1, duration: 0.4, ease: "power2.out" }, 5.0);
+      tl.to("#rule", { opacity: 1, duration: 0.4, ease: "power2.out" }, 5.0);
+
+      // A slow breath.
+      tl.to("#squircle", { scaleX: 1.035, scaleY: 0.97, duration: 0.7, ease: "sine.inOut" }, 6.0);
+      tl.to("#squircle", { scaleX: 1, scaleY: 1, duration: 0.7, ease: "sine.inOut" }, 6.7);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

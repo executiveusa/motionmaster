@@ -526,6 +526,25 @@ export function initProjectEditor(): void {
       status(root, 'editorCreated');
     });
   });
+  /*
+   * A remix from the collection.
+   *
+   * The collection shows films the house rendered. Pressing **Remix** on one
+   * of them is not a link to a template — it opens this editor with the
+   * film's title and its prompt already in the form, so the next thing the
+   * visitor does is make their own version of it.
+   */
+  document.addEventListener('motion-master:remix', (event) => {
+    const detail = (event as CustomEvent<{ title?: string; brief?: string }>).detail ?? {};
+    createForm.hidden = false;
+    importForm.hidden = true;
+    editForm.hidden = true;
+    if (detail.title) newTitle.value = detail.title;
+    if (detail.brief) newBrief.value = detail.brief;
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    newBrief.focus({ preventScroll: true });
+  });
+
   q<HTMLButtonElement>(root, '[data-project-new-toggle]')!.addEventListener('click', () => {
     createForm.hidden = false;
     importForm.hidden = true;

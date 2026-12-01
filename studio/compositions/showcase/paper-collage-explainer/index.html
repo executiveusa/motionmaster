@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline strip, scene one","default":"PIECES ON THE BEAT"},{"id":"headline2","type":"string","label":"Headline strip, scene two","default":"EVERY LAYER SEPARATE"},{"id":"paper","type":"color","label":"Paper","default":"#F2EFE6"},{"id":"ink","type":"color","label":"Ink","default":"#1A1714"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"muted","type":"color","label":"Newsprint grey","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F2EFE6; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--paper, #F2EFE6); color: var(--ink, #1A1714);
+      }
+
+      /* The camera drifts, so the still collage stays alive. */
+      .scene { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+      /* Every piece is a separate cutout with a torn edge and its own shadow. */
+      .piece {
+        position: absolute;
+        filter: drop-shadow(0 16px 18px rgba(26, 23, 20, 0.22));
+      }
+      .torn {
+        clip-path: polygon(0% 4%, 3% 0%, 97% 2%, 100% 8%, 98% 94%, 94% 100%, 4% 98%, 1% 90%);
+      }
+      .torn-soft {
+        clip-path: polygon(1% 2%, 96% 0%, 100% 6%, 97% 97%, 5% 100%, 0% 92%);
+      }
+
+      .strip {
+        background: #F8F6F0;
+        padding: 24px 40px 26px;
+      }
+      .strip span {
+        display: inline-block;
+        font-size: 60px; line-height: 1.1; font-weight: 800;
+        letter-spacing: -0.015em; color: var(--ink, #1A1714);
+      }
+
+      .accent-strip {
+        background: var(--accent, #FF4A1C);
+        height: 46px;
+      }
+
+      .sun {
+        width: 360px; height: 360px; border-radius: 50%;
+        background: var(--ink, #1A1714);
+      }
+      .sun::after {
+        content: ""; position: absolute; left: 64px; top: 58px;
+        width: 132px; height: 132px; border-radius: 50%;
+        background: var(--paper, #F2EFE6);
+      }
+
+      .arch {
+        width: 300px; height: 420px;
+        background: var(--muted, #8A8A85);
+        border-radius: 150px 150px 0 0;
+      }
+
+      .wave { width: 780px; height: 240px; }
+      .wave svg { display: block; width: 780px; height: 240px; }
+      .wave path { fill: var(--ink, #1A1714); }
+
+      .halftone {
+        width: 300px; height: 300px;
+        background-image: radial-gradient(circle, var(--ink, #1A1714) 42%, transparent 44%);
+        background-size: 16px 16px;
+        -webkit-mask-image: linear-gradient(105deg, #000 0%, rgba(0, 0, 0, 0.12) 100%);
+        mask-image: linear-gradient(105deg, #000 0%, rgba(0, 0, 0, 0.12) 100%);
+      }
+      .halftone::after {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(circle, var(--ink, #1A1714) 46%, transparent 48%);
+        background-size: 34px 34px;
+        -webkit-mask-image: linear-gradient(105deg, rgba(0, 0, 0, 0) 40%, #000 100%);
+        mask-image: linear-gradient(105deg, rgba(0, 0, 0, 0) 40%, #000 100%);
+      }
+
+      .bar { width: 560px; height: 108px; }
+      .bar.ink { background: var(--ink, #1A1714); }
+      .bar.grey { background: var(--muted, #8A8A85); }
+      .bar.paper { background: #F8F6F0; border: 5px solid var(--ink, #1A1714); }
+
+      /* Fine paper grain.
+         It is a pseudo-element on purpose. A full-frame overlay div sits on
+         top of the type, and the gate's clip probe hit-tests the page to
+         decide whether the text is clipped away — so the grain swallowed
+         every probe and the gate read the headline as not on screen. A
+         pseudo-element paints in exactly the same place and cannot be hit. */
+      #root::after {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(26, 23, 20, 0.06) 1px, transparent 1.3px);
+        background-size: 4px 4px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div class="scene" id="scene" data-layout-allow-overflow>
+        <!-- scene one -->
+        <div class="piece strip torn" id="strip1" style="left:110px; top:120px;">
+          <span id="headline">PIECES ON THE BEAT</span>
+        </div>
+        <div class="piece accent-strip torn-soft" id="rule1" style="left:110px; top:300px; width:420px;" data-layout-ignore></div>
+        <div class="piece sun" id="sun" style="left:1290px; top:120px;" data-layout-ignore></div>
+        <div class="piece arch" id="arch" style="left:120px; top:560px;" data-layout-ignore></div>
+        <div class="piece wave" id="wave" style="left:560px; top:700px;" data-layout-ignore>
+          <svg viewBox="0 0 780 240" aria-hidden="true">
+            <path d="M0 168 C 90 96, 150 96, 240 150 C 330 204, 396 196, 486 140 C 576 84, 650 92, 780 160 L780 240 L0 240 Z" />
+          </svg>
+        </div>
+        <div class="piece halftone" id="dots1" style="left:1520px; top:600px;" data-layout-ignore></div>
+
+        <!-- scene two -->
+        <div class="piece strip torn" id="strip2" style="left:240px; top:300px;">
+          <span id="headline2">EVERY LAYER SEPARATE</span>
+        </div>
+        <div class="piece accent-strip torn-soft" id="rule2" style="left:240px; top:500px; width:360px;" data-layout-ignore></div>
+        <div class="piece bar ink torn-soft" id="bar1" style="left:1180px; top:420px;" data-layout-ignore></div>
+        <div class="piece bar grey torn-soft" id="bar2" style="left:1180px; top:560px;" data-layout-ignore></div>
+        <div class="piece bar paper torn-soft" id="bar3" style="left:1180px; top:700px;" data-layout-ignore></div>
+        <div class="piece halftone" id="dots2" style="left:130px; top:760px;" data-layout-ignore></div>
+      </div>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "PIECES ON THE BEAT",
+        headline2: "EVERY LAYER SEPARATE",
+        paper: "#F2EFE6",
+        ink: "#1A1714",
+        accent: "#FF4A1C",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--paper", v.paper);
+      document.documentElement.style.setProperty("--ink", v.ink);
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("headline").textContent = v.headline;
+      document.getElementById("headline2").textContent = v.headline2;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /* Slow camera drift across the whole film. */
+      tl.fromTo("#scene", { scale: 1 }, { scale: 1.03, duration: 8, ease: "none" }, 0);
+
+      /* Scene one: pieces drop in on the beats, each with a small overshoot. */
+      tl.fromTo("#strip1", { y: -80 }, { y: 0, duration: 0.35, ease: "back.out(1.5)" }, 0);
+      tl.fromTo("#rule1", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.4)" }, 0.5);
+      tl.fromTo("#sun", { y: -130, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.7);
+      tl.fromTo("#arch", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 1.1);
+      tl.fromTo("#wave", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.3)" }, 1.5);
+      tl.fromTo("#dots1", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.3)" }, 1.9);
+
+      /* Scene one clears, but the wave stays: it is the bridge. */
+      tl.to(["#strip1", "#rule1", "#sun", "#arch", "#dots1"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.4);
+      /* The wave slides across on a transform. The house moves things with
+         transforms: `left` and `top` snap to integer device pixels, and a
+         collage that jumps half a pixel at a time does not look cut out. */
+      tl.to("#wave", { x: 420, y: 60, duration: 0.8, ease: "power2.inOut" }, 3.4);
+
+      /* Scene two assembles around the piece that carried over. */
+      tl.fromTo("#strip2", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 4.2);
+      tl.fromTo("#rule2", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.4)" }, 4.5);
+      tl.fromTo("#bar1", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 4.7);
+      tl.fromTo("#bar2", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 5.0);
+      tl.fromTo("#bar3", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 5.3);
+      tl.fromTo("#dots2", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.3)" }, 5.6);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

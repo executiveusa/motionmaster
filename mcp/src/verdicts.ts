@@ -168,6 +168,27 @@ export function recordVerdict(
   saveVerdicts(repoRoot, verdicts);
 }
 
+/**
+ * The verdict key for a composition that came from a directory.
+ *
+ * A composition's verdict is keyed `<set>/<id>`, and a name can live in more
+ * than one set: the house's own showcase film "quote-card" and the
+ * motion-library composition "quote-card" are two different things with the
+ * same name. Looking a verdict up by name alone picks whichever sorts
+ * first, which is how the wrong verdict gets attached to a scene — and how a
+ * scene that passed gets thrown out for a failure that belonged to
+ * something else.
+ *
+ * The scene knows where it came from, so the lookup uses that.
+ *
+ *   verdictKeyForPath("studio/compositions/showcase/quote-card/index.html")
+ *     -> "showcase/quote-card"
+ */
+export function verdictKeyForPath(compositionPath: string): string {
+  const match = /studio\/compositions\/([^/]+)\/([^/]+)\//.exec(compositionPath);
+  return match ? `${match[1]}/${match[2]}` : "";
+}
+
 /** The blocks that failed. */
 export function rejectedBlocks(verdicts: VerdictMap): string[] {
   return Object.entries(verdicts)

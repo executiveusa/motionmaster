@@ -1,0 +1,7 @@
+{
+  "title": "Manifesto",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "One statement at a time: each arrives, and the one before it steps back.",
+  "prompt": "A 5.5s manifesto on a black canvas. Three short statements, one at a time. Each mask-reveals in turn and the previous one shrinks and fades as the next arrives (0.0s, 1.6s, 3.2s). An accent rule grows behind the current line. Hold, then exit. One accent, no decoration."
+}

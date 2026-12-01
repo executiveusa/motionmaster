@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Where the time went"},{"id":"labels","type":"string","label":"Bar labels (comma separated)","default":"Editing, Sound, Titles"},{"id":"values","type":"string","label":"Bar values (comma separated)","default":"46, 31, 23"},{"id":"closing","type":"string","label":"Closing line","default":"A demo split for a one-minute film"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'IBM Plex Mono'; src: local('IBM Plex Mono'); }
+      @font-face { font-family: 'ui-monospace'; src: local('ui-monospace'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+      .scene { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 140px; }
+      .story { width: 1640px; }
+      .headline { margin: 0; font-size: 66px; line-height: 1.15; font-weight: 800; letter-spacing: -0.015em; }
+      .chart {
+        position: relative; margin-top: 84px; height: 620px;
+        display: grid; grid-template-columns: repeat(3, 480px); column-gap: 100px;
+      }
+      .col { display: flex; flex-direction: column; align-items: center; }
+      .value {
+        height: 84px; line-height: 84px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 62px; font-weight: 700; color: var(--accent, #FF4A1C);
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-wrap { position: relative; width: 300px; height: 420px; display: flex; align-items: flex-end; }
+      .bar-track { position: absolute; left: 0; top: 0; width: 300px; height: 420px; background: #1B1B1B; }
+      .bar { position: relative; width: 300px; background: #E4E4E0; transform-origin: 50% 100%; }
+      .bar-label { margin-top: 20px; font-size: 36px; line-height: 1.2; font-weight: 500; color: var(--muted, #8A8A85); }
+      .axis { position: absolute; left: 0; top: 504px; width: 1640px; height: 2px; background: #3A3A3A; transform-origin: 0 50%; }
+      .closing { margin-top: 56px; }
+      .closing-rule { width: 0; height: 4px; background: var(--accent, #FF4A1C); }
+      .closing-text { margin: 24px 0 0; font-size: 40px; line-height: 1.4; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.5" data-width="1920" data-height="1080">
+      <section id="data-scene" class="scene">
+        <div class="story" id="story">
+          <h1 class="headline" id="headline">Where the time went</h1>
+          <div class="chart" id="chart">
+            <div class="axis" id="axis" data-layout-ignore></div>
+          </div>
+          <div class="closing">
+            <div class="closing-rule" id="closing-rule" data-layout-ignore></div>
+            <p class="closing-text" id="closing-text">A demo split for a one-minute film</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "Where the time went",
+        labels: "Editing, Sound, Titles",
+        values: "46, 31, 23",
+        closing: "A demo split for a one-minute film",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("headline").textContent = v.headline;
+      document.getElementById("closing-text").textContent = v.closing;
+
+      const labels = String(v.labels || "").split(",").map((item) => item.trim()).filter(Boolean);
+      const values = String(v.values || "").split(",").map((item) => Number(item.trim())).filter((item) => Number.isFinite(item));
+      const count = Math.min(labels.length, values.length);
+      const maxValue = Math.max(1, ...values.slice(0, count));
+      const chartEl = document.getElementById("chart");
+      const bars = [];
+      for (let index = 0; index < count; index += 1) {
+        const col = document.createElement("div");
+        col.className = "col";
+        const value = document.createElement("div");
+        value.className = "value";
+        value.textContent = "0%";
+        const wrap = document.createElement("div");
+        wrap.className = "bar-wrap";
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        track.setAttribute("data-layout-ignore", "");
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = `${Math.round((values[index] / maxValue) * 420)}px`;
+        wrap.append(track, bar);
+        const label = document.createElement("div");
+        label.className = "bar-label";
+        label.textContent = labels[index];
+        col.append(value, wrap, label);
+        chartEl.append(col);
+        bars.push({ value, bar, target: values[index] });
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The headline is on screen from frame zero; it rises into its place from the baseline.
+      tl.fromTo("#headline", { y: 22 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#axis", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 0.4);
+      bars.forEach((item, index) => {
+        const at = 1.0 + index * 0.35;
+        const counter = { val: 0 };
+        tl.fromTo(item.bar, { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: "power3.out" }, at);
+        tl.fromTo(item.value, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, at);
+        tl.to(counter, {
+          val: item.target,
+          duration: 1.4,
+          ease: "power3.out",
+          onUpdate: () => { item.value.textContent = `${Math.round(counter.val)}%`; }
+        }, at);
+      });
+      tl.fromTo("#closing-rule", { width: 0 }, { width: 160, duration: 0.4, ease: "power3.inOut" }, 3.6);
+      tl.fromTo("#closing-text", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.6);
+      tl.to("#story", { y: -30, opacity: 0, duration: 0.4, ease: "power2.in" }, 6.1);
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

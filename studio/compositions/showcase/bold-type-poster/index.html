@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"CODE"},{"id":"support","type":"string","label":"Supporting line","default":"Every film here is built from one file."},{"id":"detail","type":"string","label":"Small print","default":"5.0s · 1920×1080 · 30fps"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Type colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'ui-monospace'; src: local('ui-monospace'); }
+      @font-face { font-family: 'SFMono-Regular'; src: local('SFMono-Regular'); }
+      @font-face { font-family: 'Menlo'; src: local('Menlo'); }
+      @font-face { font-family: 'Consolas'; src: local('Consolas'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1080px; height: 1350px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+      .poster { position: absolute; inset: 0; padding: 0 80px; }
+
+      /* The big word: one oversized word, condensed, heavy. */
+      .headline {
+        position: absolute; left: 80px; top: 280px; width: 920px;
+        margin: 0; font-size: 296px; line-height: 0.92; font-weight: 800;
+        letter-spacing: -0.05em; color: var(--foreground, #F5F5F2);
+        transform-origin: left center; white-space: nowrap;
+      }
+
+      /* The product stand-in: an overlapping cutout, drawn as a ring. */
+      .cutout {
+        position: absolute; left: 460px; top: 220px; width: 520px; height: 520px;
+        border: 10px solid var(--accent, #FF4A1C); border-radius: 50%;
+      }
+      /* the marker sits on the ring, clear of the letters */
+      .cutout::after {
+        content: ""; position: absolute; left: 50%; top: -18px;
+        width: 36px; height: 36px; margin-left: -18px;
+        border-radius: 50%; background: var(--accent, #FF4A1C);
+      }
+
+      .separator {
+        position: absolute; left: 80px; top: 790px; width: 920px; height: 2px;
+        background: var(--muted, #8A8A85);
+      }
+      .support {
+        position: absolute; left: 80px; top: 840px; width: 920px;
+        margin: 0; font-size: 62px; line-height: 1.12; font-weight: 600;
+        letter-spacing: -0.01em; color: var(--foreground, #F5F5F2);
+      }
+      .rule {
+        position: absolute; left: 80px; top: 1010px; width: 300px; height: 10px;
+        background: var(--accent, #FF4A1C);
+      }
+      .detail {
+        position: absolute; left: 80px; top: 1070px; width: 920px;
+        margin: 0; font-size: 30px; line-height: 1.3; font-weight: 500;
+        letter-spacing: 0.12em; color: var(--muted, #8A8A85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1350">
+      <section class="poster">
+        <h1 class="headline" id="headline">CODE</h1>
+        <div class="cutout" id="cutout" data-layout-ignore></div>
+        <div class="separator" data-layout-ignore></div>
+        <p class="support" id="support">Every film here is built from one file.</p>
+        <div class="rule" id="rule" data-layout-ignore></div>
+        <p class="detail" id="detail">5.0s · 1920×1080 · 30fps</p>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "CODE",
+        support: "Every film here is built from one file.",
+        detail: "MOTION MASTER — SHOWCASE",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("headline").textContent = v.headline;
+      document.getElementById("support").textContent = v.support;
+      document.getElementById("detail").textContent = v.detail;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Big word: scale down from 110%, already on screen on frame zero.
+      tl.fromTo("#headline", { scale: 1.1 }, { scale: 1, duration: 0.55, ease: "expo.out" }, 0);
+
+      // The cutout slides in 150 ms later and settles on top of the type.
+      tl.fromTo("#cutout", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.3)" }, 0.15);
+
+      // Supporting line and small print fade in last.
+      tl.fromTo("#support", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.9);
+      tl.fromTo("#rule", { width: 0 }, { width: 300, duration: 0.35, ease: "power3.inOut" }, 1.1);
+      tl.fromTo("#detail", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.35);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

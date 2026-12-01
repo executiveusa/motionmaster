@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"headline","type":"string","label":"Title card line","default":"Brew it the same way."},
+  {"id":"appName","type":"string","label":"App name","default":"Fieldnote"},
+  {"id":"sceneHeading","type":"string","label":"App scene heading","default":"Set the grind, hit start."},
+  {"id":"keyWord","type":"string","label":"Key word, in accent","default":"start"},
+  {"id":"caption","type":"string","label":"Closing caption","default":"The same brew, every morning"},
+  {"id":"storeLine","type":"string","label":"Store line","default":"On the App Store"},
+  {"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},
+  {"id":"coral","type":"color","label":"Title card coral","default":"#FF6A48"},
+  {"id":"ink","type":"color","label":"Ink","default":"#1A1714"},
+  {"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},
+  {"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"},
+  {"id":"paper","type":"color","label":"Paper","default":"#F2EFE6"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'Liberation Mono'; src: local('Liberation Mono'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; }
+      body { font-family: "Liberation Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; color: var(--foreground); }
+
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+      /* The stacking order is the shot order. The logo card slides up over
+         the app scene and over the three-phone scene, so it sits above
+         both. Without this the card is painted underneath and never seen. */
+      #sceneB { opacity: 0; z-index: 1; }
+      #sceneA { z-index: 2; }
+      #card1 { z-index: 3; }
+      #card2 { z-index: 4; }
+      /* The card is the recipe's own coral, not the house accent. The house
+         accent is a rule, a word and a marker; it is never a surface, so it
+         never paints a panel. */
+      .card { background: var(--coral, #FF6A48); }
+      .scene { background: #0D0D0D; }
+
+      /* Title card one: the words rise in, one at a time. */
+      .card-title {
+        position: absolute; left: 100px; right: 100px; top: 700px;
+        font-size: 96px; line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; color: var(--ink);
+      }
+      .word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .word-mask > span { display: inline-block; }
+      .card-lockup {
+        position: absolute; left: 0; right: 0; bottom: 150px; text-align: center;
+        font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink);
+      }
+
+      /* App scene one: a phone on the left, the heading on the right. */
+      .phone { position: absolute; width: 420px; height: 860px; border-radius: 46px; background: #0D0D0D; border: 4px solid var(--foreground); }
+      .phone.small { width: 300px; height: 620px; border-radius: 40px; }
+      .screen {
+        position: absolute; left: 22px; top: 22px; right: 22px; bottom: 22px;
+        border-radius: 30px; background: var(--paper); overflow: hidden; padding: 46px 32px;
+      }
+      .phone.small .screen { left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 26px; padding: 34px 22px; }
+      .app-title { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+      .timer { margin-top: 26px; font-family: "Liberation Mono", monospace; font-size: 76px; line-height: 1; font-weight: 700; color: var(--ink); }
+      .dose { margin-top: 22px; font-size: 30px; line-height: 1.3; font-weight: 500; color: #57534C; }
+      .screen-rule { margin-top: 30px; width: 100%; height: 3px; background: #1A1714; }
+      .button {
+        position: absolute; left: 32px; right: 32px; bottom: 46px; height: 104px; border-radius: 52px;
+        background: #1A1714; overflow: hidden;
+      }
+      .button-label {
+        position: absolute; inset: 0; line-height: 104px; text-align: center;
+        font-size: 34px; font-weight: 700; color: var(--paper);
+      }
+      .button-label.done { opacity: 0; }
+      .check { position: absolute; left: 50%; top: 50%; width: 44px; height: 24px; margin: -22px 0 0 -26px; opacity: 0; }
+      .check path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .ripple {
+        position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+        border-radius: 50%; border: 5px solid var(--accent); opacity: 0;
+      }
+      .scene-heading {
+        position: absolute; left: 540px; top: 640px; width: 470px;
+        font-size: 58px; line-height: 1.16; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground);
+      }
+      .key { color: var(--accent); }
+
+      /* The logo card: a simple drawn mark, the app name, the store line. */
+      .mark { position: absolute; left: 0; right: 0; top: 660px; display: flex; justify-content: center; }
+      .mark .plate { position: relative; width: 96px; height: 96px; border-radius: 22px; background: var(--ink); }
+      .mark .dot { position: absolute; left: 22px; top: 22px; width: 28px; height: 28px; border-radius: 6px; background: var(--paper); }
+      .mark .bar { position: absolute; left: 22px; top: 60px; width: 52px; height: 14px; border-radius: 7px; background: var(--paper); }
+      .app-name {
+        position: absolute; left: 0; right: 0; top: 810px; text-align: center;
+        font-size: 96px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+      }
+      .store-line {
+        position: absolute; left: 0; right: 0; top: 940px; text-align: center;
+        font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+      }
+
+      /* App scene two: three phones fanned, the middle one floating. */
+      .fan-left { left: 96px; top: 800px; transform: rotate(-7deg); }
+      .fan-mid { left: 390px; top: 760px; }
+      .fan-right { left: 684px; top: 800px; transform: rotate(7deg); }
+      .fan-cap {
+        position: absolute; left: 90px; right: 90px; top: 560px; text-align: center;
+        font-size: 56px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground);
+      }
+      .fan-label { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+      .fan-bar { margin-top: 26px; width: 100%; height: 26px; border-radius: 13px; background: #1A1714; }
+      .fan-bar.two { margin-top: 16px; width: 72%; }
+      .fan-bar.three { margin-top: 16px; width: 54%; }
+      .fan-num { margin-top: 30px; font-family: "Liberation Mono", monospace; font-size: 56px; line-height: 1; font-weight: 700; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1080" data-height="1920">
+      <!-- Title card one -->
+      <section id="card1" class="layer card">
+        <div class="card-title" id="card1-title"></div>
+        <div class="card-lockup" id="card1-lockup">Fieldnote</div>
+      </section>
+
+      <!-- App scene one -->
+      <section id="sceneA" class="layer scene" style="opacity: 0;">
+        <div class="phone" id="phoneA" style="left: 70px; top: 540px;" data-layout-allow-overflow>
+          <div class="screen">
+            <div class="app-title" id="appTitle">Brew timer</div>
+            <div class="timer" id="timer">3:00</div>
+            <div class="dose" id="dose">18 g, medium grind</div>
+            <div class="screen-rule" data-layout-ignore></div>
+            <div class="button" id="button">
+              <div class="button-label" id="btnStart" data-layout-allow-overlap>Start</div>
+              <div class="button-label done" id="btnDone" data-layout-allow-overlap>Done</div>
+              <svg class="check" id="check" viewBox="0 0 44 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path pathLength="1" d="M4 13 L17 22 L40 3" stroke-dasharray="1" stroke-dashoffset="1" />
+              </svg>
+              <div class="ripple" id="ripple" data-layout-ignore></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene-heading" id="sceneHeading"></div>
+      </section>
+
+      <!-- The logo card -->
+      <section id="card2" class="layer card" style="opacity: 0;">
+        <div class="mark" id="mark" data-layout-ignore>
+          <div class="plate"><div class="dot"></div><div class="bar"></div></div>
+        </div>
+        <div class="app-name" id="appName">Fieldnote</div>
+        <div class="store-line" id="storeLine">On the App Store</div>
+      </section>
+
+      <!-- App scene two -->
+      <section id="sceneB" class="layer scene">
+        <div class="fan-cap" id="fanCap"></div>
+        <div class="phone small fan-left" id="fanLeft" data-layout-allow-overflow>
+          <div class="screen"><div class="fan-label">Notes</div><div class="fan-bar"></div><div class="fan-bar two"></div><div class="fan-bar three"></div></div>
+        </div>
+        <div class="phone small fan-mid" id="fanMid" data-layout-allow-overflow>
+          <div class="screen"><div class="fan-label">Brew</div><div class="fan-num">3:00</div></div>
+        </div>
+        <div class="phone small fan-right" id="fanRight" data-layout-allow-overflow>
+          <div class="screen"><div class="fan-label">Timer</div><div class="fan-bar"></div><div class="fan-bar two"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var fallback = {
+          headline: "Brew it the same way.",
+          appName: "Fieldnote",
+          sceneHeading: "Set the grind, hit start.",
+          keyWord: "start",
+          caption: "The same brew, every morning",
+          storeLine: "On the App Store",
+          accent: "#FF4A1C",
+          coral: "#FF6A48",
+          ink: "#1A1714",
+          foreground: "#F5F5F2",
+          muted: "#8A8A85",
+          paper: "#F2EFE6"
+        };
+        var v = window.__hyperframes && window.__hyperframes.getVariables ? window.__hyperframes.getVariables() : fallback;
+        if (!v || !v.headline) v = fallback;
+        ["accent", "coral", "ink", "foreground", "muted", "paper"].forEach(function (key) {
+          document.documentElement.style.setProperty("--" + key, v[key] || fallback[key]);
+        });
+
+        document.getElementById("card1-lockup").textContent = v.appName;
+        document.getElementById("appName").textContent = v.appName;
+        document.getElementById("storeLine").textContent = v.storeLine;
+
+        /* The title card sets its words one at a time, each rising from below. */
+        var title = document.getElementById("card1-title");
+        String(v.headline || "").split(" ").forEach(function (word, index) {
+          if (index) title.appendChild(document.createTextNode(" "));
+          var mask = document.createElement("span");
+          mask.className = "word-mask";
+          var inner = document.createElement("span");
+          inner.className = "word";
+          inner.textContent = word;
+          mask.appendChild(inner);
+          title.appendChild(mask);
+        });
+
+        /* The scene heading keeps one word in the accent. */
+        var heading = document.getElementById("sceneHeading");
+        var text = String(v.sceneHeading || "");
+        var key = String(v.keyWord || "");
+        if (key && text.indexOf(key) !== -1) {
+          var at = text.indexOf(key);
+          heading.appendChild(document.createTextNode(text.slice(0, at)));
+          var keySpan = document.createElement("span");
+          keySpan.className = "key";
+          keySpan.textContent = key;
+          heading.appendChild(keySpan);
+          heading.appendChild(document.createTextNode(text.slice(at + key.length)));
+        } else {
+          heading.textContent = text;
+        }
+        document.getElementById("fanCap").textContent = v.caption;
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        /* Card one: the words rise in with a 80 ms stagger, and the card scales 4% while it holds. */
+        tl.fromTo("#card1-title .word", { yPercent: 42 }, { yPercent: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 0.05);
+        tl.fromTo("#card1", { scale: 1 }, { scale: 1.04, duration: 1.75, ease: "none" }, 0);
+
+        /* A hard cut to the app scene. */
+        tl.set("#card1", { opacity: 0 }, 1.75);
+        tl.set("#sceneA", { opacity: 1 }, 1.75);
+        tl.fromTo("#phoneA", { y: 70 }, { y: 0, duration: 0.6, ease: "power3.out" }, 1.8);
+        tl.fromTo("#sceneHeading", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.05);
+        tl.fromTo("#appTitle, #timer, #dose, #button", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.1, ease: "power2.out" }, 2.1);
+
+        /* A tap on the key button: a ripple, then the screen state changes. */
+        tl.fromTo("#ripple", { opacity: 0.9, scale: 0.25 }, { opacity: 0, scale: 1.8, duration: 0.55, ease: "power2.out" }, 3.3);
+        tl.to("#btnStart", { opacity: 0, duration: 0.2, ease: "none" }, 3.45);
+        tl.to("#btnDone", { opacity: 1, duration: 0.2, ease: "none" }, 3.45);
+        tl.fromTo("#check", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 3.55);
+        tl.fromTo("#check path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 3.55);
+
+        /* The logo card slides up over the app scene. */
+        tl.to("#sceneA", { opacity: 0, duration: 0.01, ease: "none" }, 4.58);
+        tl.set("#card2", { opacity: 1 }, 4.6);
+        tl.set("#sceneB", { opacity: 1 }, 4.6);
+        tl.fromTo("#card2", { y: 1920 }, { y: 0, duration: 0.5, ease: "expo.inOut" }, 4.6);
+        /* The store line is the last line on the card, and it is held for
+           two seconds: four words need 1.70 s on screen before they may
+           leave. */
+        tl.fromTo("#mark", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.1);
+        tl.fromTo("#appName", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.15);
+        tl.fromTo("#storeLine", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.2);
+
+        /* The card slides up and away, revealing the app scene behind it. */
+        tl.to("#mark, #appName, #storeLine", { opacity: 0, duration: 0.15, ease: "none" }, 7.15);
+        tl.fromTo("#card2", { y: 0 }, { y: -1920, duration: 0.5, ease: "expo.inOut" }, 7.15);
+
+        /* Three phones fan in from left, centre and right, 100 ms apart. */
+        tl.fromTo("#fanLeft", { x: -160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 7.75);
+        tl.fromTo("#fanMid", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 7.85);
+        tl.fromTo("#fanRight", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 7.95);
+        tl.fromTo("#fanCap", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7.8);
+        /* The middle phone floats gently. */
+        tl.to("#fanMid", { y: -14, duration: 1.0, ease: "sine.inOut" }, 8.5);
+        tl.to("#fanMid", { y: 0, duration: 1.0, ease: "sine.inOut" }, 9.5);
+
+        window.__timelines.main = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
