@@ -18,7 +18,7 @@
  * three are read from disk. A block that failed the gate is never here, so a
  * template can never be built on something that clips its own text.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isQualified } from "../mcp/dist/verdicts.js";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -174,6 +174,10 @@ const compositionVerdicts = existsSync(compositionVerdictsPath)
 
 for (const verdict of Object.values(compositionVerdicts)) {
   if (!isQualified(verdict)) continue;
+  /* The showcase films are added by the block below, with the metadata the
+     page needs. Adding them here as well would put them in the library
+     twice, under two different names. */
+  if (verdict.set === "showcase") continue;
   const id = verdict.block;
   const directory = join(ROOT, "studio", "compositions", verdict.set, id);
   const file = ["index.html", "block.html"].map((n) => join(directory, n)).find((p) => existsSync(p));
@@ -223,6 +227,95 @@ for (const verdict of Object.values(compositionVerdicts)) {
     license: "MIT",
     author: "nutllwhy",
   });
+}
+
+/* ---- the showcase compositions ------------------------------------------- */
+
+/*
+ * The house's own compositions. Twelve films that exist to be shown: one per
+ * style, rendered, gated and on the home page. They are house scenes like any
+ * other — the difference is that they were written here rather than found
+ * somewhere, and each one carries the metadata the page needs: its family,
+ * its description, and the prompt that would rebuild it.
+ *
+ * The metadata is read from a `meta.json` beside the composition. Nothing in
+ * it is typed by hand into this script, and a composition with no metadata
+ * file is skipped rather than given a made-up title.
+ */
+const showcaseRoot = join(ROOT, "studio", "compositions", "showcase");
+
+if (existsSync(showcaseRoot)) {
+  for (const id of readdirSync(showcaseRoot).sort()) {
+    const directory = join(showcaseRoot, id);
+    const file = join(directory, "index.html");
+    if (!existsSync(file)) continue;
+    const metaPath = join(directory, "meta.json");
+    if (!existsSync(metaPath)) continue;
+
+    let meta;
+    try {
+      meta = JSON.parse(readFileSync(metaPath, "utf8"));
+    } catch {
+      continue;
+    }
+    if (!meta || typeof meta.title !== "string" || typeof meta.prompt !== "string") continue;
+
+    /* The house's own films are measured the same way as the ones it found
+       somewhere else: mounted, filled from a neutral brief, and put through
+       the gate. A film that has not passed has no business being a house
+       scene, and saying otherwise here would only move the failure to a
+       different gate. */
+    const verdict = compositionVerdicts[`showcase/${id}`];
+    if (!isQualified(verdict)) continue;
+
+    const html = readFileSync(file, "utf8");
+    const variableMatch = html.match(/data-composition-variables=['"]([\s\S]*?)['"]/);
+    let variables = [];
+    try {
+      variables = variableMatch ? JSON.parse(variableMatch[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'")) : [];
+    } catch {
+      variables = [];
+    }
+    const width = Number(html.match(/data-width="([\d.]+)"/)?.[1] ?? 1920);
+    const height = Number(html.match(/data-height="([\d.]+)"/)?.[1] ?? 1080);
+    const duration = Number(html.match(/data-duration="([\d.]+)"/)?.[1] ?? 5);
+    const role = meta.role ?? "typography";
+
+    templates.push({
+      id,
+      name: meta.title,
+      role,
+      roles: [role],
+      source: { kind: "local", id, path: file.replace(`${ROOT}/`, "") },
+      kit: "house",
+      durationSeconds: duration,
+      format: {
+        width,
+        height,
+        aspect: width === height ? "1:1" : width > height ? "16:9" : "9:16",
+      },
+      fps: 30,
+      tags: ["showcase", meta.family ?? "motion-graphics"],
+      family: meta.family ?? "motion-graphics",
+      description: meta.description ?? "",
+      prompt: meta.prompt,
+      why: meta.why ?? "A house composition. It renders as it is.",
+      film: existsSync(join(directory, "film.mp4")) ? `studio/compositions/showcase/${id}/film.mp4` : "",
+      poster: existsSync(join(directory, "poster.jpg")) ? `studio/compositions/showcase/${id}/poster.jpg` : "",
+      variables: variables.map((v) => ({
+        id: v.id,
+        type: v.type,
+        role: v.role ?? "content",
+        label: v.label ?? v.id,
+        description: v.description ?? "",
+        default: v.default ?? null,
+        options: v.options ?? [],
+      })),
+      contentVariables: variables.filter((v) => (v.role ?? "content") === "content").map((v) => v.id),
+      license: "MIT",
+      author: "Motion Master",
+    });
+  }
 }
 
 templates.sort((a, b) => a.id.localeCompare(b.id));

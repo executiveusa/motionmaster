@@ -1,0 +1,7 @@
+{
+  "title": "Meta ad, square",
+  "family": "meta-ads",
+  "role": "ad",
+  "description": "The product wipes in, the headline reveals, the copy fades up, the button fills.",
+  "prompt": "A 5s Meta feed ad, 1:1. The product shape enters with a wipe (0.0-0.8s). The headline mask-reveals (0.7-1.3s). Two lines of copy fade up (1.5-2.3s). The CTA pill fills (2.6-3.2s). Hold, then exit. One accent, room for the copy to breathe."
+}

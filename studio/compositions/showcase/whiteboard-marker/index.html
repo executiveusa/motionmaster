@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Three ideas, one board"},{"id":"ideaOne","type":"string","label":"Idea one","default":"Ask first"},{"id":"ideaTwo","type":"string","label":"Idea two","default":"Then build"},{"id":"ideaThree","type":"string","label":"Idea three","default":"But keep it short"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"paper","type":"color","label":"Board","default":"#F2EFE6"},{"id":"ink","type":"color","label":"Marker ink","default":"#1A1714"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper, #F2EFE6); }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--paper, #F2EFE6); color: var(--ink, #1A1714);
+      }
+
+      .board { position: absolute; inset: 0; background: var(--paper, #F2EFE6); }
+      /* A very light grid, drawn under the writing rather than inside it. */
+      .grid {
+        position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          repeating-linear-gradient(0deg, rgba(26, 23, 20, 0.055) 0 1px, transparent 1px 64px),
+          repeating-linear-gradient(90deg, rgba(26, 23, 20, 0.055) 0 1px, transparent 1px 64px);
+      }
+      .ink-layer { position: absolute; inset: 0; }
+
+      .title {
+        position: absolute; left: 120px; top: 56px; margin: 0;
+        font-size: 76px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em;
+        color: var(--ink, #1A1714);
+      }
+
+      .idea { position: absolute; font-size: 112px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+      .idea-1 { left: 240px; top: 296px; }
+      .idea-2 { left: 620px; top: 516px; }
+      .word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; }
+      .word { display: inline-block; }
+      .space { display: inline-block; width: 0.28em; }
+
+      /* The one coral idea of the board: a marker box, drawn square, with the accent word inside. */
+      .marker-box {
+        position: absolute; left: 1030px; top: 742px; padding: 22px 44px 26px;
+        background: var(--ink, #1A1714);
+        font-size: 84px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em;
+        color: var(--accent, #FF4A1C);
+      }
+
+      .arrows { position: absolute; inset: 0; pointer-events: none; }
+      .arrows path { fill: none; stroke: var(--ink, #1A1714); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 280; stroke-dashoffset: 280; }
+      .arrows .head { stroke-width: 7; stroke-dasharray: 60; stroke-dashoffset: 60; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.8" data-width="1920" data-height="1080">
+      <div class="board">
+        <div class="grid" data-layout-ignore></div>
+
+        <svg class="arrows" viewBox="0 0 1920 1080" data-layout-ignore aria-hidden="true">
+          <path id="arrow1" d="M 604 404 C 664 436, 706 470, 736 516" />
+          <path id="head1" class="head" d="M 714 500 L 736 516 L 710 524" />
+          <path id="arrow2" d="M 1214 654 C 1196 700, 1150 732, 1104 758" />
+          <path id="head2" class="head" d="M 1114 738 L 1104 758 L 1128 764" />
+        </svg>
+
+        <div class="ink-layer">
+          <h1 class="title" id="headline">Three ideas, one board</h1>
+
+          <div class="idea idea-1" id="idea1">
+            <span class="word-mask" data-layout-allow-overflow><span class="word" id="w1a">Ask</span></span><span class="space"></span><span class="word-mask" data-layout-allow-overflow><span class="word" id="w1b">first</span></span>
+          </div>
+
+          <div class="idea idea-2" id="idea2">
+            <span class="word-mask" data-layout-allow-overflow><span class="word" id="w2a">Then</span></span><span class="space"></span><span class="word-mask" data-layout-allow-overflow><span class="word" id="w2b">build</span></span>
+          </div>
+
+          <div class="marker-box" id="idea3">
+            <span class="word-mask" data-layout-allow-overflow><span class="word" id="w3a">But</span></span><span class="space"></span><span class="word-mask" data-layout-allow-overflow><span class="word" id="w3b">keep</span></span><span class="space"></span><span class="word-mask" data-layout-allow-overflow><span class="word" id="w3c">it</span></span><span class="space"></span><span class="word-mask" data-layout-allow-overflow><span class="word" id="w3d">short</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "Three ideas, one board",
+        ideaOne: "Ask first",
+        ideaTwo: "Then build",
+        ideaThree: "But keep it short",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        paper: "#F2EFE6",
+        ink: "#1A1714"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--paper", v.paper);
+      document.documentElement.style.setProperty("--ink", v.ink);
+
+      document.getElementById("headline").textContent = v.headline;
+      const words = (target, text) => {
+        const parts = text.split(" ");
+        const nodes = target.querySelectorAll(".word");
+        nodes.forEach((node, i) => { node.textContent = parts[i] ?? ""; });
+      };
+      words(document.getElementById("idea1"), v.ideaOne);
+      words(document.getElementById("idea2"), v.ideaTwo);
+      words(document.getElementById("idea3"), v.ideaThree);
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const write = (id, at) => tl.fromTo(id, { xPercent: -100 }, { xPercent: 0, duration: 0.5, ease: "power2.out" }, at);
+      const draw = (id, at) => tl.fromTo(id, { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, at);
+
+      // The board is already written at the top when the film opens.
+      tl.fromTo("#headline", { y: 12 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+
+      // First idea, written on word by word.
+      write("#w1a", 0.5);
+      write("#w1b", 0.78);
+
+      // The arrow that links the first idea to the second is drawn before the second idea appears.
+      draw("#arrow1", 1.4);
+      tl.fromTo("#head1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 1.78);
+
+      // Second idea. The first one dims, it does not disappear.
+      write("#w2a", 2.0);
+      write("#w2b", 2.28);
+      tl.to("#idea1", { opacity: 0.62, duration: 0.3, ease: "power1.out" }, 2.0);
+
+      draw("#arrow2", 2.9);
+      tl.fromTo("#head2", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 3.28);
+
+      // The one coral idea of the board, and then the board is complete.
+      tl.fromTo("#idea3", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.5);
+      write("#w3a", 3.62);
+      write("#w3b", 3.78);
+      write("#w3c", 3.94);
+      write("#w3d", 4.1);
+      tl.to("#idea2", { opacity: 0.62, duration: 0.3, ease: "power1.out" }, 3.5);
+
+      // The finished board is held, the way a whiteboard is held at the end of a section.
+      tl.to("#headline", { opacity: 0.62, duration: 0.4, ease: "power1.out" }, 5.6);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

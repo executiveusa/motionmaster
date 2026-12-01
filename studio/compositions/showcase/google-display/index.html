@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"brand","type":"string","label":"Logo lockup","default":"ACME coffee"},
+  {"id":"headline","type":"string","label":"Headline","default":"Coffee that tastes like coffee"},
+  {"id":"copy1","type":"string","label":"Copy line one","default":"Roasted on Monday"},
+  {"id":"copy2","type":"string","label":"Copy line two","default":"Delivered on Wednesday"},
+  {"id":"cta","type":"string","label":"CTA","default":"Shop now"},
+  {"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=1200" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1200px; height: 1200px; overflow: hidden; background: #0D0D0D; }
+      body { font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1200px; height: 1200px; overflow: hidden; background: #0D0D0D; color: #F5F5F2; }
+
+      .lockup { position: absolute; left: 80px; top: 84px; width: 1040px; display: flex; align-items: center; gap: 18px; }
+      .lockup .mark { width: 34px; height: 34px; background: var(--accent); flex: none; }
+      .lockup .brand { font-size: 38px; line-height: 1; font-weight: 700; letter-spacing: 0.02em; color: #F5F5F2; }
+
+      .headline {
+        position: absolute; left: 80px; top: 300px; width: 1040px;
+        font-size: 96px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; color: #F5F5F2;
+      }
+
+      .rule { position: absolute; left: 80px; top: 560px; width: 200px; height: 10px; background: var(--accent); transform-origin: 0% 50%; }
+
+      .copy1 { position: absolute; left: 80px; top: 626px; width: 1040px; font-size: 44px; line-height: 1.2; font-weight: 500; color: #F5F5F2; }
+      .copy2 { position: absolute; left: 80px; top: 692px; width: 1040px; font-size: 44px; line-height: 1.2; font-weight: 500; color: #8A8A85; }
+
+      .cta { position: absolute; left: 80px; top: 820px; width: 330px; height: 100px; }
+      .cta-fill { position: absolute; inset: 0; border-radius: 50px; background: #151515; }
+      .cta-edge { position: absolute; inset: 0; border-radius: 50px; border: 5px solid var(--accent); transform-origin: 50% 50%; }
+      .cta-label { position: relative; line-height: 100px; text-align: center; font-size: 46px; font-weight: 700; letter-spacing: -0.01em; color: #F5F5F2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1200" data-height="1200">
+      <div class="lockup" id="lockup">
+        <div class="mark" data-layout-ignore></div>
+        <div class="brand" id="brand" data-var-text="brand"></div>
+      </div>
+
+      <div class="headline" id="headline" data-var-text="headline"></div>
+      <div class="rule" id="rule" data-layout-ignore></div>
+
+      <div class="copy1" id="copy1" data-var-text="copy1"></div>
+      <div class="copy2" id="copy2" data-var-text="copy2"></div>
+
+      <div class="cta" id="cta">
+        <div class="cta-fill" id="cta-fill" data-layout-ignore></div>
+        <div class="cta-edge" id="cta-edge" data-layout-ignore></div>
+        <div class="cta-label" id="cta-label" data-var-text="cta"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var fallback = {
+          brand: "ACME coffee",
+          headline: "Coffee that tastes like coffee",
+          copy1: "Roasted on Monday",
+          copy2: "Delivered on Wednesday",
+          cta: "Shop now",
+          accent: "#FF4A1C"
+        };
+        var v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+        if (!v || !v.headline) v = fallback;
+        document.documentElement.style.setProperty("--accent", v.accent || fallback.accent);
+
+        document.getElementById("brand").textContent = v.brand;
+        document.getElementById("headline").textContent = v.headline;
+        document.getElementById("copy1").textContent = v.copy1;
+        document.getElementById("copy2").textContent = v.copy2;
+        document.getElementById("cta-label").textContent = v.cta;
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        /* The lockup fades up. */
+        tl.fromTo(".lockup", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0);
+
+        /* The headline is on screen at frame zero and settles; the accent rule
+           under it mask-reveals in its place. */
+        tl.fromTo(".headline", { y: 30 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+        tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.5);
+
+        /* The copy lines fade up. */
+        tl.fromTo(".copy1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.2);
+        tl.fromTo(".copy2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.5);
+
+        /* The CTA button fills and settles. */
+        tl.fromTo(".cta-fill", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 1.6);
+        tl.fromTo(".cta-edge", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.6);
+        tl.fromTo(".cta-label", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.6);
+
+        /* Exit: the offer leaves, the lockup and the headline hold. */
+        tl.to(".copy1", { y: 24, opacity: 0, duration: 0.4, ease: "power2.in" }, 3.4);
+        tl.to(".copy2", { y: 24, opacity: 0, duration: 0.4, ease: "power2.in" }, 3.45);
+        tl.to(".cta", { y: 40, opacity: 0, duration: 0.4, ease: "power2.in" }, 3.45);
+
+        window.__timelines.main = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

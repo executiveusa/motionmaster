@@ -1,0 +1,8 @@
+{
+  "title": "Bold Type Poster",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "One word at poster scale, an accent ring cutting through it, then a line of copy and the film's own measurements.",
+  "prompt": "A 5s bold type poster on a black canvas. The word \"CODE\" sets at poster scale and an accent ring draws over it (0.0-0.8s). A rule draws under it, then the line \"Every film here is built from one file.\" mask-reveals (0.6-1.4s). The film's own measurements land as a value line (1.5-2.2s). Hold, then exit. The accent is a ring and a rule, never a panel.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-bold-type-poster/SKILL.md"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Isometric Card Flight",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "Cards fly in on a perspective stack and settle into one, and the last card carries the product name.",
+  "prompt": "A 7.4s isometric card flight on a black canvas. Cards fly in from off-frame on a perspective stack, each landing with a short settle (0.0-4.3s), and the stack resolves to a single card carrying \"ACME notes\" with its standfirst and an accent rule (4.8-5.6s). Hold, then exit. Every card is a drawn shape; no photograph is used.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-isometric-card-flight/SKILL.md"
+}

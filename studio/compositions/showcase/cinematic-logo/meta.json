@@ -1,0 +1,8 @@
+{
+  "title": "Cinematic Logo",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "Light is already in frame at the first frame: rays and dust, a mark drawn in light, then the wordmark resolving.",
+  "prompt": "A 7s cinematic logo on a black canvas. Open with light already in frame — rays and dust visible from frame one (0.0s). The mark's outline is drawn in light over 1.2-1.8s, then filled with metal in 0.6s as the outline fades. One lens streak fires as the fill lands. The wordmark resolves letter by letter from blur (120 ms stagger) and the tagline follows 1s later. The camera eases from 110% to 100% across the whole shot and the final lock-up holds at least 2s.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-cinematic-logo/SKILL.md"
+}

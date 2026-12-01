@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"product","type":"string","label":"Product name","default":"ACME coffee"},{"id":"descriptor","type":"string","label":"Descriptor","default":"Slow mornings, delivered"},{"id":"attributes","type":"string","label":"Attributes (comma separated)","default":"Whole bean, Roasted weekly, Cancel any time"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+      .scene { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 140px; }
+      .card { width: 1640px; }
+      .name { margin: 0; font-size: 76px; line-height: 1.1; font-weight: 800; letter-spacing: -0.015em; }
+      .panel {
+        position: relative; margin-top: 46px; width: 1640px; height: 520px;
+        display: flex; align-items: center; padding: 0 48px;
+        background: #131313; border: 1px solid #242424; border-radius: 8px;
+        transform-origin: 50% 50%;
+      }
+      .pack {
+        position: relative; flex: none; width: 300px; height: 380px;
+        background: #1A1A1A; border: 1px solid #2C2C2C; border-radius: 10px;
+      }
+      .pack-rule { position: absolute; left: 32px; bottom: 112px; width: 120px; height: 6px; background: var(--accent, #FF4A1C); }
+      .pack-label { position: absolute; left: 32px; bottom: 46px; font-size: 32px; line-height: 1.2; color: var(--muted, #8A8A85); letter-spacing: 0.04em; }
+      .attrs { margin-left: 80px; display: flex; flex-direction: column; gap: 38px; }
+      .attr-row { display: flex; align-items: center; gap: 28px; }
+      .tick { width: 64px; height: 6px; flex: none; background: var(--accent, #FF4A1C); transform-origin: 0 50%; }
+      .attr-label { font-size: 38px; line-height: 1.2; font-weight: 600; }
+      .descriptor-wrap { margin-top: 44px; }
+      .descriptor { margin: 0; font-size: 40px; line-height: 1.4; font-weight: 500; color: var(--muted, #8A8A85); }
+      .mask { display: block; overflow: hidden; padding-bottom: 0.1em; }
+      .mask > span { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <section id="product-scene" class="scene">
+        <div class="card" id="card">
+          <h1 class="name" id="name">ACME coffee</h1>
+          <div class="panel" id="panel">
+            <div class="pack">
+              <div class="pack-rule" data-layout-ignore></div>
+              <div class="pack-label" id="pack-label">ACME coffee</div>
+            </div>
+            <div class="attrs" id="attrs"></div>
+          </div>
+          <div class="descriptor-wrap mask" data-layout-allow-overflow><span class="descriptor" id="descriptor">Slow mornings, delivered</span></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        product: "ACME coffee",
+        descriptor: "Slow mornings, delivered",
+        attributes: "Whole bean, Roasted weekly, Cancel any time",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("name").textContent = v.product;
+      document.getElementById("pack-label").textContent = v.product;
+      document.getElementById("descriptor").textContent = v.descriptor;
+
+      const attrs = String(v.attributes || "").split(",").map((item) => item.trim()).filter(Boolean);
+      const attrsEl = document.getElementById("attrs");
+      const rows = attrs.map((label) => {
+        const row = document.createElement("div");
+        row.className = "attr-row";
+        const tick = document.createElement("div");
+        tick.className = "tick";
+        tick.setAttribute("data-layout-ignore", "");
+        const text = document.createElement("div");
+        text.className = "attr-label";
+        text.textContent = label;
+        row.append(tick, text);
+        attrsEl.append(row);
+        return { row, tick };
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The product name is on screen from frame zero; the block opens around it.
+      tl.fromTo("#panel", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#panel", { scale: 0.94, y: 40 }, { scale: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.6);
+      rows.forEach((row, index) => {
+        const at = 1.4 + index * 0.6;
+        tl.fromTo(row.row, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, at);
+        tl.fromTo(row.tick, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, at);
+      });
+      tl.fromTo("#descriptor", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 3.2);
+      tl.to("#card", { y: -40, opacity: 0, duration: 0.6, ease: "power2.in" }, 5.4);
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

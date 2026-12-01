@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline, line one","default":"PRINT"},{"id":"headline2","type":"string","label":"Headline, line two","default":"RUN"},{"id":"date","type":"string","label":"Date","default":"SAT 14 MAR"},{"id":"time","type":"string","label":"Time","default":"8PM"},{"id":"place","type":"string","label":"Place","default":"THE OLD PRESS HALL"},{"id":"stamp","type":"string","label":"Stamp line","default":"SAMPLE"},{"id":"paper","type":"color","label":"Paper","default":"#F2EFE6"},{"id":"ink","type":"color","label":"Ink","default":"#1A1714"},{"id":"accent","type":"color","label":"Accent ink","default":"#FF4A1C"},{"id":"accentDeep","type":"color","label":"Deep accent (misregistration ghost)","default":"#A83719"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1620" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'Arial Narrow'; src: local('Arial Narrow'); }
+      @font-face { font-family: 'Liberation Sans Narrow'; src: local('Liberation Sans Narrow'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1620px; overflow: hidden; background: #F2EFE6; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1080px; height: 1620px; overflow: hidden;
+        background: var(--paper, #F2EFE6); color: var(--ink, #1A1714);
+        isolation: isolate;
+      }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1620px; }
+      .multiply { mix-blend-mode: multiply; }
+
+      /* Halftone: a dot grid whose dots grow toward the right.
+         The dots are ink, not the accent. The house accent is a rule, a
+         number, an active word and a marker — it is never a panel and
+         never a gradient, and a full-frame accent gradient is exactly
+         that. A riso print is black ink plus one spot colour: the spot
+         colour stays on the rays, the misregistration ghost and the
+         stamp, and the halftone does its job in black. */
+      .halftone {
+        background-image: radial-gradient(circle, var(--ink, #1A1714) 40%, transparent 42%);
+        background-size: 22px 22px;
+        -webkit-mask-image: radial-gradient(circle 620px at 50% 52%, #000 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 82%);
+        mask-image: radial-gradient(circle 620px at 50% 52%, #000 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 82%);
+        transform-origin: 50% 52%;
+      }
+      .halftone::after {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(circle, var(--ink, #1A1714) 44%, transparent 46%);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(circle 460px at 78% 40%, #000 0%, rgba(0, 0, 0, 0) 70%);
+        mask-image: radial-gradient(circle 460px at 78% 40%, #000 0%, rgba(0, 0, 0, 0) 70%);
+      }
+
+      .headline {
+        position: absolute; left: 0; width: 1080px; margin: 0;
+        text-align: center;
+        font-family: "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+        font-size: 170px; line-height: 0.95; font-weight: 700; letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .headline .ink-text { position: absolute; left: 0; width: 1080px; color: var(--ink, #1A1714); }
+      .headline .ghost { position: absolute; left: 0; width: 1080px; color: var(--accentDeep, #A83719); }
+      .h1 { top: 120px; }
+      .h2 { top: 290px; }
+      .h1 .ink-text, .h2 .ink-text { transform: translate(0, 0); }
+      .h1 .ghost, .h2 .ghost { transform: translate(4px, 4px); }
+
+      .label {
+        position: absolute; left: 80px; top: 1290px; width: 640px; height: 236px;
+        background: #F8F6F0; padding: 30px 34px;
+        box-shadow: 0 10px 0 rgba(26, 23, 20, 0.12);
+      }
+      .label p {
+        margin: 0 0 12px; font-size: 36px; line-height: 1.3; font-weight: 700;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #1A1714);
+        font-family: "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+      }
+      .label p:last-child { margin-bottom: 0; }
+
+      .stamp {
+        position: absolute; left: 670px; top: 1000px; width: 260px; height: 260px;
+        border-radius: 50%; background: #F8F6F0;
+        border: 8px solid var(--accent, #FF4A1C);
+        display: flex; align-items: center; justify-content: center;
+        transform: rotate(-12deg);
+      }
+      .stamp span {
+        font-size: 34px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--ink, #1A1714); transform: translateX(0.11em);
+        font-family: "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      /* The paper grain is a pseudo-element on purpose: a full-frame overlay
+         div would sit on top of the type and swallow the gate's hit test. */
+      #root::after {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(26, 23, 20, 0.05) 1px, transparent 1.3px);
+        background-size: 4px 4px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1620">
+      <div class="layer halftone multiply" id="halftone" data-layout-ignore></div>
+
+      <svg class="layer multiply" id="inkLayer" viewBox="0 0 1080 1620" aria-hidden="true" data-layout-ignore>
+        <circle id="sun" cx="540" cy="840" r="235" fill="#1A1714" />
+        <path id="waves" d="M0 1290 C 120 1230, 210 1350, 330 1290 C 450 1230, 540 1350, 660 1290 C 780 1230, 870 1350, 1080 1270 L1080 1620 L0 1620 Z" fill="#1A1714" />
+        <path id="waves2" d="M0 1430 C 140 1370, 240 1490, 380 1430 C 520 1370, 640 1490, 780 1430 C 900 1380, 980 1460, 1080 1420 L1080 1620 L0 1620 Z" fill="#1A1714" />
+      </svg>
+
+      <svg class="layer multiply" id="accentLayer" viewBox="0 0 1080 1620" aria-hidden="true" data-layout-ignore>
+        <g id="rays" fill="#FF4A1C"></g>
+      </svg>
+
+      <div class="headline h1" id="h1">
+        <span class="ghost" id="ghost1" data-layout-ignore>PRINT</span>
+        <span class="ink-text" id="headline" data-layout-allow-overlap>PRINT</span>
+      </div>
+      <div class="headline h2" id="h2">
+        <span class="ghost" id="ghost2" data-layout-ignore>RUN</span>
+        <span class="ink-text" id="headline2" data-layout-allow-overlap>RUN</span>
+      </div>
+
+      <div class="label" id="label">
+        <p id="date">SAT 14 MAR</p>
+        <p id="time">8PM</p>
+        <p id="place">THE OLD PRESS HALL</p>
+      </div>
+
+      <div class="stamp" id="stamp">
+        <span id="stampText">SAMPLE</span>
+      </div>
+
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "PRINT",
+        headline2: "RUN",
+        date: "SAT 14 MAR",
+        time: "8PM",
+        place: "THE OLD PRESS HALL",
+        stamp: "SAMPLE",
+        paper: "#F2EFE6",
+        ink: "#1A1714",
+        accent: "#FF4A1C",
+        accentDeep: "#A83719"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--paper", v.paper);
+      document.documentElement.style.setProperty("--ink", v.ink);
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--accentDeep", v.accentDeep);
+      document.getElementById("headline").textContent = v.headline;
+      document.getElementById("headline2").textContent = v.headline2;
+      document.getElementById("ghost1").textContent = v.headline;
+      document.getElementById("ghost2").textContent = v.headline2;
+      document.getElementById("date").textContent = v.date;
+      document.getElementById("time").textContent = v.time;
+      document.getElementById("place").textContent = v.place;
+      document.getElementById("stampText").textContent = v.stamp;
+
+      /* The sun's rays: twelve triangles around the disc, drawn once. */
+      const rays = document.getElementById("rays");
+      const cx = 540, cy = 840, inner = 288, outer = 400;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        const half = 0.16;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        const pt = (r, ang) => (cx + Math.cos(ang) * r).toFixed(1) + "," + (cy + Math.sin(ang) * r).toFixed(1);
+        p.setAttribute("points", pt(inner, a - half) + " " + pt(outer, a) + " " + pt(inner, a + half));
+        p.setAttribute("fill", "#FF4A1C");
+        rays.appendChild(p);
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /* Halftone blooms from the centre outward over 1.5 s. */
+      tl.fromTo("#halftone", { scale: 0.22 }, { scale: 1, duration: 1.5, ease: "power2.out" }, 0);
+
+      /* Headline lines stamp in one by one, each with an offset ghost. */
+      tl.fromTo("#h1", { scale: 1.06 }, { scale: 1, duration: 0.32, ease: "power4.in" }, 0);
+      tl.fromTo("#ghost1", { x: 10, y: 10 }, { x: 4, y: 4, duration: 0.32, ease: "power4.in" }, 0);
+      tl.fromTo("#h2", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.32, ease: "power4.in" }, 0.55);
+      tl.fromTo("#ghost2", { x: 10, y: 10 }, { x: 4, y: 4, duration: 0.32, ease: "power4.in" }, 0.55);
+
+      /* Line work slides in, one layer per pass of the press. */
+      tl.fromTo("#rays", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo("#sun", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out", transformOrigin: "540px 840px" }, 1.0);
+      tl.fromTo("#waves", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.1);
+      tl.fromTo("#waves2", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.2);
+
+      /* The details label arrives with its first line. */
+      tl.fromTo("#label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.5);
+
+      /* Details type on in steps. */
+      tl.fromTo("#date", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 1.6);
+      tl.fromTo("#time", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 2.2);
+      tl.fromTo("#place", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 2.8);
+
+      /* The stamp lands at 60% of the timeline, with a two-frame shake. */
+      tl.fromTo("#stamp", { scale: 1.55, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -12, duration: 0.3, ease: "power4.in" }, 3.3);
+      tl.to("#stamp", { x: -6, duration: 0.033, ease: "none" }, 3.6);
+      tl.to("#stamp", { x: 5, duration: 0.033, ease: "none" }, 3.633);
+      tl.to("#stamp", { x: 0, duration: 0.033, ease: "none" }, 3.666);
+
+      /* The second plate keeps a stepped 1 px registration wobble. */
+      tl.to("#accentLayer", { x: 1, duration: 1, ease: "steps(6)", repeat: 4, yoyo: true }, 0);
+
+      /* The big shape drifts. */
+      tl.to("#sun", { y: -18, duration: 5.5, ease: "none" }, 0);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

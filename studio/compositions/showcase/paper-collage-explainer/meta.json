@@ -1,0 +1,8 @@
+{
+  "title": "Paper Collage Explainer",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "Cut-paper shapes land on a paper field one layer at a time, until the stack is the whole point.",
+  "prompt": "An 8s paper collage explainer on paper. A cut-paper label \"PIECES ON THE BEAT\" and an accent strip land first (0.0-0.7s). Cut shapes then arrive one layer at a time — a disc, an arch, a wave, a halftone square (0.7-3.3s) — and the headline turns to \"EVERY LAYER SEPARATE\" (4.1-4.7s). The stack is complete and held (5.5-7.4s). Every shape is cut from flat colour; nothing is photographed.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-paper-collage-explainer/SKILL.md"
+}

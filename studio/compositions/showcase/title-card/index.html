@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Make the film"},{"id":"sub","type":"string","label":"Sub-line","default":"A launch title, built from code"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+      .scene { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 140px; }
+      .card { width: 1640px; }
+      .headline {
+        margin: 0; font-size: 132px; line-height: 1.04; font-weight: 800;
+        letter-spacing: -0.02em; color: var(--foreground, #F5F5F2);
+      }
+      .rule { width: 0; height: 8px; margin: 44px 0 0; background: var(--accent, #FF4A1C); }
+      .sub { margin: 40px 0 0; font-size: 40px; line-height: 1.4; font-weight: 500; color: var(--muted, #8A8A85); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <section id="title-scene" class="scene">
+        <div class="card">
+          <h1 class="headline" id="headline">Make the film</h1>
+          <div class="rule" id="rule" data-layout-ignore></div>
+          <p class="sub" id="sub">A launch title, built from code</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "Make the film",
+        sub: "A launch title, built from code",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("headline").textContent = v.headline;
+      document.getElementById("sub").textContent = v.sub;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The headline is on screen from frame zero; it rises into its place from the baseline.
+      tl.fromTo("#headline", { y: 22 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#rule", { width: 0 }, { width: 760, duration: 0.4, ease: "power3.inOut" }, 0.35);
+      tl.fromTo("#sub", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.7);
+      tl.to(".card", { y: -70, opacity: 0, duration: 0.8, ease: "power2.in" }, 4.2);
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

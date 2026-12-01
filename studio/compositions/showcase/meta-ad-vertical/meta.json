@@ -1,0 +1,7 @@
+{
+  "title": "Meta ad, vertical",
+  "family": "meta-ads",
+  "role": "ad",
+  "description": "The hook slams in, the product rises, the price reveals, and the button fills.",
+  "prompt": "A 6s Meta ad, 9:16. The hook \"Slow mornings, delivered\" slams in with a short shake settle (0.0-0.5s). The product block for \"ACME coffee\" rises (0.6-1.4s). The price line mask-reveals (1.8-2.4s). The CTA pill draws its outline then fills (2.8-3.6s). Hold, then exit. One accent, no clutter."
+}

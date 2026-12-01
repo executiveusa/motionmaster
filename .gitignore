@@ -75,3 +75,11 @@ studio/ads/render/
 backups/
 data/
 docker-compose.override.yml
+
+# Local review artefacts from the palette audits and the poster sheet.
+.work/
+
+# The collection media is copied out of studio/compositions/showcase by
+# site/scripts/sync-showcase.mjs at build time. The films are committed in
+# the studio; the copies under public/ are build output.
+site/public/showcase/

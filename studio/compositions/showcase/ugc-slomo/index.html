@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"hook","type":"string","label":"Hook caption","default":"wait for it"},{"id":"valueAmount","type":"string","label":"Value amount","default":"12"},{"id":"product","type":"string","label":"Product name","default":"ACME coffee"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text colour","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'DejaVu Sans Mono'; src: local('DejaVu Sans Mono'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; }
+      body { font-family: "Liberation Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D0D0D; color: var(--foreground); }
+      .stage { position: absolute; inset: 0; }
+      .focus { position: absolute; inset: 0; transform-origin: 50% 44%; background: radial-gradient(circle at 50% 44%, rgba(13,13,13,0) 0%, rgba(13,13,13,.55) 44%, rgba(13,13,13,.96) 80%); }
+      .pack { position: absolute; left: 390px; top: 620px; width: 300px; height: 440px; }
+      .hook { position: absolute; left: 70px; right: 70px; top: 360px; text-align: center; font-size: 76px; font-weight: 800; letter-spacing: -0.01em; }
+      .value { position: absolute; left: 70px; right: 70px; top: 1140px; text-align: center; font-family: "DejaVu Sans Mono", monospace; font-size: 64px; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+      .product { position: absolute; left: 70px; right: 70px; top: 1300px; text-align: center; font-size: 92px; font-weight: 800; letter-spacing: -0.015em; }
+      .mask { display: block; overflow: hidden; padding-bottom: .08em; }
+      .mask > span { display: block; }
+      .note { position: absolute; left: 70px; right: 70px; bottom: 92px; text-align: center; font-size: 32px; font-weight: 500; color: var(--muted); letter-spacing: .03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div class="stage" id="stage">
+        <div class="focus" id="focus" data-layout-ignore></div>
+        <svg class="pack" id="pack" width="300" height="440" viewBox="0 0 300 440" aria-hidden="true">
+          <g id="packGroup">
+            <path id="packBody" d="M14 62 L286 62 L300 116 L300 424 Q300 440 284 440 L16 440 Q0 440 0 424 L0 116 Z" fill="#F5F5F2" />
+            <path d="M14 62 L286 62 L300 116 L0 116 Z" fill="#2A2A2A" />
+            <rect x="44" y="186" width="212" height="124" fill="#0D0D0D" />
+            <rect id="packStripe" x="44" y="186" width="212" height="13" fill="#FF4A1C" />
+            <path id="packEdge" d="M14 62 L286 62 L300 116 L300 424 Q300 440 284 440 L16 440 Q0 440 0 424 L0 116 Z" fill="none" stroke="#FF4A1C" stroke-width="6" stroke-linejoin="round" />
+          </g>
+        </svg>
+        <div class="hook" id="hook"></div>
+        <div class="value" id="value"></div>
+        <div class="product mask" data-layout-allow-overflow><span id="product"></span></div>
+        <div class="note" id="note"></div>
+      </div>
+    </div>
+    <script>
+      const fallback = {
+        hook: "wait for it",
+        valueAmount: "12",
+        product: "ACME coffee",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85",
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("packStripe").style.fill = v.accent;
+      document.getElementById("packEdge").style.stroke = v.accent;
+      document.getElementById("packBody").style.fill = v.foreground;
+      document.getElementById("hook").textContent = v.hook;
+      document.getElementById("product").textContent = v.product;
+      document.getElementById("note").textContent = "Drawn in code. No camera.";
+
+      /* The accent rule traces the pack's edge as it grows. */
+      const edge = document.getElementById("packEdge");
+      const edgeLength = edge.getTotalLength();
+      edge.style.strokeDasharray = `${edgeLength}`;
+      edge.style.strokeDashoffset = `${edgeLength}`;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const counter = { n: 0 };
+      const valueEl = document.getElementById("value");
+
+      /* A soft radial focus pull opens the frame while the caption settles into place. */
+      tl.fromTo("#focus", { scale: 0.55, opacity: 1 }, { scale: 1.25, opacity: 0, duration: 1, ease: "power2.out" }, 0);
+      tl.fromTo("#hook", { y: 14, scale: 0.97 }, { y: 0, scale: 1, duration: 0.7, ease: "power2.out" }, 0.3);
+
+      /* The pack grows in slow motion, and the accent rule draws its edge. */
+      tl.fromTo("#packGroup", { scale: 0.62 }, { scale: 1, duration: 1.8, ease: "power1.inOut" }, 1.2);
+      tl.fromTo("#packEdge", { strokeDashoffset: edgeLength }, { strokeDashoffset: 0, duration: 1.8, ease: "power1.inOut" }, 1.2);
+
+      /* The value counts up to its demo figure. */
+      tl.fromTo("#value", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 2);
+      tl.to(counter, { n: Number(v.valueAmount) || 0, duration: 0.6, ease: "power1.out", onUpdate: () => { valueEl.textContent = `$${Math.round(counter.n)}`; } }, 2);
+      tl.to("#hook", { opacity: 0, duration: 0.2, ease: "none" }, 2.4);
+
+      /* Then the product name. */
+      tl.fromTo("#product", { yPercent: 104 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 2.7);
+      tl.to("#value", { opacity: 0, duration: 0.2, ease: "none" }, 2.72);
+      tl.to("#stage", { y: -36, opacity: 0, duration: 0.4, ease: "power2.in" }, 4.6);
+      tl.seek(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

@@ -2,18 +2,21 @@
   "generated": "scripts/build-house-library.mjs",
   "note": "The house library: every motion block that passed the gate, as a reusable scene. An agent picks a scene by the shot role it serves, fills the content variables and renders it. Nothing in here failed the gate, and nothing in here is invented.",
   "counts": {
-    "total": 69,
+    "total": 92,
     "byRole": {
-      "ui-entrance": 39,
+      "ui-entrance": 40,
+      "typography": 31,
       "rhythm": 31,
       "interaction": 29,
       "outro": 27,
       "camera": 18,
-      "typography": 18,
-      "data": 13,
+      "data": 14,
       "effects": 10,
+      "opening": 7,
       "transition": 7,
-      "opening": 6
+      "ad": 3,
+      "ugc": 3,
+      "product": 1
     }
   },
   "templates": [
@@ -46,6 +49,41 @@
       "contentVariables": [],
       "license": "MIT",
       "author": "nutllwhy"
+    },
+    {
+      "id": "bold-type-poster",
+      "name": "Bold Type Poster",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "bold-type-poster",
+        "path": "studio/compositions/showcase/bold-type-poster/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1350,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "One word at poster scale, an accent ring cutting through it, then a line of copy and the film's own measurements.",
+      "prompt": "A 5s bold type poster on a black canvas. The word \"CODE\" sets at poster scale and an accent ring draws over it (0.0-0.8s). A rule draws under it, then the line \"Every film here is built from one file.\" mask-reveals (0.6-1.4s). The film's own measurements land as a value line (1.5-2.2s). Hold, then exit. The accent is a ring and a rule, never a panel.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/bold-type-poster/film.mp4",
+      "poster": "studio/compositions/showcase/bold-type-poster/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "camcorder-hud",
@@ -5042,6 +5080,41 @@
       "author": null
     },
     {
+      "id": "cinematic-logo",
+      "name": "Cinematic Logo",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "cinematic-logo",
+        "path": "studio/compositions/showcase/cinematic-logo/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "Light is already in frame at the first frame: rays and dust, a mark drawn in light, then the wordmark resolving.",
+      "prompt": "A 7s cinematic logo on a black canvas. Open with light already in frame — rays and dust visible from frame one (0.0s). The mark's outline is drawn in light over 1.2-1.8s, then filled with metal in 0.6s as the outline fades. One lens streak fires as the fill lands. The wordmark resolves letter by letter from blur (120 ms stagger) and the tagline follows 1s later. The camera eases from 110% to 100% across the whole shot and the final lock-up holds at least 2s.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/cinematic-logo/film.mp4",
+      "poster": "studio/compositions/showcase/cinematic-logo/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "code-3d-extrude",
       "name": "Code 3D Extrude",
       "role": "typography",
@@ -5357,6 +5430,76 @@
       "author": "nutllwhy"
     },
     {
+      "id": "coral-title-cards",
+      "name": "Coral Title Cards",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "coral-title-cards",
+        "path": "studio/compositions/showcase/coral-title-cards/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 11,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A coral title card sets the line, the app scene shows the real screen, the logo card lands, and three phones fan in.",
+      "prompt": "An 11s app launch in 9:16. A coral title card raises the line \"Brew it the same way.\" one word at a time (0.05-0.8s) and holds. Hard cut to the app scene: the phone rises, the heading sets with one word in the accent (1.75-2.6s), and the brew timer screen assembles (2.1-2.9s). A tap ripples on the button and the screen changes to Done (3.3-3.9s). The coral logo card slides up over the app scene with the mark, the app name and the store line (4.6-7.1s). It slides away and three phones fan in with the caption above (7.65s). The title card is the recipe's own coral; the house accent stays on the key word, the check and the ripple.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/coral-title-cards/film.mp4",
+      "poster": "studio/compositions/showcase/coral-title-cards/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "data-story",
+      "name": "Data story",
+      "role": "data",
+      "roles": [
+        "data"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "data-story",
+        "path": "studio/compositions/showcase/data-story/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "Three bars grow to their values, and the number on top counts up with each one.",
+      "prompt": "A 6.5s data story on a black canvas. One headline mask-reveals (0.0-0.5s). The axis draws in (0.4-0.9s). Three bars grow to their values in turn, and the number on each counts up with it (1.0-3.2s, 0.35s stagger). A closing line fades up under a drawn accent rule (3.6-4.3s). Hold, then exit. One accent, tabular figures.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/data-story/film.mp4",
+      "poster": "studio/compositions/showcase/data-story/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "donut-progress",
       "name": "Donut Progress",
       "role": "data",
@@ -5426,6 +5569,111 @@
       "author": null
     },
     {
+      "id": "editorial-poster",
+      "name": "Editorial Poster",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "editorial-poster",
+        "path": "studio/compositions/showcase/editorial-poster/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 8.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A magazine spread: a serif word takes the page, the issue marker and rules hold the grid, and a drawn mark closes it.",
+      "prompt": "An 8.5s editorial poster on paper. The issue marker sets at the top right and a hairline rule draws across the page. The word \"Slow\" mask-reveals in a large serif (0.0-1.0s) with its standfirst and a rule beneath, then the page turns to \"Steady\" with its own standfirst (4.7-6.0s). A small drawn mark and the house line close the spread. One accent, used only for the small rules.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/editorial-poster/film.mp4",
+      "poster": "studio/compositions/showcase/editorial-poster/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "explainer-ui",
+      "name": "Explainer",
+      "role": "ui-entrance",
+      "roles": [
+        "ui-entrance"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "explainer-ui",
+        "path": "studio/compositions/showcase/explainer-ui/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A screen assembles piece by piece, then a callout draws to the one element that matters.",
+      "prompt": "A 7s explainer on a black canvas. A product screen drawn from shapes assembles: the frame strokes in (0.0-0.7s), the title bar fills (0.6-1.0s), rows fade up in sequence (1.1-2.3s), the chart well's bars grow (2.4-3.4s). A callout line draws to its target and the callout text fades up (3.6-4.4s). The button presses once (4.8s). Hold, then exit. One accent.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/explainer-ui/film.mp4",
+      "poster": "studio/compositions/showcase/explainer-ui/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "flat-lay-product",
+      "name": "Flat Lay Product",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "flat-lay-product",
+        "path": "studio/compositions/showcase/flat-lay-product/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A top-down field of drawn parts: the kit assembles piece by piece, and each piece takes a number and a name.",
+      "prompt": "A 7s flat-lay product film on paper. The title \"ACME brew kit\" sets at the top left with an accent rule under it (0.0-0.6s). Drawn parts — coffee bag, grinder, filter box — arrive one at a time (0.6-2.9s), each with a number and a name. \"Price on request\" sets last (3.4-4.1s). Hold, then exit. Everything is drawn from shapes: there is no photograph of a real product in this film.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/flat-lay-product/film.mp4",
+      "poster": "studio/compositions/showcase/flat-lay-product/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "freeze-frame-dressing",
       "name": "Freeze-Frame Dressing",
       "role": "interaction",
@@ -5462,6 +5710,41 @@
       "contentVariables": [],
       "license": "Apache-2.0 (heygen-com/hyperframes)",
       "author": null
+    },
+    {
+      "id": "google-display",
+      "name": "Google display",
+      "role": "ad",
+      "roles": [
+        "ad"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "google-display",
+        "path": "studio/compositions/showcase/google-display/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 4,
+      "format": {
+        "width": 1200,
+        "height": 1200,
+        "aspect": "1:1"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "google-ads"
+      ],
+      "family": "google-ads",
+      "description": "A lockup, a headline, two lines of copy, and a button that fills and settles.",
+      "prompt": "A 4s Google display ad, 1200x1200. A small logo lockup fades up (0.0-0.6s). The headline mask-reveals (0.5-1.1s). Two short lines of copy fade up (1.2-1.9s). The CTA button fills and settles (2.0-2.6s). Hold, then exit. One accent, legible at small sizes.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/google-display/film.mp4",
+      "poster": "studio/compositions/showcase/google-display/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "heygen-avatar-promo-card",
@@ -5698,6 +5981,41 @@
       "author": null
     },
     {
+      "id": "isometric-card-flight",
+      "name": "Isometric Card Flight",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "isometric-card-flight",
+        "path": "studio/compositions/showcase/isometric-card-flight/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7.4,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "Cards fly in on a perspective stack and settle into one, and the last card carries the product name.",
+      "prompt": "A 7.4s isometric card flight on a black canvas. Cards fly in from off-frame on a perspective stack, each landing with a short settle (0.0-4.3s), and the stack resolves to a single card carrying \"ACME notes\" with its standfirst and an accent rule (4.8-5.6s). Hold, then exit. Every card is a drawn shape; no photograph is used.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/isometric-card-flight/film.mp4",
+      "poster": "studio/compositions/showcase/isometric-card-flight/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "iteration-loop",
       "name": "Iteration Loop",
       "role": "rhythm",
@@ -5756,6 +6074,41 @@
       "contentVariables": [],
       "license": "MIT",
       "author": "nutllwhy"
+    },
+    {
+      "id": "liquid-blob",
+      "name": "Liquid Blob",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "liquid-blob",
+        "path": "studio/compositions/showcase/liquid-blob/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7.4,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A shape swells and drifts, splits into three, and resolves into the product card it was hiding.",
+      "prompt": "A 7.4s liquid blob film on paper. A soft blob swells and drifts across the field (0.0-2.5s) under the line \"Shapes that move\", splits into three (2.5-3.5s), and the field turns dark as the blob resolves into the product card \"ACME planner\" with its standfirst (3.2-5.5s). Hold, then exit. The blob is drawn from shapes, not a 3D render.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/liquid-blob/film.mp4",
+      "poster": "studio/compositions/showcase/liquid-blob/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "lower-third-bild",
@@ -5882,6 +6235,111 @@
       "author": null
     },
     {
+      "id": "manifesto",
+      "name": "Manifesto",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "manifesto",
+        "path": "studio/compositions/showcase/manifesto/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5.5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "One statement at a time: each arrives, and the one before it steps back.",
+      "prompt": "A 5.5s manifesto on a black canvas. Three short statements, one at a time. Each mask-reveals in turn and the previous one shrinks and fades as the next arrives (0.0s, 1.6s, 3.2s). An accent rule grows behind the current line. Hold, then exit. One accent, no decoration.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/manifesto/film.mp4",
+      "poster": "studio/compositions/showcase/manifesto/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "meta-ad-square",
+      "name": "Meta ad, square",
+      "role": "ad",
+      "roles": [
+        "ad"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "meta-ad-square",
+        "path": "studio/compositions/showcase/meta-ad-square/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1080,
+        "aspect": "1:1"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "meta-ads"
+      ],
+      "family": "meta-ads",
+      "description": "The product wipes in, the headline reveals, the copy fades up, the button fills.",
+      "prompt": "A 5s Meta feed ad, 1:1. The product shape enters with a wipe (0.0-0.8s). The headline mask-reveals (0.7-1.3s). Two lines of copy fade up (1.5-2.3s). The CTA pill fills (2.6-3.2s). Hold, then exit. One accent, room for the copy to breathe.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/meta-ad-square/film.mp4",
+      "poster": "studio/compositions/showcase/meta-ad-square/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "meta-ad-vertical",
+      "name": "Meta ad, vertical",
+      "role": "ad",
+      "roles": [
+        "ad"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "meta-ad-vertical",
+        "path": "studio/compositions/showcase/meta-ad-vertical/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "meta-ads"
+      ],
+      "family": "meta-ads",
+      "description": "The hook slams in, the product rises, the price reveals, and the button fills.",
+      "prompt": "A 6s Meta ad, 9:16. The hook \"Slow mornings, delivered\" slams in with a short shake settle (0.0-0.5s). The product block for \"ACME coffee\" rises (0.6-1.4s). The price line mask-reveals (1.8-2.4s). The CTA pill draws its outline then fills (2.8-3.6s). Hold, then exit. One accent, no clutter.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/meta-ad-vertical/film.mp4",
+      "poster": "studio/compositions/showcase/meta-ad-vertical/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "metric-pulse",
       "name": "Metric Pulse",
       "role": "data",
@@ -5974,6 +6432,41 @@
       "contentVariables": [],
       "license": "MIT",
       "author": "nutllwhy"
+    },
+    {
+      "id": "monochrome-magazine",
+      "name": "Monochrome Magazine",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "monochrome-magazine",
+        "path": "studio/compositions/showcase/monochrome-magazine/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7.8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A black-and-white magazine cover where the one live word is the accent, and everything else stays out of the way.",
+      "prompt": "A 7.8s monochrome magazine cover. The masthead sets at the top left with the issue marker and folio at the top right, separated by a hairline. The word \"KEYWORD\" sets enormous in the accent (0.0-1.0s), with \"Words as picture\" and the standfirst beneath it. The accent appears once, on the active word. Hold, then exit.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/monochrome-magazine/film.mp4",
+      "poster": "studio/compositions/showcase/monochrome-magazine/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "myth-fact-swap",
@@ -6103,6 +6596,76 @@
       "author": null
     },
     {
+      "id": "paper-collage-explainer",
+      "name": "Paper Collage Explainer",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "paper-collage-explainer",
+        "path": "studio/compositions/showcase/paper-collage-explainer/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "Cut-paper shapes land on a paper field one layer at a time, until the stack is the whole point.",
+      "prompt": "An 8s paper collage explainer on paper. A cut-paper label \"PIECES ON THE BEAT\" and an accent strip land first (0.0-0.7s). Cut shapes then arrive one layer at a time — a disc, an arch, a wave, a halftone square (0.7-3.3s) — and the headline turns to \"EVERY LAYER SEPARATE\" (4.1-4.7s). The stack is complete and held (5.5-7.4s). Every shape is cut from flat colour; nothing is photographed.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/paper-collage-explainer/film.mp4",
+      "poster": "studio/compositions/showcase/paper-collage-explainer/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "product-reveal",
+      "name": "Product reveal",
+      "role": "product",
+      "roles": [
+        "product"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "product-reveal",
+        "path": "studio/compositions/showcase/product-reveal/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A panel wipes open to the product, the block settles, and each attribute arrives with its own tick.",
+      "prompt": "A 6s product reveal on a black canvas. A masked panel wipes open to reveal the product block \"ACME coffee\" (0.0-0.8s). The block settles with a short scale settle (0.6-1.1s). Three attribute labels arrive in turn, each with a small accent tick (1.4s, 2.0s, 2.6s). The descriptor \"Slow mornings, delivered\" draws in as a mask reveal (3.2-3.9s). Hold, then exit (5.4-6.0s). One accent, no decoration.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/product-reveal/film.mp4",
+      "poster": "studio/compositions/showcase/product-reveal/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "product-turntable",
       "name": "Product Turntable",
       "role": "camera",
@@ -6138,6 +6701,76 @@
       "contentVariables": [],
       "license": "Apache-2.0 (heygen-com/hyperframes)",
       "author": null
+    },
+    {
+      "id": "quote-card",
+      "name": "Quote card",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "quote-card",
+        "path": "studio/compositions/showcase/quote-card/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A rule draws across, the quote reveals line by line, and the attribution follows.",
+      "prompt": "A 5s quote card on a black canvas. An accent rule draws across (0.0-0.6s). A two-line quote mask-reveals line by line (0.5-1.6s). The attribution fades up beneath it (1.9-2.4s). Hold, then exit. One accent, generous margins, no decoration.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/quote-card/film.mp4",
+      "poster": "studio/compositions/showcase/quote-card/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "retro-print-poster",
+      "name": "Retro Print Poster",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "retro-print-poster",
+        "path": "studio/compositions/showcase/retro-print-poster/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1620,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A two-colour riso poster: a halftone field, a black sun, orange rays, and a misregistration ghost under the type.",
+      "prompt": "A 5.5s retro print poster on paper. A halftone dot field grows toward the centre (0.0-1.2s) and a black sun rises with accent rays around it (0.6-2.0s). The words \"PRINT\" and \"RUN\" set large with a misregistration ghost (1.2-2.6s), and a date label sets at the bottom (2.8-3.4s). Hold, then exit. The halftone is ink, not the accent: a riso print is black plus one spot colour, and the spot colour stays on the rays and the ghost.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/retro-print-poster/film.mp4",
+      "poster": "studio/compositions/showcase/retro-print-poster/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "share-sheet-carousel",
@@ -6695,6 +7328,41 @@
       "author": "nutllwhy"
     },
     {
+      "id": "title-card",
+      "name": "Title card",
+      "role": "opening",
+      "roles": [
+        "opening"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "title-card",
+        "path": "studio/compositions/showcase/title-card/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A headline mask-reveals from the baseline, an accent rule draws under it, and the card lifts away.",
+      "prompt": "A 5s title card on a black canvas. The headline \"Make the film\" mask-reveals from the baseline (0.0-0.5s). An accent rule draws left to right beneath it (0.35-0.75s). The sub-line \"A launch title, built from code\" fades up (0.7-1.1s). Hold, then the whole card lifts and fades (4.2-5.0s). One accent, hairline rules, no decoration.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/title-card/film.mp4",
+      "poster": "studio/compositions/showcase/title-card/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
       "id": "top-rank-list",
       "name": "Top Rank List",
       "role": "data",
@@ -6723,6 +7391,111 @@
       "contentVariables": [],
       "license": "MIT",
       "author": "nutllwhy"
+    },
+    {
+      "id": "ugc-caption-ad",
+      "name": "Caption ad",
+      "role": "ugc",
+      "roles": [
+        "ugc"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "ugc-caption-ad",
+        "path": "studio/compositions/showcase/ugc-caption-ad/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "ugc"
+      ],
+      "family": "ugc",
+      "description": "Big captions type on word by word, with the hook landing in the first second.",
+      "prompt": "A 6s UGC-style caption ad, 9:16. Burned-in captions, one word highlighted in the accent. Caption one \"I was tired of bad coffee\" types on word by word (0.0-1.2s). A hard cut on the beat (1.2s). Caption two \"so I made a better one\" (1.3-2.6s). A cut (2.6s). Caption three \"ACME coffee\" (2.7-4.0s). A product pack shape drops in (3.4-4.2s). Hold, then exit. Code-drawn, no real person in frame.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/ugc-caption-ad/film.mp4",
+      "poster": "studio/compositions/showcase/ugc-caption-ad/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "ugc-pov",
+      "name": "POV caption ad",
+      "role": "ugc",
+      "roles": [
+        "ugc"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "ugc-pov",
+        "path": "studio/compositions/showcase/ugc-pov/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5.5,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "ugc"
+      ],
+      "family": "ugc",
+      "description": "A POV caption lands, the frame pulses in, and the caption names the product.",
+      "prompt": "A 5.5s UGC-style POV caption ad, 9:16. Caption in, big, one word highlighted in the accent: \"POV: you finally found coffee that tastes like coffee\" (0.0-1.4s). A quick zoom scale pulse on the product (1.5-2.0s). The second caption replaces it, \"ACME coffee\" (2.1-3.2s). A third line fades up small (3.4-4.0s). Hold, then exit. Code-drawn, no real footage.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/ugc-pov/film.mp4",
+      "poster": "studio/compositions/showcase/ugc-pov/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "ugc-slomo",
+      "name": "Slow-motion moment",
+      "role": "ugc",
+      "roles": [
+        "ugc"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "ugc-slomo",
+        "path": "studio/compositions/showcase/ugc-slomo/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "ugc"
+      ],
+      "family": "ugc",
+      "description": "A soft focus pull, then the product scales up in slow motion while a value counts.",
+      "prompt": "A 5s UGC-style slow-motion product moment, 9:16. A soft radial focus pull (0.0-1.0s) as the caption \"wait for it\" lands (0.3-1.0s). The product shape scales up in slow motion with the accent rule tracking its edge (1.2-3.0s). A value line counts up (2.4-3.2s). The caption clears. Hold, then exit. Code-drawn, no real footage.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/ugc-slomo/film.mp4",
+      "poster": "studio/compositions/showcase/ugc-slomo/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "vfx-anamorphic-flare",
@@ -6878,6 +7651,41 @@
       "contentVariables": [],
       "license": "Apache-2.0 (heygen-com/hyperframes)",
       "author": null
+    },
+    {
+      "id": "whiteboard-marker",
+      "name": "Whiteboard Marker",
+      "role": "typography",
+      "roles": [
+        "typography"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "whiteboard-marker",
+        "path": "studio/compositions/showcase/whiteboard-marker/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6.8,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A board, a marker, and three ideas that arrive in order and point at each other.",
+      "prompt": "A 6.8s whiteboard film on paper. The heading \"Three ideas, one board\" sets at the top left (0.0-0.5s). \"Ask first\" is written, a hand-drawn arrow points to \"Then build\", and a second arrow points to \"But keep it short\" set in the accent on a marker block (1.0-5.2s). Hold, then exit. The arrows are drawn as strokes, not clip art.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/whiteboard-marker/film.mp4",
+      "poster": "studio/compositions/showcase/whiteboard-marker/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "yt-logo-intro",

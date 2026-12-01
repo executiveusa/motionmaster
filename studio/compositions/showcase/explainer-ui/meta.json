@@ -1,0 +1,7 @@
+{
+  "title": "Explainer",
+  "family": "motion-graphics",
+  "role": "ui-entrance",
+  "description": "A screen assembles piece by piece, then a callout draws to the one element that matters.",
+  "prompt": "A 7s explainer on a black canvas. A product screen drawn from shapes assembles: the frame strokes in (0.0-0.7s), the title bar fills (0.6-1.0s), rows fade up in sequence (1.1-2.3s), the chart well's bars grow (2.4-3.4s). A callout line draws to its target and the callout text fades up (3.6-4.4s). The button presses once (4.8s). Hold, then exit. One accent."
+}

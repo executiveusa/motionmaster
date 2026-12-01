@@ -1,0 +1,8 @@
+{
+  "title": "Editorial Poster",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A magazine spread: a serif word takes the page, the issue marker and rules hold the grid, and a drawn mark closes it.",
+  "prompt": "An 8.5s editorial poster on paper. The issue marker sets at the top right and a hairline rule draws across the page. The word \"Slow\" mask-reveals in a large serif (0.0-1.0s) with its standfirst and a rule beneath, then the page turns to \"Steady\" with its own standfirst (4.7-6.0s). A small drawn mark and the house line close the spread. One accent, used only for the small rules.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-editorial-poster/SKILL.md"
+}

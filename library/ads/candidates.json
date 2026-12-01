@@ -1,0 +1,113 @@
+{
+  "generated": "scripts/fetch-ads.mjs",
+  "note": "A corpus of ads that exist publicly. The run dates and the creative-variant counts are public evidence; nothing here is a performance claim. Score it with score-ads.mjs, then build the better ad yourself.",
+  "lastRun": {
+    "source": "google",
+    "query": "nike",
+    "country": "US",
+    "at": "2026-11-28T20:26:20.408Z",
+    "found": 40,
+    "added": 5,
+    "note": "Google Ads Transparency Center, 10 advertisers matching \"nike\"."
+  },
+  "counts": {
+    "total": 6
+  },
+  "ads": [
+    {
+      "creativeId": "AR17365672681860497409",
+      "advertiserId": "CR00017566880097107969",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/5369694199582718379\" height=\"200\" width=\"381\">",
+      "format": "image",
+      "firstShown": "2025-12-05",
+      "lastShown": "2025-12-22",
+      "advertiser": "NIKE SRL",
+      "daysShown": 19,
+      "domain": "",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:25:16.135Z"
+    },
+    {
+      "creativeId": "AR18378488041124659201",
+      "advertiserId": "CR15660319375401943041",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/4889684215876289032\" height=\"425\" width=\"348\">",
+      "format": "image",
+      "firstShown": "2021-10-25",
+      "lastShown": "2026-11-28",
+      "advertiser": "Nike Retail BV",
+      "daysShown": 1821,
+      "domain": "nike.com",
+      "searchedDomain": "nike.com",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:26:19.316Z"
+    },
+    {
+      "creativeId": "AR16735076323512287233",
+      "advertiserId": "CR04870637843040436225",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/1404729411634211368\" height=\"184\" width=\"348\">",
+      "format": "image",
+      "firstShown": "2022-11-30",
+      "lastShown": "2026-11-28",
+      "advertiser": "Nike, Inc.",
+      "daysShown": 1397,
+      "domain": "nike.com",
+      "searchedDomain": "nike.com",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:26:19.316Z"
+    },
+    {
+      "creativeId": "AR14612997888104464385",
+      "advertiserId": "CR09764805166195802113",
+      "image": "",
+      "format": "video",
+      "firstShown": "2022-08-13",
+      "lastShown": "2026-11-28",
+      "advertiser": "NIKE GLOBAL TRADING B.V. SINGAPORE BRANCH",
+      "daysShown": 1323,
+      "domain": "nike.com",
+      "searchedDomain": "nike.com",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:26:19.316Z"
+    },
+    {
+      "creativeId": "AR06365026152670560257",
+      "advertiserId": "CR02039009232417718273",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/14120661766315264665\" height=\"272\" width=\"348\">",
+      "format": "image",
+      "firstShown": "2024-02-16",
+      "lastShown": "2026-11-28",
+      "advertiser": "WPP MEDIA MANAGEMENT",
+      "daysShown": 978,
+      "domain": "nike.com",
+      "searchedDomain": "nike.com",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:26:19.316Z"
+    },
+    {
+      "creativeId": "AR01437837420136497153",
+      "advertiserId": "CR18306995888121184257",
+      "image": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/4514068792044738768\" height=\"361\" width=\"348\">",
+      "format": "image",
+      "firstShown": "2024-12-09",
+      "lastShown": "2026-11-28",
+      "advertiser": "株式会社ナイキジャパン",
+      "daysShown": 721,
+      "domain": "nike.com",
+      "searchedDomain": "nike.com",
+      "source": "google",
+      "query": "nike",
+      "country": "US",
+      "discovered": "2026-11-28T20:26:19.316Z"
+    }
+  ]
+}

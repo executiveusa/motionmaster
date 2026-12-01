@@ -1,0 +1,8 @@
+{
+  "title": "Coral Title Cards",
+  "family": "motion-graphics",
+  "role": "typography",
+  "description": "A coral title card sets the line, the app scene shows the real screen, the logo card lands, and three phones fan in.",
+  "prompt": "An 11s app launch in 9:16. A coral title card raises the line \"Brew it the same way.\" one word at a time (0.05-0.8s) and holds. Hard cut to the app scene: the phone rises, the heading sets with one word in the accent (1.75-2.6s), and the brew timer screen assembles (2.1-2.9s). A tap ripples on the button and the screen changes to Done (3.3-3.9s). The coral logo card slides up over the app scene with the mark, the app name and the store line (4.6-7.1s). It slides away and three phones fan in with the caption above (7.65s). The title card is the recipe's own coral; the house accent stays on the key word, the check and the ripple.",
+  "recipe": "vendor/openmotion/style-skills/openmotion-coral-title-cards/SKILL.md"
+}

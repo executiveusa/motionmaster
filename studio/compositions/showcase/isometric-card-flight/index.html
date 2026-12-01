@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"cards in flight"},{"id":"lineTwo","type":"string","label":"Second line","default":"tilted, then flat"},{"id":"lineThree","type":"string","label":"Third card line","default":"for every screen"},{"id":"lineFour","type":"string","label":"Fourth card line","default":"the proof stays flat"},{"id":"product","type":"string","label":"Product name","default":"ACME notes"},{"id":"tagline","type":"string","label":"Tagline","default":"a demo app, in code"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Light surface","default":"#F5F5F2"},{"id":"paper","type":"color","label":"Paper surface","default":"#F2EFE6"},{"id":"muted","type":"color","label":"Muted surface","default":"#8A8A85"},{"id":"ink","type":"color","label":"Text on cards","default":"#1A1714"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--canvas, #0D0D0D); }
+      body {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--canvas, #0D0D0D); color: var(--foreground, #F5F5F2);
+      }
+
+      .stage { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 46%; }
+
+      .card {
+        position: absolute; left: 50%; top: 50%; width: 940px; height: 600px;
+        margin-left: -470px; margin-top: -300px; border-radius: 24px;
+        transform-style: preserve-3d;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+        color: var(--ink, #1A1714);
+      }
+      .card-paper { --surface: var(--paper, #F2EFE6); background: var(--surface); }
+      .card-light { --surface: var(--foreground, #F5F5F2); background: var(--surface); }
+      .card-muted { --surface: var(--muted, #8A8A85); background: var(--surface); }
+
+      /* The copy sits on a square panel of the card's own colour, so the ink
+         always has a flat surface behind it however the card is turned. */
+      .panel {
+        position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+        padding: 64px 78px; background: var(--surface);
+      }
+      .line { margin: 0; font-size: 76px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-transform: lowercase; }
+      .bar { width: 132px; height: 8px; margin-top: 44px; background: var(--accent, #FF4A1C); }
+
+      .end-card { width: 1000px; height: 640px; margin-left: -500px; margin-top: -320px; }
+      .end-card .panel { padding: 70px 84px; }
+      .wordmark { margin: 0; font-size: 108px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
+      .tagline { margin: 34px 0 0; font-size: 44px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+      .end-card .bar { margin-top: 46px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.4" data-width="1920" data-height="1080">
+      <div class="stage" id="stage">
+
+        <div class="card card-paper" id="cardA" data-layout-allow-overflow data-layout-allow-occlusion>
+          <div class="panel" data-layout-allow-overlap>
+            <p class="line" data-layout-allow-occlusion id="lineA1">cards in flight</p>
+            <p class="line" data-layout-allow-occlusion id="lineA2">tilted, then flat</p>
+            <div class="bar" data-layout-ignore></div>
+          </div>
+        </div>
+
+        <div class="card card-light" id="cardB" data-layout-allow-overflow data-layout-allow-occlusion>
+          <div class="panel" data-layout-allow-overlap>
+            <p class="line" data-layout-allow-occlusion id="lineB1">one board</p>
+            <p class="line" data-layout-allow-occlusion id="lineB2">for every screen</p>
+            <div class="bar" data-layout-ignore></div>
+          </div>
+        </div>
+
+        <div class="card card-muted" id="cardC" data-layout-allow-overflow data-layout-allow-occlusion>
+          <div class="panel" data-layout-allow-overlap>
+            <p class="line" data-layout-allow-occlusion id="lineC1">the proof</p>
+            <p class="line" data-layout-allow-occlusion id="lineC2">stays flat</p>
+            <div class="bar" data-layout-ignore></div>
+          </div>
+        </div>
+
+        <div class="card card-paper end-card" id="cardEnd" data-layout-allow-overflow data-layout-allow-occlusion>
+          <div class="panel" data-layout-allow-overlap>
+            <p class="wordmark" data-layout-allow-occlusion id="wordmark">ACME notes</p>
+            <p class="tagline" data-layout-allow-occlusion id="tagline">a demo app, in code</p>
+            <div class="bar" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const fallback = {
+        headline: "cards in flight",
+        lineTwo: "tilted, then flat",
+        lineThree: "for every screen",
+        lineFour: "the proof stays flat",
+        product: "ACME notes",
+        tagline: "a demo app, in code",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        paper: "#F2EFE6",
+        muted: "#8A8A85",
+        ink: "#1A1714"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--paper", v.paper);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.documentElement.style.setProperty("--ink", v.ink);
+
+      document.getElementById("lineA1").textContent = v.headline;
+      document.getElementById("lineA2").textContent = v.lineTwo;
+      document.getElementById("lineB2").textContent = v.lineThree;
+      document.getElementById("lineC1").textContent = "the proof";
+      document.getElementById("lineC2").textContent = v.lineFour;
+      document.getElementById("wordmark").textContent = v.product;
+      document.getElementById("tagline").textContent = v.tagline;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Card one is already in the frame, tilted, and flattens into the hero.
+      tl.set("#cardA", { x: -330, y: 110, z: -150, rotationX: 26, rotationZ: -14, scale: 0.92 });
+      tl.to("#cardA", { x: 0, y: 0, z: 0, rotationX: 0, rotationZ: -1.5, scale: 1.35, duration: 1.0, ease: "power3.out" }, 0);
+
+      // Card two enters from below on the same diagonal, and the first one leaves along it.
+      tl.set("#cardB", { x: -640, y: 780, z: -640, rotationX: 55, rotationZ: -40, scale: 0.55, opacity: 1 });
+      tl.to("#cardB", { x: -150, y: 40, z: -110, rotationX: 24, rotationZ: -14, scale: 0.92, duration: 0.9, ease: "power3.out" }, 1.3);
+      tl.to("#cardA", { x: 660, y: -300, z: -620, rotationX: 42, rotationZ: -30, scale: 0.72, opacity: 0, duration: 0.7, ease: "power2.in" }, 2.0);
+      tl.to("#cardB", { x: 0, y: 0, z: 0, rotationX: 0, rotationZ: 0, scale: 1.35, duration: 0.7, ease: "power3.out" }, 2.2);
+
+      // Card three follows, and the second one leaves along the same diagonal.
+      tl.set("#cardC", { x: -640, y: 780, z: -640, rotationX: 55, rotationZ: -40, scale: 0.55, opacity: 1 });
+      tl.to("#cardC", { x: -120, y: 30, z: -90, rotationX: 22, rotationZ: -12, scale: 0.92, duration: 0.9, ease: "power3.out" }, 2.8);
+      tl.to("#cardB", { x: -660, y: -320, z: -620, rotationX: 50, rotationZ: 36, scale: 0.72, opacity: 0, duration: 0.7, ease: "power2.in" }, 3.5);
+      tl.to("#cardC", { x: 0, y: 0, z: 0, rotationX: 0, rotationZ: 0, scale: 1.35, duration: 0.7, ease: "power3.out" }, 3.7);
+
+      // The end card: a flat product card with the wordmark and the tagline.
+      tl.set("#cardEnd", { x: 420, y: -320, z: -430, rotationX: -26, rotationZ: 18, scale: 0.8, opacity: 1 });
+      tl.to("#cardEnd", { x: 0, y: 0, z: 0, rotationX: 0, rotationZ: 0, scale: 1.15, duration: 0.8, ease: "power3.out" }, 4.5);
+      tl.to("#cardC", { x: 660, y: -300, z: -620, rotationX: 42, rotationZ: -30, scale: 0.72, opacity: 0, duration: 0.6, ease: "power2.in" }, 4.8);
+      tl.fromTo("#cardEnd .panel", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 4.9);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

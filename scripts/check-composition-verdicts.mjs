@@ -12,7 +12,7 @@
  * The exit code is 0 only when every check passed.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { isQualified } from "../mcp/dist/verdicts.js";
+import { isQualified, verdictKeyForPath } from "../mcp/dist/verdicts.js";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,7 +49,11 @@ if (existsSync(TEMPLATES)) {
   const local = templates.filter((t) => t.source?.kind === "local");
   let bad = 0;
   for (const template of local) {
-    const key = Object.keys(verdicts).find((k) => k.endsWith(`/${template.source.id}`));
+    /* The key is `<set>/<id>`. The scene knows which set it came from, so
+       the lookup uses that rather than guessing by name — a name can live in
+       more than one set, and the wrong verdict disqualifies a scene that
+       passed. */
+    const key = verdictKeyForPath(template.source.path ?? "");
     /* The house's policy, not the gate's severity column: a scene whose text
        is 14 px on a phone is not a scene the house ships. */
     if (!key || !isQualified(verdicts[key])) bad += 1;
@@ -58,7 +62,7 @@ if (existsSync(TEMPLATES)) {
 }
 
 /* Every composition on disk has been measured. */
-const sets = ["motion-library", "reelforge"];
+const sets = ["motion-library", "reelforge", "showcase"];
 let unmeasured = 0;
 for (const set of sets) {
   const root = join(ROOT, "studio", "compositions", set);

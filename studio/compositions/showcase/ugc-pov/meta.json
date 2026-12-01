@@ -1,0 +1,7 @@
+{
+  "title": "POV caption ad",
+  "family": "ugc",
+  "role": "ugc",
+  "description": "A POV caption lands, the frame pulses in, and the caption names the product.",
+  "prompt": "A 5.5s UGC-style POV caption ad, 9:16. Caption in, big, one word highlighted in the accent: \"POV: you finally found coffee that tastes like coffee\" (0.0-1.4s). A quick zoom scale pulse on the product (1.5-2.0s). The second caption replaces it, \"ACME coffee\" (2.1-3.2s). A third line fades up small (3.4-4.0s). Hold, then exit. Code-drawn, no real footage."
+}

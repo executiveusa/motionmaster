@@ -1,0 +1,7 @@
+{
+  "title": "Data story",
+  "family": "motion-graphics",
+  "role": "data",
+  "description": "Three bars grow to their values, and the number on top counts up with each one.",
+  "prompt": "A 6.5s data story on a black canvas. One headline mask-reveals (0.0-0.5s). The axis draws in (0.4-0.9s). Three bars grow to their values in turn, and the number on each counts up with it (1.0-3.2s, 0.35s stagger). A closing line fades up under a drawn accent rule (3.6-4.3s). Hold, then exit. One accent, tabular figures."
+}
