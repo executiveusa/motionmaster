@@ -466,6 +466,44 @@ check(
   `${collectionData.styles} styles, ${collectionData.rendered} rendered`,
 );
 
+// 10c. the remix opens the editor with the film's own title and prompt
+const remix = await evaluate(`(async () => {
+  const button = document.querySelector('[data-collection-remix]');
+  if (!button) return JSON.stringify({ ok: false, why: 'no remix button' });
+  const card = button.closest('.collection__card');
+  const expectedTitle = (card?.querySelector('.collection__title')?.textContent ?? '').trim();
+  button.click();
+  /* Two frames: the editor opens a <details>, which lays out on the next
+     frame, and the focus call waits for that frame too. */
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const editor = document.querySelector('[data-project-editor]');
+  const details = editor?.querySelector('details');
+  const title = editor?.querySelector('[data-project-new-title]');
+  const brief = editor?.querySelector('[data-project-new-brief]');
+  const createForm = editor?.querySelector('[data-project-create]');
+  return JSON.stringify({
+    ok: true,
+    expectedTitle,
+    detailsOpen: !!details?.open,
+    formVisible: !!createForm && createForm.getBoundingClientRect().height > 0,
+    title: (title?.value ?? '').trim(),
+    briefLength: (brief?.value ?? '').trim().length,
+    focused: document.activeElement === brief,
+    live: (document.querySelector('[data-live-region]')?.textContent ?? '').trim(),
+  });
+})()`);
+const remixData = JSON.parse(remix);
+check(
+  'the remix opens the editor with the film\'s own title and prompt',
+  remixData.ok &&
+    remixData.detailsOpen &&
+    remixData.formVisible &&
+    remixData.title === remixData.expectedTitle &&
+    remixData.briefLength > 40 &&
+    remixData.focused,
+  JSON.stringify(remixData),
+);
+
 // 11. every touch target is big enough to hit
 const targets = await evaluate(`(() => {
   const small = [...document.querySelectorAll('a,button,[role=button]')]

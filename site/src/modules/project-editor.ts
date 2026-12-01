@@ -536,13 +536,33 @@ export function initProjectEditor(): void {
    */
   document.addEventListener('motion-master:remix', (event) => {
     const detail = (event as CustomEvent<{ title?: string; brief?: string }>).detail ?? {};
+    /*
+     * Three things have to be true before the visitor can see the title and
+     * the brief they just remixed:
+     *
+     *   - the editor lives inside a collapsed <details>, so its fields are
+     *     not rendered at all until it is open;
+     *   - the forms live inside a hidden workspace, which is hidden until
+     *     the visitor connects their own agent;
+     *   - and the create form has to be the visible one.
+     *
+     * Without all three, the remix fills a form nobody can see and the
+     * visitor clicks Remix and nothing happens.
+     */
+    const details = root.querySelector('details');
+    if (details) details.open = true;
+    workspace.hidden = false;
+    connectForm.hidden = true;
     createForm.hidden = false;
     importForm.hidden = true;
     editForm.hidden = true;
     if (detail.title) newTitle.value = detail.title;
     if (detail.brief) newBrief.value = detail.brief;
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    newBrief.focus({ preventScroll: true });
+    /* Focus after the scroll has been asked for: a field that is still off
+       screen cannot take the focus, and a focus call that silently does
+       nothing is worse than no focus call. */
+    requestAnimationFrame(() => newBrief.focus({ preventScroll: true }));
   });
 
   q<HTMLButtonElement>(root, '[data-project-new-toggle]')!.addEventListener('click', () => {
