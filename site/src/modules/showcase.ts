@@ -91,10 +91,12 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   video.setAttribute('data-collection-video', '');
   video.setAttribute('aria-label', `${item.title}. ${item.description}`);
   if (item.poster) video.poster = item.poster;
-  const source = document.createElement('source');
-  source.src = item.src;
-  source.type = 'video/mp4';
-  video.appendChild(source);
+  /* The source goes on the video itself, the way every other film on the
+     page does it. A nested <source> is valid HTML, but it leaves the
+     video's own src empty, and the house's own checks ask the video where
+     its film is. */
+  video.src = item.src;
+  video.setAttribute('type', 'video/mp4');
 
   const toggle = el<HTMLButtonElement>('button', 'collection__toggle');
   toggle.type = 'button';

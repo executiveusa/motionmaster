@@ -428,7 +428,7 @@ const collection = await evaluate(`(() => {
   const cards = [...document.querySelectorAll('.collection__card')];
   const withFilm = cards.filter((c) => {
     const v = c.querySelector('video');
-    return v && v.getAttribute('src') || v && v.querySelector('source[src]');
+    return !!v && !!v.getAttribute('src');
   });
   const described = cards.filter((c) => (c.querySelector('.collection__description')?.textContent ?? '').trim().length > 10);
   const remix = document.querySelectorAll('[data-collection-remix]').length;
@@ -441,7 +441,7 @@ const collection = await evaluate(`(() => {
     remix: remix,
     styles: styles,
     rendered: rendered,
-    firstFilm: cards[0]?.querySelector('video source')?.getAttribute('src') ?? '',
+    firstFilm: cards[0]?.querySelector('video')?.getAttribute('src') ?? '',
   });
 })()`);
 const collectionData = JSON.parse(collection);
