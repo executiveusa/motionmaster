@@ -155,6 +155,13 @@ watched happen.
 | the briefs | `docs/SHOWCASE-BRIEF.md`, `docs/SHOWCASE-BRIEF-2.md` |
 | the server | `mcp/src/` — 52 tools, `/api/v1`, now `/styles` and `/ads` |
 
+### Where it is
+
+The deployed page: **https://v0bhnus22p82l.space.mcode.io** — 20 checks green
+against the live URL, collection and remix included. The hosting URL is not
+the product's home; the ledger still forbids naming a canonical domain until
+one is secured.
+
 ### The commands
 
 ```bash
@@ -268,9 +275,36 @@ frame — a gradient, which rule 3 also names. It is ink now: a riso print
 is black plus one spot colour, and the spot colour stays on the rays and
 the misregistration ghost.
 
+## 8. Two more that the gate could not see
+
+These are the ones worth reading twice, because both looked like working
+features and were not.
+
+- **The paper grain was making a film with a headline look empty.** The
+  gate decides whether frame zero carries the claim by hit-testing the
+  page: it probes points over the text and asks what is on top. The grain
+  was a full-frame overlay `<div>` painted above the type, so every probe
+  hit the grain and the gate concluded the headline was clipped away. The
+  film was fine and the measurement was wrong — but the fix belongs to the
+  film, not the measurement: **the grain is a pseudo-element now**
+  (`#root::after`), which paints in exactly the same place and cannot be
+  hit at all.
+- **The remix button filled a form nobody could see.** Three things were
+  hidden at once — the editor is inside a collapsed `<details>`, the forms
+  are inside a hidden workspace that opens only once the visitor connects
+  their own agent, and the create form has to be the visible one. The
+  handler set the last and filled the first, so clicking Remix appeared to
+  do nothing. The page proof now clicks Remix and checks the whole thing:
+  the editor opens, the form is visible, the title is the film's title, the
+  brief carries the film's prompt, and the brief has the focus.
+
+Both of these were found by *asking the page what a visitor would see*,
+which is the same discipline as the gate itself. The page proof now
+covers the collection and the remix, so neither can rot quietly.
+
 ---
 
-## 8. Two things worth knowing about the house
+## 9. Two things worth knowing about the house
 
 **The house measures, it does not guess.** Every number in this document was
 read out of a file or measured out of a render. When something could not be
@@ -283,7 +317,7 @@ it.
 
 ---
 
-## 9. If you are picking this up cold
+## 10. If you are picking this up cold
 
 Read, in this order:
 
