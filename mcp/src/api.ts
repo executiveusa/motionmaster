@@ -55,6 +55,14 @@ import {
   loadCatalogue,
 } from "./library.js";
 import { fillBlock, headlineFrom, matchBlocks, type MotionBlock } from "./blocks.js";
+import {
+  getHouseStyle,
+  listHouseStyles,
+  loadAdCorpus,
+  loadScoredAds,
+  loadStyleCatalogue,
+  styleCataloguePath,
+} from "./styles.js";
 import { enhance, type TokenShape } from "./enhancer.js";
 import { requestHunyuanVisual } from "./hunyuan-prompt.js";
 import { buildHyperFramesProject } from "./hyperframes-composer.js";
@@ -917,6 +925,54 @@ export async function handleApi(
       return true;
     }
     writeJson(res, 200, { template: planned.template, filled: planned.filled, brandKit: kit, problems });
+    return true;
+  }
+
+  /* ── the styles and the ads ─────────────────────────────────────────────── */
+
+  if (route === "/styles" && method === "GET") {
+    const catalogue = loadStyleCatalogue(config.repoRoot);
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const status = url.searchParams.get("status") ?? undefined;
+    const query = url.searchParams.get("query") ?? undefined;
+    const limit = num(url.searchParams.get("limit"), 0);
+    writeJson(res, 200, {
+      source: styleCataloguePath(config.repoRoot),
+      total: catalogue.counts.total,
+      byStatus: catalogue.counts.byStatus,
+      matched: listHouseStyles(config.repoRoot, { status, query, limit: limit || undefined }).length,
+      styles: listHouseStyles(config.repoRoot, { status, query, limit: limit || undefined }),
+    });
+    return true;
+  }
+
+  if (route.startsWith("/styles/") && method === "GET") {
+    const id = decodeURIComponent(route.slice("/styles/".length));
+    const style = getHouseStyle(config.repoRoot, id);
+    if (!style) {
+      fail(res, 404, `There is no style called "${id}".`);
+      return true;
+    }
+    writeJson(res, 200, style);
+    return true;
+  }
+
+  if (route === "/ads" && method === "GET") {
+    const corpus = loadAdCorpus(config.repoRoot);
+    const scored = loadScoredAds(config.repoRoot);
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const limit = num(url.searchParams.get("limit"), 0);
+    writeJson(res, 200, {
+      note:
+        "Public evidence about ads that are running. The scores are the house's model over " +
+        "the run dates and the creative-variant counts — they are not spend, not impressions " +
+        "and not a performance claim.",
+      lastRun: corpus.lastRun ?? null,
+      counts: { corpus: corpus.ads.length, ranked: scored?.ranked.length ?? 0 },
+      weights: scored?.weights ?? null,
+      ranked: scored?.ranked.slice(0, limit || undefined) ?? [],
+      ads: corpus.ads.slice(0, limit || undefined),
+    });
     return true;
   }
 
