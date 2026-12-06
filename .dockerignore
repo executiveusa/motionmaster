@@ -1,0 +1,16 @@
+.git
+.github
+.home
+.mavis
+node_modules
+mcp/node_modules
+mcp/dist
+site/node_modules
+site/dist
+data
+workspace
+*.log
+*.mp4
+*.mov
+*.webm
+.DS_Store

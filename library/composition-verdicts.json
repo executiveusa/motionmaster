@@ -858,6 +858,60 @@
       "set": "showcase",
       "block": "whiteboard-marker",
       "file": "studio/compositions/showcase/whiteboard-marker/index.html"
+    },
+    "showcase/pain-ad-fatigue-vertical": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-ad-fatigue-vertical",
+      "file": "studio/compositions/showcase/pain-ad-fatigue-vertical/index.html"
+    },
+    "showcase/pain-ignored-display-ad": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-ignored-display-ad",
+      "file": "studio/compositions/showcase/pain-ignored-display-ad/index.html"
+    },
+    "showcase/pain-invisible-launch": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-invisible-launch",
+      "file": "studio/compositions/showcase/pain-invisible-launch/index.html"
+    },
+    "showcase/pain-silent-landing-page": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-silent-landing-page",
+      "file": "studio/compositions/showcase/pain-silent-landing-page/index.html"
+    },
+    "showcase/pain-slow-ugc-turnaround": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-slow-ugc-turnaround",
+      "file": "studio/compositions/showcase/pain-slow-ugc-turnaround/index.html"
+    },
+    "showcase/pain-subscription-bleed": {
+      "ok": true,
+      "errors": 0,
+      "reasons": [],
+      "declaredFonts": [],
+      "set": "showcase",
+      "block": "pain-subscription-bleed",
+      "file": "studio/compositions/showcase/pain-subscription-bleed/index.html"
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "title": "Recurring seat bleed to local render",
+  "family": "meta-ads",
+  "role": "offer",
+  "pain": "Monthly SaaS video seats, template libraries, and cloud render credits stack into permanent overhead.",
+  "fix": "A horizontal accent strike-rule slashes the recurring invoices to reveal local rendering with owned source and zero recurring fees.",
+  "description": "Recurring video-tool invoices stack into a climbing burn readout until a horizontal accent strike-rule slashes them away to reveal local rendering and owned source code.",
+  "prompt": "A 6s 1080x1080 Meta square feed ad on a black canvas (#0D0D0D). Frame zero opens on \"Monthly video seats bleed budget.\" and the first invoice ($49/mo) with a running total. Two more SaaS invoices ($79/mo, $129/mo) stack in as the monospace burn total climbs to $257/mo (0.35-1.5s). A sharp horizontal #FF4A1C strike-rule slashes across the stack and clears it (1.75-2.4s), revealing \"Render locally. Keep the source. $0/mo.\" with a drawn accent underline and sub-line before lifting out (5.3-6.0s).",
+  "duration": "6:00",
+  "format": {
+    "width": 1080,
+    "height": 1080,
+    "aspect": "1:1"
+  },
+  "stack": "hyperframes"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Invisible launch to focused reveal",
+  "family": "motion-graphics",
+  "role": "opening",
+  "pain": "Static launch posts disappear inside crowded feeds with sub-second dwell.",
+  "fix": "An architectural hairline wipe clears the noise and corner frame ticks snap the launch headline into focus.",
+  "description": "A static launch card drifts inside muted feed noise until an accent hairline wipes it clean and corner frame ticks lock the launch headline into focus.",
+  "prompt": "A 6s 1920x1080 launch intro on a black canvas (#0D0D0D). Frame zero opens on a static launch card reading \"Static launch posts disappear in the feed.\" with a 0.4s dwell readout flanked by drifting muted feed blocks (0.0-1.4s). A vertical #FF4A1C hairline sweeps across left to right, clearing the noise (1.4-2.1s). Four architectural corner ticks snap into place as \"Launch in motion.\" mask-reveals from the baseline (2.0-2.85s), an accent rule draws beneath it, and the sub-line \"One HTML file. Zero templates. Rendered locally.\" settles in before a clean lift-out (5.3-6.0s).",
+  "duration": "6:00",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9"
+  },
+  "stack": "hyperframes"
+}

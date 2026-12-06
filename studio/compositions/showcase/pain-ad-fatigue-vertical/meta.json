@@ -1,0 +1,16 @@
+{
+  "title": "Ad fatigue to modular remix",
+  "family": "meta-ads",
+  "role": "conversion",
+  "pain": "Running the same stale creative week after week drives Meta CPM up while teams wait on edits.",
+  "fix": "A crisp split-wipe replaces the stale card with a modular hook, spec proof, and bordered CTA remixable in seconds.",
+  "description": "A stale 9:16 ad card ticks a rising Meta CPM readout until an accent split-wipe clears it into a modular hook, proof rows, and a bordered CTA.",
+  "prompt": "A 6.5s 1080x1920 Meta vertical ad on a black canvas (#0D0D0D). Frame zero opens on a stale creative card reading \"Same ad. Week 4.\" as the monospace Meta CPM climbs from $14.20 to $42.80 with an accent fatigue bar (0.0-1.75s). A crisp horizontal #FF4A1C wipe rule slices downward (1.8-2.4s), revealing the modular hook \"Remix the hook in 10 seconds.\", three proof rows, and a bordered \"Ship fresh creative\" CTA that presses at 4.95s before exiting cleanly (5.9-6.5s).",
+  "duration": "6:30",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16"
+  },
+  "stack": "hyperframes"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Ignored display banner to two-panel contrast",
+  "family": "google-ads",
+  "role": "display",
+  "pain": "Crowded static display banners blend into page noise and average 0.05% click-through.",
+  "fix": "An architectural vertical accent rule splits the frame into a stark problem stat on the left and a clear brand offer plus bordered CTA on the right.",
+  "description": "A crowded display banner collapses into a clean two-panel layout split by an accent hairline, pairing the 0.05% CTR problem on the left with a clear offer and CTA on the right.",
+  "prompt": "A 5s 1200x1200 Google Display square ad on a black canvas (#0D0D0D). Frame zero opens on \"Crowded banners get ignored.\" surrounded by muted static boxes (0.0-1.15s). The clutter clears as a vertical #FF4A1C divider draws top to bottom (1.35-1.85s), locking \"0.05% Average display banner click rate\" on the left panel while \"MOTION MASTER\", \"Clear motion wins the click.\", and a bordered \"See live films\" CTA assemble on the right (1.6-2.9s), press at 3.35s, and exit cleanly (4.4-5.0s).",
+  "duration": "5:00",
+  "format": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": "1:1"
+  },
+  "stack": "hyperframes"
+}

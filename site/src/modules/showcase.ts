@@ -1,25 +1,7 @@
 /**
- * The collection — the house's real films, on the page, with a way to remix
- * them.
- *
- * The page used to describe its examples. That is the thing this replaces:
- * a paragraph of adjectives is not an example. So the collection shows
- * **films** — real files this repository rendered — and beside each one, a
- * plain sentence saying what the film does.
- *
- * Two blocks:
- *
- *   - **The films.** Every card is a real MP4 with a real poster. The
- *     family filter narrows them. `Remix` opens the project editor with the
- *     film's title and its prompt already in the form, so the next thing a
- *     visitor does is make their own version.
- *   - **The recipes.** 104 style directions vendored from openmotion. A
- *     recipe is a palette, a type treatment, a beat structure and a list of
- *     what to avoid — it is *not* a film, and the page says so. The ones the
- *     house has rendered link to their film.
- *
- * The films play only when they are on screen. A page that decodes six
- * videos nobody is looking at is a page that eats someone's battery.
+ * The collection — the house's real rendered films in true aspect-preserving
+ * masonry, with Pain -> Fix framing, browser-native Remix Customizer, and
+ * progressive-disclosure style recipes.
  */
 import { copyText, prefersReducedMotion, qsa } from '../lib/dom';
 
@@ -28,6 +10,9 @@ interface ShowcaseItem {
   title: string;
   family: string;
   description: string;
+  pain?: string;
+  fix?: string;
+  featured?: boolean;
   prompt: string;
   role: string;
   duration: string;
@@ -79,6 +64,8 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   const card = el('article', 'collection__card');
   card.dataset.family = item.family;
   card.dataset.style = item.id;
+  card.dataset.aspect = item.format?.aspect || '16:9';
+  card.dataset.pain = item.pain ? '1' : '0';
 
   const frame = el('div', 'collection__frame');
   const media = el('div', 'collection__media');
@@ -87,14 +74,10 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.preload = 'none';
+  video.preload = 'metadata';
   video.setAttribute('data-collection-video', '');
   video.setAttribute('aria-label', `${item.title}. ${item.description}`);
   if (item.poster) video.poster = item.poster;
-  /* The source goes on the video itself, the way every other film on the
-     page does it. A nested <source> is valid HTML, but it leaves the
-     video's own src empty, and the house's own checks ask the video where
-     its film is. */
   video.src = item.src;
   video.setAttribute('type', 'video/mp4');
 
@@ -126,15 +109,182 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   remix.setAttribute('data-collection-remix', '');
   remix.textContent = 'Remix';
   remix.setAttribute('aria-label', `Remix ${item.title}: open it in the editor with its prompt`);
+
+  const customize = el<HTMLButtonElement>('button', 'btn btn--ghost btn--sm');
+  customize.type = 'button';
+  customize.setAttribute('data-collection-customize', '');
+  customize.textContent = 'Customize';
+  customize.setAttribute('aria-label', `Customize prompt for ${item.title} in browser`);
+
   const copy = el<HTMLButtonElement>('button', 'btn btn--quiet btn--sm');
   copy.type = 'button';
   copy.setAttribute('data-collection-copy', '');
   copy.textContent = 'Copy prompt';
   copy.setAttribute('aria-label', `Copy the prompt for ${item.title}`);
-  actions.append(remix, copy);
+  actions.append(remix, customize, copy);
 
-  card.append(frame, head, description, actions);
+  card.append(frame, head);
+
+  if (item.pain && item.fix) {
+    const pf = el('div', 'collection__painfix');
+    const pLine = el('p', 'collection__pain');
+    const pTag = el('span', 'collection__pain-tag');
+    pTag.textContent = 'PAIN';
+    pLine.append(pTag, document.createTextNode(item.pain));
+
+    const fLine = el('p', 'collection__fix');
+    const fTag = el('span', 'collection__fix-tag');
+    fTag.textContent = 'FIX';
+    fLine.append(fTag, document.createTextNode(item.fix));
+
+    pf.append(pLine, fLine);
+    card.appendChild(pf);
+  }
+
+  card.append(description, actions);
   return card;
+}
+
+/* ──────────────────────── browser-native customizer ────────────────── */
+
+function createCustomizerModal(): {
+  open: (item: ShowcaseItem) => void;
+} {
+  const modal = el('div', 'mm-customizer');
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Customize motion prompt');
+
+  const panel = el('div', 'mm-customizer__panel');
+  const head = el('div', 'mm-customizer__head');
+  const title = el('h3', 'mm-customizer__title');
+  const closeBtn = el<HTMLButtonElement>('button', 'btn btn--ghost btn--sm');
+  closeBtn.type = 'button';
+  closeBtn.textContent = 'Close';
+  head.append(title, closeBtn);
+
+  const body = el('div', 'mm-customizer__body');
+  const videoWrap = el('div', 'mm-customizer__video-wrap');
+  const previewVideo = document.createElement('video');
+  previewVideo.className = 'mm-customizer__video';
+  previewVideo.muted = true;
+  previewVideo.loop = true;
+  previewVideo.playsInline = true;
+  previewVideo.controls = true;
+  videoWrap.appendChild(previewVideo);
+
+  const fields = el('div', 'mm-customizer__fields');
+
+  const brandField = el('label', 'mm-customizer__field');
+  brandField.innerHTML = '<span>Business / Brand name</span><input type="text" placeholder="e.g. Harbor Roasters" data-cust-brand />';
+
+  const offerField = el('label', 'mm-customizer__field');
+  offerField.innerHTML = '<span>Pain point &amp; offer to highlight</span><input type="text" placeholder="e.g. Stop losing mobile leads — launch in 48h" data-cust-offer />';
+
+  const row = el('div', 'mm-customizer__row');
+  const aspectField = el('label', 'mm-customizer__field');
+  aspectField.innerHTML =
+    '<span>Aspect ratio</span><select data-cust-aspect><option value="16:9 (1920x1080)">16:9 (1920×1080)</option><option value="9:16 (1080x1920)">9:16 (1080×1920)</option><option value="1:1 (1080x1080)">1:1 (1080×1080)</option></select>';
+  const durationField = el('label', 'mm-customizer__field');
+  durationField.innerHTML =
+    '<span>Length</span><select data-cust-duration><option value="5s">5 seconds</option><option value="6s" selected>6 seconds</option><option value="10s">10 seconds</option><option value="15s">15 seconds</option></select>';
+  row.append(aspectField, durationField);
+
+  const outField = el('label', 'mm-customizer__field');
+  outField.innerHTML = '<span>Agent-ready prompt (Claude, ChatGPT, Codex, Cursor)</span><textarea readonly data-cust-output></textarea>';
+
+  const actions = el('div', 'mm-customizer__actions');
+  const copyOut = el<HTMLButtonElement>('button', 'btn btn--primary btn--sm');
+  copyOut.type = 'button';
+  copyOut.textContent = 'Copy customized prompt';
+  const sendToEditor = el<HTMLButtonElement>('button', 'btn btn--ghost btn--sm');
+  sendToEditor.type = 'button';
+  sendToEditor.textContent = 'Open in Studio Editor';
+  actions.append(copyOut, sendToEditor);
+
+  fields.append(brandField, offerField, row, outField, actions);
+  body.append(videoWrap, fields);
+  panel.append(head, body);
+  modal.appendChild(panel);
+  document.body.appendChild(modal);
+
+  let activeItem: ShowcaseItem | null = null;
+  const brandInput = modal.querySelector<HTMLInputElement>('[data-cust-brand]')!;
+  const offerInput = modal.querySelector<HTMLInputElement>('[data-cust-offer]')!;
+  const aspectSelect = modal.querySelector<HTMLSelectElement>('[data-cust-aspect]')!;
+  const durationSelect = modal.querySelector<HTMLSelectElement>('[data-cust-duration]')!;
+  const outputArea = modal.querySelector<HTMLTextAreaElement>('[data-cust-output]')!;
+
+  const rebuildPrompt = (): void => {
+    if (!activeItem) return;
+    const parts = [activeItem.prompt.trim()];
+    const brand = brandInput.value.trim();
+    const offer = offerInput.value.trim();
+    if (brand) parts.push(`Brand: ${brand}.`);
+    if (offer) parts.push(`Core message: ${offer}.`);
+    parts.push(`Format: ${aspectSelect.value}, duration ${durationSelect.value}. Render with HyperFrames and FFmpeg using Motion Master tokens.`);
+    outputArea.value = parts.join('\n\n');
+  };
+
+  for (const input of [brandInput, offerInput, aspectSelect, durationSelect]) {
+    input.addEventListener('input', rebuildPrompt);
+    input.addEventListener('change', rebuildPrompt);
+  }
+
+  const close = (): void => {
+    previewVideo.pause();
+    modal.hidden = true;
+  };
+
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) close();
+  });
+
+  copyOut.addEventListener('click', () => {
+    void copyText(outputArea.value).then((ok) => {
+      copyOut.textContent = ok ? 'Copied to clipboard' : 'Copy failed';
+      announce(ok ? 'Customized prompt copied.' : 'Could not copy prompt.');
+      setTimeout(() => {
+        copyOut.textContent = 'Copy customized prompt';
+      }, 1800);
+    });
+  });
+
+  sendToEditor.addEventListener('click', () => {
+    if (!activeItem) return;
+    const brief = outputArea.value;
+    const customTitle = brandInput.value.trim() ? `${brandInput.value.trim()} — ${activeItem.title}` : activeItem.title;
+    close();
+    document.dispatchEvent(
+      new CustomEvent('motion-master:remix', {
+        detail: { title: customTitle, brief, style: activeItem.id },
+        bubbles: true,
+      }),
+    );
+  });
+
+  return {
+    open(item: ShowcaseItem) {
+      activeItem = item;
+      title.textContent = `Customize — ${item.title}`;
+      previewVideo.src = item.src;
+      previewVideo.poster = item.poster;
+      brandInput.value = '';
+      offerInput.value = item.fix || '';
+      if (item.format.aspect === '9:16') aspectSelect.value = '9:16 (1080x1920)';
+      else if (item.format.aspect === '1:1') aspectSelect.value = '1:1 (1080x1080)';
+      else aspectSelect.value = '16:9 (1920x1080)';
+      rebuildPrompt();
+      modal.hidden = false;
+      if (!prefersReducedMotion()) void previewVideo.play().catch(() => undefined);
+      brandInput.focus();
+    },
+  };
 }
 
 /* ──────────────────────────── the recipes ──────────────────────────── */
@@ -150,10 +300,10 @@ function styleRow(style: ShowcaseStyle): HTMLElement {
   head.append(name, chip);
 
   const description = el('p', 'collection__style-description');
-  description.textContent = style.description;
+  description.textContent = style.description || 'Direction recipe vendored in the Motion Master catalogue.';
 
   const use = el('p', 'collection__style-use');
-  use.textContent = style.useFor;
+  use.textContent = style.useFor || '';
 
   row.append(head, description, use);
 
@@ -179,11 +329,6 @@ export function initShowcase(): void {
   const count = document.querySelector<HTMLElement>('[data-collection-count]');
   if (!grid || !styleGrid) return;
 
-  /*
-   * The index is fetched, not bundled: a hundred and four recipes in the
-   * JavaScript is a hundred and four recipes of download for every visitor
-   * who came for the films.
-   */
   void fetch('/showcase.json', { cache: 'no-store' })
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
     .then((payload: ShowcaseData) => {
@@ -205,24 +350,30 @@ function build(
   search: HTMLInputElement | null,
   count: HTMLElement | null,
 ): void {
+  const customizer = createCustomizerModal();
 
-  /* The films. */
   for (const item of data.items) grid.appendChild(filmCard(item));
-
-  /* The recipes. */
   for (const style of data.styles) styleGrid.appendChild(styleRow(style));
 
   if (count) {
-    count.textContent = `${data.counts.items} films · ${data.counts.styles} styles`;
+    count.textContent = `${data.counts.items} real films · ${data.counts.styles} style directions`;
   }
 
-  /* Filters: family, then the recipe search. */
   if (filterRow) {
     const all = el<HTMLButtonElement>('button', 'collection__filter collection__filter--on');
     all.type = 'button';
     all.setAttribute('data-collection-filter', '');
     all.textContent = 'Everything';
     filterRow.appendChild(all);
+
+    if (data.items.some((i) => Boolean(i.pain))) {
+      const painBtn = el<HTMLButtonElement>('button', 'collection__filter');
+      painBtn.type = 'button';
+      painBtn.setAttribute('data-collection-filter', 'pain-solutions');
+      painBtn.textContent = 'Pain-Point Solutions';
+      filterRow.appendChild(painBtn);
+    }
+
     for (const family of data.families) {
       const button = el<HTMLButtonElement>('button', 'collection__filter');
       button.type = 'button';
@@ -230,6 +381,7 @@ function build(
       button.textContent = family.title;
       filterRow.appendChild(button);
     }
+
     filterRow.addEventListener('click', (event) => {
       const target = (event.target as HTMLElement).closest<HTMLElement>('[data-collection-filter]');
       if (!target) return;
@@ -239,7 +391,9 @@ function build(
       }
       let shown = 0;
       for (const card of qsa<HTMLElement>('.collection__card', grid)) {
-        const match = !family || card.dataset.family === family;
+        const match =
+          !family ||
+          (family === 'pain-solutions' ? card.dataset.pain === '1' : card.dataset.family === family);
         card.hidden = !match;
         if (match) shown += 1;
       }
@@ -261,7 +415,6 @@ function build(
     });
   }
 
-  /* Play and pause. The films only move when they are on screen. */
   grid.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
 
@@ -292,17 +445,22 @@ function build(
       return;
     }
 
+    const customize = target.closest<HTMLElement>('[data-collection-customize]');
+    if (customize) {
+      const card = customize.closest<HTMLElement>('.collection__card');
+      const id = card?.dataset.style;
+      const item = data.items.find((entry) => entry.id === id);
+      if (!item) return;
+      customizer.open(item);
+      return;
+    }
+
     const remix = target.closest<HTMLElement>('[data-collection-remix]');
     if (remix) {
       const card = remix.closest<HTMLElement>('.collection__card');
       const id = card?.dataset.style;
       const item = data.items.find((entry) => entry.id === id);
       if (!item) return;
-      /*
-       * The remix is not a link to a template — it is the editor, open with
-       * this film's title and its prompt already in the form. The next thing
-       * the visitor does is make their own version of it.
-       */
       document.dispatchEvent(
         new CustomEvent('motion-master:remix', {
           detail: { title: item.title, brief: item.prompt, style: item.id },
@@ -324,14 +482,23 @@ function build(
     if (video) void video.play().catch(() => undefined);
   });
 
-  /* Play what is on screen; pause what is not. */
   if ('IntersectionObserver' in window && !prefersReducedMotion()) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const video = entry.target as HTMLVideoElement;
-          if (entry.isIntersecting) void video.play().catch(() => undefined);
-          else video.pause();
+          const toggle = video.parentElement?.querySelector<HTMLElement>('[data-collection-toggle]');
+          const label = toggle?.querySelector('.collection__toggle-label');
+          if (entry.isIntersecting) {
+            void video.play().then(() => {
+              toggle?.setAttribute('aria-pressed', 'true');
+              if (label) label.textContent = 'Pause';
+            }).catch(() => undefined);
+          } else {
+            video.pause();
+            toggle?.setAttribute('aria-pressed', 'false');
+            if (label) label.textContent = 'Play';
+          }
         }
       },
       { rootMargin: '120px 0px' },
