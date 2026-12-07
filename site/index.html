@@ -125,14 +125,20 @@
 
       <!-- ================= THE COLLECTION ================= -->
       <section class="section section--collection" id="collection" aria-labelledby="collection-title">
-        <div class="shell">
-          <header class="section__head">
-            <div>
-              <h2 class="h2" id="collection-title" data-i18n="collectionTitle">Real motion scenes built for real business pain points.</h2>
-              <p class="section__lede" data-i18n="collectionLede">Every card below is a real MP4 rendered by this repository at its native aspect ratio — intros, landing-page promos, Meta ads, Google display, and UGC. Customize any prompt in the browser or remix it straight into your coding agent.</p>
+        <div class="shell shell--wide">
+          <div class="collection__toolbar">
+            <div class="collection__toolbar-left">
+              <h2 class="collection__heading" id="collection-title" data-i18n="collectionTitle">Real motion scenes</h2>
+              <p class="collection__count" data-collection-count aria-live="polite"></p>
             </div>
-            <p class="collection__count" data-collection-count aria-live="polite"></p>
-          </header>
+            <div class="collection__toolbar-right">
+              <label class="collection__gallery-search">
+                <span class="visually-hidden">Search films</span>
+                <input type="search" autocomplete="off" data-collection-gallery-search placeholder="Search scenes, ads, intros..." />
+              </label>
+              <button type="button" class="btn btn--ghost btn--sm collection__surprise" data-collection-surprise>Surprise me</button>
+            </div>
+          </div>
           <div class="collection__discovery">
             <div class="collection__filters" role="group" aria-label="Filter the collection" data-collection-filters></div>
           </div>

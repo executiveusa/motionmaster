@@ -1,81 +1,154 @@
 /*
- * The collection — true aspect-preserving masonry of real rendered films,
- * browser-native Remix Customizer modal, and progressive-disclosure style recipes.
- *
- * This stylesheet owns `.collection__*` and `.mm-customizer*` classes only.
+ * The collection — picture-first, full-bleed 4-column motion gallery
+ * matching and beating motionvideo.xyz: zero text walls under videos,
+ * crisp floating icon controls, exact native aspect ratios, and a
+ * click-to-open Theater Detail + Browser Customizer modal.
  */
 
 .section--collection {
-  background: var(--canvas);
+  background: var(--surface);
+  padding-top: 28px;
+}
+
+.shell--wide {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+/* ── compact single-row gallery toolbar ───────────────────────────────── */
+
+.collection__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.collection__toolbar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.collection__heading {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
 }
 
 .collection__count {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-muted);
   margin: 0;
 }
 
-/* ── filters ─────────────────────────────────────────────────────────── */
+.collection__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  justify-content: flex-end;
+}
+
+.collection__gallery-search {
+  flex: 0 1 280px;
+  width: 100%;
+}
+
+.collection__gallery-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.collection__surprise {
+  min-height: 44px;
+  border-radius: 999px;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+
+/* ── category filter pills ────────────────────────────────────────────── */
 
 .collection__discovery {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .collection__filters {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 8px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
 }
 
 .collection__filter {
+  flex: 0 0 auto;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--hairline);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .collection__filter:hover {
-  border-color: var(--ink);
+  background: #eaeae7;
 }
 
 .collection__filter--on {
   background: var(--ink);
-  border-color: var(--ink);
   color: var(--surface);
 }
 
-/* ── aspect-preserving responsive grid (avoids Chromium column-count video bug) ─ */
+/* ── 4-column flex-stack masonry (zero row gaps, zero column-count video bug) ── */
 
 .collection__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: 22px;
-  margin-top: 24px;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.collection__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
 .collection__card {
+  position: relative;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 12px;
-  padding: 14px;
-  transition: border-color 160ms ease;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--player);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 }
 
 .collection__card:hover {
-  border-color: #b7b7b2;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(17, 17, 19, 0.14);
 }
 
 .collection__card[hidden] {
@@ -87,11 +160,9 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--player);
-  border-radius: 8px;
   overflow: hidden;
 }
 
-/* Exact aspect ratio from the film's own dimensions — never crop our own work. */
 .collection__card[data-aspect='9:16'] .collection__frame {
   aspect-ratio: 9 / 16;
 }
@@ -109,138 +180,237 @@
 .collection__video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: var(--player);
   display: block;
 }
 
-.collection__toggle {
+/* Subtle bottom scrim so title & arrow stay legible without hiding the animation */
+.collection__scrim {
   position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 12, 0.78) 0%,
+    rgba(10, 10, 12, 0.12) 34%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+/* Top-left compact badge */
+.collection__badge {
+  position: absolute;
+  top: 10px;
   left: 10px;
-  bottom: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(14, 14, 16, 0.65);
+  color: #f5f5f2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.collection__card:hover .collection__badge,
+.collection__card:focus-within .collection__badge {
+  opacity: 1;
+}
+
+.collection__badge--pain {
+  border: 1px solid rgba(255, 74, 28, 0.75);
+}
+
+/* Top-right floating 44px circular icon buttons (revealed cleanly on hover/focus) */
+.collection__top-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.collection__card:hover .collection__top-actions,
+.collection__card:focus-within .collection__top-actions {
+  opacity: 1;
+}
+
+.collection__icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111113;
+  border: 1px solid rgba(17, 17, 19, 0.08);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.collection__icon-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+
+.collection__icon-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bottom bar inside the video frame: title left + Play/Remix right */
+.collection__overlay-foot {
+  position: absolute;
+  left: 12px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
+  pointer-events: none;
+}
+
+.collection__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+.collection__foot-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  flex: none;
+}
+
+.collection__toggle {
+  width: 44px;
+  height: 44px;
   min-width: 44px;
-  padding: 0 14px;
-  background: rgba(14, 14, 16, 0.86);
-  color: var(--player-ink);
-  border: 1px solid #48484f;
-  border-radius: 8px;
-  font-family: var(--font-sans);
-  font-size: 13px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: rgba(14, 14, 16, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .collection__toggle:hover {
-  border-color: var(--player-ink);
+  background: rgba(14, 14, 16, 0.96);
+}
+
+.collection__toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .collection__toggle::before {
   content: '';
   width: 0;
   height: 0;
-  border-left: 8px solid var(--player-ink);
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
+  border-left: 9px solid #ffffff;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 2px;
 }
 
 .collection__toggle[aria-pressed='true']::before {
   width: 8px;
   height: 10px;
   border: 0;
-  background: var(--player-ink);
+  margin-left: 0;
+  background: #ffffff;
 }
 
-.collection__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 14px;
-}
-
-.collection__title {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin: 0;
-}
-
-.collection__meta {
-  display: flex;
+.collection__remix-pill {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111113;
+  border: 0;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms ease;
 }
 
-.collection__painfix {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--hairline);
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 1.45;
+.collection__remix-pill:hover {
+  transform: scale(1.06);
 }
 
-.collection__pain {
-  margin: 0;
-  color: var(--ink-muted);
+.collection__remix-pill svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.collection__fix {
-  margin: 0;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.collection__pain-tag {
-  display: inline-block;
-  margin-right: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.collection__fix-tag {
-  display: inline-block;
-  margin-right: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-
+/* Keep description in DOM for accessibility & tests without cluttering the tile */
 .collection__description {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-muted);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.collection__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-/* ── browser-native Remix Customizer modal ───────────────────────────── */
+/* ── Theater Detail & Browser Customizer Modal ───────────────────────── */
 
 .mm-customizer {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(11, 11, 11, 0.72);
+  background: rgba(11, 11, 13, 0.82);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,15 +422,15 @@
 }
 
 .mm-customizer__panel {
-  width: min(920px, 100%);
-  max-height: 90vh;
+  width: min(1040px, 100%);
+  max-height: 92vh;
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 22px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .mm-customizer__head {
@@ -269,7 +439,7 @@
   justify-content: space-between;
   gap: 12px;
   border-bottom: 1px solid var(--hairline);
-  padding-bottom: 14px;
+  padding-bottom: 12px;
 }
 
 .mm-customizer__title {
@@ -280,14 +450,19 @@
 
 .mm-customizer__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
+}
+
+.mm-customizer__stage {
+  display: grid;
+  gap: 12px;
 }
 
 .mm-customizer__video-wrap {
   background: var(--player);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -296,9 +471,35 @@
 
 .mm-customizer__video {
   width: 100%;
-  max-height: 440px;
+  max-height: 500px;
   object-fit: contain;
   display: block;
+}
+
+.mm-customizer__painfix {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.mm-customizer__painfix[hidden] {
+  display: none;
+}
+
+.mm-customizer__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.mm-customizer__tag--fix {
+  color: var(--accent-ink);
 }
 
 .mm-customizer__fields {
@@ -329,7 +530,7 @@
 }
 
 .mm-customizer__field textarea {
-  min-height: 96px;
+  min-height: 104px;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
@@ -345,17 +546,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
 }
 
 /* ── progressive-disclosure style recipes drawer ─────────────────────── */
 
 .collection__recipes-drawer {
-  margin-top: 44px;
-  background: var(--surface);
+  margin-top: 36px;
+  background: var(--canvas);
   border: 1px solid var(--hairline);
   border-radius: 12px;
-  padding: 20px 24px;
+  padding: 16px 20px;
 }
 
 .collection__recipes-summary {
@@ -366,7 +566,7 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 44px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -384,7 +584,7 @@
 
 .collection__search {
   display: block;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .collection__search input {
@@ -394,7 +594,7 @@
   padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
-  background: var(--canvas);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -404,14 +604,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1px;
-  margin-top: 18px;
+  margin-top: 16px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
 }
 
 .collection__style {
   min-width: 0;
-  padding: 18px;
+  padding: 16px;
   background: var(--surface);
 }
 
@@ -425,7 +625,6 @@
 .collection__style-name {
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
 }
 
 .collection__chip {
@@ -435,7 +634,6 @@
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
   color: var(--ink-muted);
   white-space: nowrap;
 }
@@ -445,40 +643,36 @@
   color: var(--accent-ink);
 }
 
-.collection__style-description {
-  margin: 8px 0 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
+.collection__style-description,
 .collection__style-use {
   margin: 6px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--ink-muted);
 }
 
 .collection__style-actions {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1180px) {
+  .collection__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
   .collection__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@media (max-width: 720px) {
-  .collection__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .collection__styles {
-    grid-template-columns: 1fr;
-  }
 
   .mm-customizer__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .collection__grid {
     grid-template-columns: 1fr;
   }
 
