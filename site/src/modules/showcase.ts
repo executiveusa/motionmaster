@@ -3,7 +3,7 @@
  * masonry, with Pain -> Fix framing, browser-native Remix Customizer, and
  * progressive-disclosure style recipes.
  */
-import { copyText, prefersReducedMotion, qsa } from '../lib/dom';
+import { copyText, preferredVideoSrc, prefersReducedMotion, qsa } from '../lib/dom';
 
 interface ShowcaseItem {
   id: string;
@@ -78,8 +78,9 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   video.setAttribute('data-collection-video', '');
   video.setAttribute('aria-label', `${item.title}. ${item.description}`);
   if (item.poster) video.poster = item.poster;
-  video.src = item.src;
-  video.setAttribute('type', 'video/mp4');
+  const resolvedSrc = preferredVideoSrc(item.src);
+  video.src = resolvedSrc;
+  video.setAttribute('type', resolvedSrc.endsWith('.webm') ? 'video/webm' : 'video/mp4');
 
   const toggle = el<HTMLButtonElement>('button', 'collection__toggle');
   toggle.type = 'button';
@@ -282,7 +283,7 @@ function createCustomizerModal(): {
     open(item: ShowcaseItem) {
       activeItem = item;
       title.textContent = `Customize — ${item.title}`;
-      previewVideo.src = item.src;
+      previewVideo.src = preferredVideoSrc(item.src);
       previewVideo.poster = item.poster;
       brandInput.value = '';
       offerInput.value = item.fix || '';
