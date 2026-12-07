@@ -88,6 +88,16 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   toggle.setAttribute('aria-label', `Play ${item.title}`);
   toggle.innerHTML = '<span class="collection__toggle-label">Play</span>';
 
+  const syncButton = (playing: boolean): void => {
+    toggle.setAttribute('aria-pressed', String(playing));
+    const label = toggle.querySelector('.collection__toggle-label');
+    if (label) label.textContent = playing ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${item.title}`);
+  };
+  video.addEventListener('play', () => syncButton(true));
+  video.addEventListener('pause', () => syncButton(false));
+  video.addEventListener('ended', () => syncButton(false));
+
   media.append(video, toggle);
   frame.appendChild(media);
 
@@ -419,16 +429,22 @@ function build(
     const target = event.target as HTMLElement;
 
     const toggle = target.closest<HTMLElement>('[data-collection-toggle]');
-    if (toggle) {
-      const video = toggle.parentElement?.querySelector<HTMLVideoElement>('video');
+    const clickedVideo = target.closest<HTMLVideoElement>('video[data-collection-video]');
+    if (toggle || clickedVideo) {
+      const media = (toggle ?? clickedVideo)?.closest<HTMLElement>('.collection__media');
+      const video = media?.querySelector<HTMLVideoElement>('video');
       if (!video) return;
-      const playing = !video.paused;
-      if (playing) video.pause();
-      else void video.play().catch(() => undefined);
-      toggle.setAttribute('aria-pressed', String(!playing));
-      const label = toggle.querySelector('.collection__toggle-label');
-      if (label) label.textContent = playing ? 'Play' : 'Pause';
-      toggle.setAttribute('aria-label', `${playing ? 'Play' : 'Pause'} this film`);
+      if (!video.paused) {
+        video.dataset.userPaused = '1';
+        video.pause();
+      } else {
+        delete video.dataset.userPaused;
+        video.muted = true;
+        if (video.readyState === 0) video.load();
+        void video.play().catch(() => {
+          video.controls = true;
+        });
+      }
       return;
     }
 
@@ -487,17 +503,10 @@ function build(
       (entries) => {
         for (const entry of entries) {
           const video = entry.target as HTMLVideoElement;
-          const toggle = video.parentElement?.querySelector<HTMLElement>('[data-collection-toggle]');
-          const label = toggle?.querySelector('.collection__toggle-label');
           if (entry.isIntersecting) {
-            void video.play().then(() => {
-              toggle?.setAttribute('aria-pressed', 'true');
-              if (label) label.textContent = 'Pause';
-            }).catch(() => undefined);
+            if (!video.dataset.userPaused) void video.play().catch(() => undefined);
           } else {
             video.pause();
-            toggle?.setAttribute('aria-pressed', 'false');
-            if (label) label.textContent = 'Play';
           }
         }
       },

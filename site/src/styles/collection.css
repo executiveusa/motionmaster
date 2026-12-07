@@ -53,17 +53,17 @@
   color: var(--surface);
 }
 
-/* ── true aspect-preserving masonry (zero cropping of 9:16, 1:1, 16:9) ─ */
+/* ── aspect-preserving responsive grid (avoids Chromium column-count video bug) ─ */
 
 .collection__grid {
-  column-count: 3;
-  column-gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
   margin-top: 24px;
 }
 
 .collection__card {
-  break-inside: avoid;
-  margin-bottom: 22px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -71,7 +71,7 @@
   border: 1px solid var(--hairline);
   border-radius: 12px;
   padding: 14px;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .collection__card:hover {
@@ -465,13 +465,13 @@
 
 @media (max-width: 1060px) {
   .collection__grid {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
   .collection__grid {
-    column-count: 1;
+    grid-template-columns: 1fr;
   }
 
   .collection__styles {

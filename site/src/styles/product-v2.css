@@ -38,21 +38,21 @@ body {
   padding-inline: clamp(18px, 3.5vw, 48px);
 }
 
-/* ── Topbar (Juice sticky bar — clean, zero overlap) ─────────────────────── */
+/* ── Topbar (original full-bleed hero overlay nav) ───────────────────────── */
 
 .topbar {
-  position: sticky;
-  top: 0;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 60;
-  min-height: 60px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--hairline);
+  height: 74px;
+  background: transparent;
+  border-bottom: 0;
 }
 
 .topbar__inner {
-  max-width: 1220px;
+  max-width: 1440px;
   margin-inline: auto;
-  padding: 8px clamp(18px, 3.5vw, 48px);
+  padding-inline: clamp(20px, 4vw, 72px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -63,33 +63,26 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  margin-right: 28px;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
   min-height: 44px;
 }
 
 .brand__mark {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--ink);
-  position: relative;
+  width: 24px;
+  height: 18px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #111 0 42%, #4d5df6 43% 100%);
+  transform: skewX(-18deg);
   flex: none;
-  transform: none;
 }
 
 .brand__mark::after {
-  content: '';
-  position: absolute;
-  right: 3px;
-  top: 4px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
+  display: none;
 }
 
 .nav {
@@ -100,7 +93,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(16px, 2.5vw, 34px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -108,19 +101,16 @@ body {
 
 .nav__link {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.01em;
   color: var(--ink);
   border-bottom: 0;
   text-decoration: none;
   padding: 6px 2px;
-  transition: opacity 150ms ease;
 }
 
 .nav__link:hover {
-  opacity: 0.65;
-  color: var(--ink);
+  color: #2939c6;
 }
 
 .locale-picker {
@@ -128,49 +118,47 @@ body {
 }
 
 .locale-picker select {
-  min-height: 44px;
-  border-radius: 8px;
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
+  min-height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(17, 17, 19, 0.14);
   padding: 0 12px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .topbar__signin {
   min-height: 44px;
-  border-radius: 8px;
-  padding-inline: 16px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding-inline: 18px;
+  background: rgba(255, 255, 255, 0.55);
   color: var(--ink);
 }
 
 .topbar__cta {
   min-height: 44px;
-  border-radius: 8px;
-  padding-inline: 18px;
-  background: var(--bg-dark);
-  color: var(--surface);
-  border-color: var(--bg-dark);
-  box-shadow: none;
+  border-radius: 999px;
+  padding-inline: 20px;
+  background: #111113;
+  color: #fff;
+  box-shadow: 0 9px 24px rgba(77, 93, 246, 0.22);
 }
 
 .btn--primary {
-  background: var(--bg-dark);
-  color: var(--surface);
-  border-color: var(--bg-dark);
+  background: #111113;
+  color: #fff;
+  border-color: #111113;
   border-radius: 8px;
   min-height: 44px;
 }
 
 .btn--primary:hover {
-  background: #232327;
-  border-color: #232327;
+  background: #2c2c31;
+  border-color: #2c2c31;
 }
 
 .btn--ghost {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
   border: 1px solid var(--hairline);
   border-radius: 8px;
@@ -186,165 +174,117 @@ body {
   border-radius: 8px;
 }
 
-/* ── Hero (Juice dark framed stage — zero purple, zero overlap, CTAs above fold) ── */
+/* ── Original full-bleed collage hero ────────────────────────────────────── */
 
 .hero--brand {
   position: relative;
+  min-height: clamp(760px, 96vh, 930px);
   width: 100%;
-  min-height: auto;
-  padding: 20px clamp(16px, 2.5vw, 32px) 28px;
-  background: var(--canvas);
-  overflow: visible;
+  overflow: hidden;
+  padding: 0;
   isolation: isolate;
+  background:
+    radial-gradient(circle at 76% 28%, rgba(122, 129, 255, 0.5), transparent 27%),
+    linear-gradient(180deg, #8b90ff 0%, #bfc2ff 32%, #f0f0ff 58%, #fff 71%, #fff 100%);
 }
 
-.hero--brand .hero__stage {
-  max-width: 1220px;
-  margin-inline: auto;
-  background: var(--player);
-  color: var(--surface);
-  border-radius: 12px;
-  padding: clamp(28px, 4vw, 52px);
-  display: grid;
-  gap: 28px;
-}
-
-.hero--brand .hero__body {
-  position: relative;
-  z-index: 2;
-  min-height: auto;
-  padding: 0;
-  margin: 0;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 18px;
-}
-
-.hero--brand .display {
-  max-width: 16ch;
-  font-size: clamp(38px, 5.2vw, 68px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  color: var(--surface);
-  margin: 0;
-}
-
-.hero--brand .hero__line {
-  display: inline;
-  white-space: normal;
-}
-
-.hero--brand .hero__aside {
-  position: static;
-  margin-left: 0;
-  width: min(100%, 660px);
-  border: 0;
-  padding: 0;
-}
-
-.hero--brand .hero__lede {
-  margin: 0 0 20px;
-  font-size: 16px;
-  line-height: 1.55;
-  color: #b7b7be;
-  max-width: 58ch;
-}
-
-.hero--brand .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero--brand .hero__actions .btn {
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.hero--brand .hero__actions .btn--primary {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--surface);
-}
-
-.hero--brand .hero__actions .btn--primary:hover {
-  background: #e9e9e6;
-}
-
-.hero--brand .hero__actions .btn--ghost {
-  background: transparent;
-  color: var(--surface);
-  border: 1px solid #35353a;
-}
-
-.hero--brand .hero__actions .btn--ghost:hover {
-  border-color: var(--surface);
-}
-
-.hero--brand .hero__demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--surface);
-  background: #18181c;
-  border: 1px solid #2e2e34;
-  text-decoration: none;
-}
-
-.hero--brand .hero__demo::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* Six real renders arranged as an architectural contact strip inside the hero well.
-   Every card is strictly 16:9, never overlapping the navbar or headline. */
 .hero--brand .hero__stack {
-  position: static;
-  inset: auto;
-  pointer-events: auto;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid #232328;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .hero__card {
-  position: relative;
-  left: auto !important;
-  top: auto !important;
-  width: 100% !important;
-  z-index: 1 !important;
-  transform: none !important;
-  aspect-ratio: 16 / 9;
-  border-radius: 8px;
+  position: absolute;
   overflow: hidden;
-  background: #17171b;
-  border: 1px solid #2b2b31;
-  box-shadow: none;
-  display: block;
+  background: #fff;
+  border: 1px solid rgba(79, 91, 246, 0.85);
+  box-shadow: 0 12px 28px rgba(23, 28, 95, 0.14);
+  aspect-ratio: 16 / 9;
 }
 
 .hero__card::after {
   display: none !important;
 }
 
+.hero__card img,
 .hero__card .hero__clip {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.hero__card--c1 { left: -2%; top: 0; width: clamp(210px, 24vw, 390px); transform: none; }
+.hero__card--c2 { left: 15%; top: 8%; width: clamp(260px, 29vw, 470px); transform: none; z-index: 2; }
+.hero__card--c3 { left: 42%; top: 12%; width: clamp(300px, 33vw, 520px); transform: none; z-index: 4; }
+.hero__card--c4 { left: 62%; top: 30%; width: clamp(260px, 31vw, 500px); transform: none; z-index: 5; }
+.hero__card--c5 { left: 75%; top: 60%; width: clamp(230px, 27vw, 420px); transform: none; z-index: 6; }
+.hero__card--c6 { left: 88%; top: 82%; width: clamp(170px, 18vw, 290px); transform: none; z-index: 7; }
+
+.hero--brand .hero__body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: clamp(760px, 96vh, 930px);
+  padding-top: clamp(380px, 52vh, 520px);
+  padding-bottom: clamp(30px, 4vw, 54px);
+  gap: 20px;
+}
+
+.hero--brand .display {
+  max-width: 12.5ch;
+  font-size: clamp(62px, 7vw, 110px);
+  line-height: 0.91;
+  letter-spacing: -0.047em;
+  text-transform: none;
+  color: #08080b;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hero--brand .hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero--brand .hero__aside {
+  position: static;
+  align-self: flex-start;
+  margin-left: 0;
+  width: min(100%, 720px);
+  max-width: none;
+  border: 0;
+  padding: 0;
+}
+
+.hero--brand .hero__lede {
+  max-width: 58ch;
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #363641;
+}
+
+.hero--brand .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero--brand .hero__actions .btn {
+  min-height: 46px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.hero__demo {
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
 }
 
 /* ── Sections rhythm ──────────────────────────────────────────────────────── */
