@@ -84,6 +84,7 @@ function filmCard(item: ShowcaseItem): HTMLElement {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
+  video.autoplay = !prefersReducedMotion();
   video.preload = 'metadata';
   video.setAttribute('data-collection-video', '');
   video.setAttribute('aria-label', `${item.title}. ${item.description}`);
