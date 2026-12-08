@@ -2,7 +2,7 @@
   "generated": "scripts/build-house-library.mjs",
   "note": "The house library: every motion block that passed the gate, as a reusable scene. An agent picks a scene by the shot role it serves, fills the content variables and renders it. Nothing in here failed the gate, and nothing in here is invented.",
   "counts": {
-    "total": 92,
+    "total": 98,
     "byRole": {
       "ui-entrance": 40,
       "typography": 31,
@@ -12,10 +12,14 @@
       "camera": 18,
       "data": 14,
       "effects": 10,
-      "opening": 7,
+      "opening": 8,
       "transition": 7,
+      "ugc": 4,
       "ad": 3,
-      "ugc": 3,
+      "conversion": 1,
+      "display": 1,
+      "explainer": 1,
+      "offer": 1,
       "product": 1
     }
   },
@@ -6594,6 +6598,216 @@
       "contentVariables": [],
       "license": "Apache-2.0 (heygen-com/hyperframes)",
       "author": null
+    },
+    {
+      "id": "pain-ad-fatigue-vertical",
+      "name": "Ad fatigue to modular remix",
+      "role": "conversion",
+      "roles": [
+        "conversion"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-ad-fatigue-vertical",
+        "path": "studio/compositions/showcase/pain-ad-fatigue-vertical/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6.5,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "meta-ads"
+      ],
+      "family": "meta-ads",
+      "description": "A stale 9:16 ad card ticks a rising Meta CPM readout until an accent split-wipe clears it into a modular hook, proof rows, and a bordered CTA.",
+      "prompt": "A 6.5s 1080x1920 Meta vertical ad on a black canvas (#0D0D0D). Frame zero opens on a stale creative card reading \"Same ad. Week 4.\" as the monospace Meta CPM climbs from $14.20 to $42.80 with an accent fatigue bar (0.0-1.75s). A crisp horizontal #FF4A1C wipe rule slices downward (1.8-2.4s), revealing the modular hook \"Remix the hook in 10 seconds.\", three proof rows, and a bordered \"Ship fresh creative\" CTA that presses at 4.95s before exiting cleanly (5.9-6.5s).",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-ad-fatigue-vertical/film.mp4",
+      "poster": "studio/compositions/showcase/pain-ad-fatigue-vertical/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "pain-ignored-display-ad",
+      "name": "Ignored display banner to two-panel contrast",
+      "role": "display",
+      "roles": [
+        "display"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-ignored-display-ad",
+        "path": "studio/compositions/showcase/pain-ignored-display-ad/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 5,
+      "format": {
+        "width": 1200,
+        "height": 1200,
+        "aspect": "1:1"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "google-ads"
+      ],
+      "family": "google-ads",
+      "description": "A crowded display banner collapses into a clean two-panel layout split by an accent hairline, pairing the 0.05% CTR problem on the left with a clear offer and CTA on the right.",
+      "prompt": "A 5s 1200x1200 Google Display square ad on a black canvas (#0D0D0D). Frame zero opens on \"Crowded banners get ignored.\" surrounded by muted static boxes (0.0-1.15s). The clutter clears as a vertical #FF4A1C divider draws top to bottom (1.35-1.85s), locking \"0.05% Average display banner click rate\" on the left panel while \"MOTION MASTER\", \"Clear motion wins the click.\", and a bordered \"See live films\" CTA assemble on the right (1.6-2.9s), press at 3.35s, and exit cleanly (4.4-5.0s).",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-ignored-display-ad/film.mp4",
+      "poster": "studio/compositions/showcase/pain-ignored-display-ad/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "pain-invisible-launch",
+      "name": "Invisible launch to focused reveal",
+      "role": "opening",
+      "roles": [
+        "opening"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-invisible-launch",
+        "path": "studio/compositions/showcase/pain-invisible-launch/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A static launch card drifts inside muted feed noise until an accent hairline wipes it clean and corner frame ticks lock the launch headline into focus.",
+      "prompt": "A 6s 1920x1080 launch intro on a black canvas (#0D0D0D). Frame zero opens on a static launch card reading \"Static launch posts disappear in the feed.\" with a 0.4s dwell readout flanked by drifting muted feed blocks (0.0-1.4s). A vertical #FF4A1C hairline sweeps across left to right, clearing the noise (1.4-2.1s). Four architectural corner ticks snap into place as \"Launch in motion.\" mask-reveals from the baseline (2.0-2.85s), an accent rule draws beneath it, and the sub-line \"One HTML file. Zero templates. Rendered locally.\" settles in before a clean lift-out (5.3-6.0s).",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-invisible-launch/film.mp4",
+      "poster": "studio/compositions/showcase/pain-invisible-launch/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "pain-silent-landing-page",
+      "name": "Silent landing page to live product UI",
+      "role": "explainer",
+      "roles": [
+        "explainer"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-silent-landing-page",
+        "path": "studio/compositions/showcase/pain-silent-landing-page/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 7,
+      "format": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "motion-graphics"
+      ],
+      "family": "motion-graphics",
+      "description": "A flat wireframe landing page and drop-off bar transform into a live product UI screen with growing bar metrics, an accent callout reticle, and a button press.",
+      "prompt": "A 7s 1920x1080 landing page hero promo on a black canvas (#0D0D0D). Frame zero opens on a dashed flat wireframe landing page paired with \"Static pages lose visitors\" and a 68% bounce drop-off bar (0.0-1.5s). The wireframe sharpens into a live product UI screen as frame strokes draw in, rows populate, and five metric bars grow with an accent top cap (1.5-3.8s). An accent reticle line locks onto the bordered \"Render film\" CTA button as \"Live UI motion holds attention\" lands (3.85-4.5s), the button presses once (4.95s), and the scene exits cleanly (6.3-7.0s).",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-silent-landing-page/film.mp4",
+      "poster": "studio/compositions/showcase/pain-silent-landing-page/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "pain-slow-ugc-turnaround",
+      "name": "Slow UGC turnaround to 6-second code render",
+      "role": "ugc",
+      "roles": [
+        "ugc"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-slow-ugc-turnaround",
+        "path": "studio/compositions/showcase/pain-slow-ugc-turnaround/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "ugc"
+      ],
+      "family": "ugc",
+      "description": "Code-drawn UGC-style reel: a 14-day waiting counter hard-cuts to beat-synced kinetic captions and a code-drawn render card counting a 6-second local render.",
+      "prompt": "A 6s 1080x1920 code-drawn UGC-style vertical reel on a black canvas (#0D0D0D), explicitly labeled \"Code-drawn UGC · No camera\" (no real footage claimed). Frame zero opens on \"14 days waiting on one video edit.\" with a monospace day counter flipping from DAY 01 to DAY 14 (0.0-1.5s). A hard cut at 1.6s launches beat-synced kinetic captions (\"Render the edit in code.\" then \"Six seconds. Zero waiting.\") highlighting each active word in #FF4A1C while a code-drawn render card drops in with a live timecode counting to 00:06.0 (3.15-4.8s), exiting cleanly at 5.35-6.0s.",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-slow-ugc-turnaround/film.mp4",
+      "poster": "studio/compositions/showcase/pain-slow-ugc-turnaround/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
+    },
+    {
+      "id": "pain-subscription-bleed",
+      "name": "Recurring seat bleed to local render",
+      "role": "offer",
+      "roles": [
+        "offer"
+      ],
+      "source": {
+        "kind": "local",
+        "id": "pain-subscription-bleed",
+        "path": "studio/compositions/showcase/pain-subscription-bleed/index.html"
+      },
+      "kit": "house",
+      "durationSeconds": 6,
+      "format": {
+        "width": 1080,
+        "height": 1080,
+        "aspect": "1:1"
+      },
+      "fps": 30,
+      "tags": [
+        "showcase",
+        "meta-ads"
+      ],
+      "family": "meta-ads",
+      "description": "Recurring video-tool invoices stack into a climbing burn readout until a horizontal accent strike-rule slashes them away to reveal local rendering and owned source code.",
+      "prompt": "A 6s 1080x1080 Meta square feed ad on a black canvas (#0D0D0D). Frame zero opens on \"Monthly video seats bleed budget.\" and the first invoice ($49/mo) with a running total. Two more SaaS invoices ($79/mo, $129/mo) stack in as the monospace burn total climbs to $257/mo (0.35-1.5s). A sharp horizontal #FF4A1C strike-rule slashes across the stack and clears it (1.75-2.4s), revealing \"Render locally. Keep the source. $0/mo.\" with a drawn accent underline and sub-line before lifting out (5.3-6.0s).",
+      "why": "A house composition. It renders as it is.",
+      "film": "studio/compositions/showcase/pain-subscription-bleed/film.mp4",
+      "poster": "studio/compositions/showcase/pain-subscription-bleed/poster.jpg",
+      "variables": [],
+      "contentVariables": [],
+      "license": "MIT",
+      "author": "Motion Master"
     },
     {
       "id": "paper-collage-explainer",

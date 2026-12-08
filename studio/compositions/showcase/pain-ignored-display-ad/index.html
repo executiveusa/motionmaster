@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"painHeadline","type":"string","label":"Pain headline","default":"Crowded banners get ignored."},{"id":"statValue","type":"string","label":"Problem stat","default":"0.05%"},{"id":"statLabel","type":"string","label":"Problem stat label","default":"Average display banner click rate"},{"id":"brand","type":"string","label":"Brand lockup","default":"MOTION MASTER"},{"id":"offerHeadline","type":"string","label":"Offer headline","default":"Clear motion wins the click."},{"id":"ctaLabel","type":"string","label":"CTA label","default":"See live films"},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=1200" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'IBM Plex Mono'; src: local('IBM Plex Mono'); }
+      @font-face { font-family: 'ui-monospace'; src: local('ui-monospace'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1200px; height: 1200px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1200px; height: 1200px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+
+      /* Phase 1: Crowded banner noise */
+      .pain-stage {
+        position: absolute; inset: 0; padding: 140px 100px;
+      }
+      .clutter-grid {
+        position: absolute; inset: 96px; pointer-events: none;
+      }
+      .clutter-box {
+        position: absolute; border: 2px solid #262626; background: #141414;
+      }
+      .pain-banner {
+        position: relative; margin-top: 240px; padding: 64px 58px;
+        background: #141414; border: 2px solid #333333;
+      }
+      .pain-headline {
+        margin: 0; font-size: 72px; line-height: 1.08; font-weight: 800;
+        letter-spacing: -0.025em; color: var(--foreground, #F5F5F2);
+      }
+      .pain-sub {
+        margin: 28px 0 0; font-size: 36px; line-height: 1.35; color: var(--muted, #8A8A85);
+      }
+      .pain-sub .acc {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-weight: 700; color: var(--accent, #FF4A1C);
+      }
+
+      /* Phase 2: Clean two-panel architectural contrast */
+      .fix-stage {
+        position: absolute; inset: 0;
+      }
+      .center-divider {
+        position: absolute; left: 536px; top: 120px; width: 4px; height: 960px;
+        background: var(--accent, #FF4A1C); transform-origin: 50% 0;
+      }
+      .left-panel {
+        position: absolute; left: 88px; top: 310px; width: 400px;
+      }
+      .stat-val {
+        margin: 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 118px; line-height: 1; font-weight: 800;
+        letter-spacing: -0.03em; color: var(--accent, #FF4A1C);
+      }
+      .stat-rule {
+        width: 140px; height: 4px; margin: 36px 0 32px;
+        background: #333333; transform-origin: 0 50%;
+      }
+      .stat-label {
+        margin: 0; font-size: 36px; line-height: 1.35; font-weight: 500;
+        color: var(--muted, #8A8A85);
+      }
+
+      .right-panel {
+        position: absolute; left: 604px; top: 260px; width: 510px;
+      }
+      .brand-lockup {
+        margin: 0 0 42px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 34px; font-weight: 700; letter-spacing: 0.08em;
+        color: var(--muted, #8A8A85);
+      }
+      .offer-mask { overflow: hidden; }
+      .offer-headline {
+        margin: 0; font-size: 78px; line-height: 1.08; font-weight: 800;
+        letter-spacing: -0.025em; color: var(--foreground, #F5F5F2);
+      }
+      .offer-sub {
+        margin: 34px 0 64px; font-size: 36px; line-height: 1.35; font-weight: 500;
+        color: var(--muted, #8A8A85);
+      }
+      .cta-btn {
+        width: 410px; height: 102px;
+        border: 3px solid var(--accent, #FF4A1C); border-radius: 6px;
+        background: #121212;
+        display: flex; align-items: center; justify-content: center;
+        transform-origin: 50% 50%;
+      }
+      .cta-text {
+        font-size: 38px; font-weight: 700; color: var(--foreground, #F5F5F2);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1200" data-height="1200">
+      <!-- Phase 1: Crowded display noise -->
+      <section class="pain-stage" id="pain-stage">
+        <div class="clutter-grid" data-layout-ignore>
+          <div class="clutter-box" style="left:0; top:0; width:460px; height:150px"></div>
+          <div class="clutter-box" style="right:0; top:20px; width:480px; height:120px"></div>
+          <div class="clutter-box" style="left:40px; bottom:40px; width:380px; height:170px"></div>
+          <div class="clutter-box" style="right:20px; bottom:20px; width:520px; height:190px"></div>
+        </div>
+        <div class="pain-banner" id="pain-banner" data-layout-allow-overlap>
+          <h1 class="pain-headline" id="pain-headline">Crowded banners get ignored.</h1>
+          <p class="pain-sub"><span class="acc">0.05%</span> average display CTR</p>
+        </div>
+      </section>
+
+      <!-- Phase 2: Two-panel architectural contrast -->
+      <section class="fix-stage" id="fix-stage">
+        <div class="center-divider" id="center-divider" data-layout-ignore></div>
+
+        <div class="left-panel" id="left-panel" data-layout-allow-overlap>
+          <div class="stat-val" id="stat-val">0.05%</div>
+          <div class="stat-rule" id="stat-rule" data-layout-ignore></div>
+          <p class="stat-label" id="stat-label">Average display banner click rate</p>
+        </div>
+
+        <div class="right-panel" id="right-panel" data-layout-allow-overlap>
+          <div class="brand-lockup" id="brand-lockup">MOTION MASTER</div>
+          <div class="offer-mask">
+            <h2 class="offer-headline" id="offer-headline">Clear motion wins the click.</h2>
+          </div>
+          <p class="offer-sub" id="offer-sub">Built from code. Sized for display.</p>
+          <div class="cta-btn" id="cta-btn">
+            <span class="cta-text" id="cta-text">See live films</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        painHeadline: "Crowded banners get ignored.",
+        statValue: "0.05%",
+        statLabel: "Average display banner click rate",
+        brand: "MOTION MASTER",
+        offerHeadline: "Clear motion wins the click.",
+        ctaLabel: "See live films",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("pain-headline").textContent = v.painHeadline;
+      document.getElementById("stat-val").textContent = v.statValue;
+      document.getElementById("stat-label").textContent = v.statLabel;
+      document.getElementById("brand-lockup").textContent = v.brand;
+      document.getElementById("offer-headline").textContent = v.offerHeadline;
+      document.getElementById("cta-text").textContent = v.ctaLabel;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#fix-stage", { opacity: 0 });
+      gsap.set("#center-divider", { scaleY: 0 });
+      gsap.set("#left-panel", { opacity: 0, x: -24 });
+      gsap.set("#brand-lockup", { opacity: 0, y: 16 });
+      gsap.set("#offer-headline", { y: 110 });
+      gsap.set("#offer-sub", { opacity: 0, y: 20 });
+      gsap.set("#cta-btn", { opacity: 0, y: 20 });
+
+      // 0.0-1.3s: Crowded banner visible from frame zero
+      tl.fromTo("#pain-banner", { y: 12 }, { y: 0, duration: 0.4, ease: "power2.out" }, 0);
+      tl.to("#pain-stage", { opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 1.3);
+
+      // 1.5-2.95s: Architectural two-panel contrast draws in
+      tl.set("#fix-stage", { opacity: 1 }, 1.5);
+      tl.to("#center-divider", { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, 1.5);
+      tl.to("#left-panel", { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 1.75);
+      tl.to("#brand-lockup", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.85);
+      tl.to("#offer-headline", { y: 0, duration: 0.5, ease: "expo.out" }, 2.0);
+      tl.to("#offer-sub", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.35);
+      tl.to("#cta-btn", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.6);
+
+      // 3.35s: Tactile CTA press
+      tl.to("#cta-btn", { scale: 0.95, duration: 0.1, ease: "power2.in" }, 3.35);
+      tl.to("#cta-btn", { scale: 1, duration: 0.16, ease: "power2.out" }, 3.45);
+
+      // 4.4-5.0s: Clean exit
+      tl.to("#fix-stage", { y: -44, opacity: 0, duration: 0.55, ease: "power2.in" }, 4.4);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

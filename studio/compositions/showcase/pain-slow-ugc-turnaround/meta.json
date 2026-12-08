@@ -1,0 +1,16 @@
+{
+  "title": "Slow UGC turnaround to 6-second code render",
+  "family": "ugc",
+  "role": "ugc",
+  "pain": "Waiting 14 days for one edited video stalls campaigns before hooks can even be tested.",
+  "fix": "Code-drawn UGC reel with beat-synced kinetic captions, a product render card drop, and a live 6-second local render timecode (code-drawn in HTML, no camera footage).",
+  "description": "Code-drawn UGC-style reel: a 14-day waiting counter hard-cuts to beat-synced kinetic captions and a code-drawn render card counting a 6-second local render.",
+  "prompt": "A 6s 1080x1920 code-drawn UGC-style vertical reel on a black canvas (#0D0D0D), explicitly labeled \"Code-drawn UGC · No camera\" (no real footage claimed). Frame zero opens on \"14 days waiting on one video edit.\" with a monospace day counter flipping from DAY 01 to DAY 14 (0.0-1.5s). A hard cut at 1.6s launches beat-synced kinetic captions (\"Render the edit in code.\" then \"Six seconds. Zero waiting.\") highlighting each active word in #FF4A1C while a code-drawn render card drops in with a live timecode counting to 00:06.0 (3.15-4.8s), exiting cleanly at 5.35-6.0s.",
+  "duration": "6:00",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16"
+  },
+  "stack": "hyperframes"
+}

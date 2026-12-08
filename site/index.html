@@ -56,10 +56,10 @@
         </a>
         <nav class="nav" aria-label="Sections">
           <ul class="nav__list">
-            <li><a class="nav__link" href="#proof" data-i18n="examples">Examples</a></li>
-            <li><a class="nav__link" href="#console" data-i18n="createNav">Create</a></li>
+            <li><a class="nav__link" href="#collection" data-i18n="examples">Examples</a></li>
+            <li><a class="nav__link" href="#console" data-i18n="createNav">Studio</a></li>
             <li><a class="nav__link" href="#library" data-i18n="library">Library</a></li>
-            <li><a class="nav__link" href="#agents" data-i18n="agentsNav">MCP / Plugins</a></li>
+            <li><a class="nav__link" href="#agents" data-i18n="agentsNav">ChatGPT &amp; Claude</a></li>
             <li><a class="nav__link" href="#docs" data-i18n="docsNav">Docs</a></li>
           </ul>
         </nav>
@@ -102,17 +102,13 @@
            the composition and the file — made with the skills this product
            ships. Everything else on this page is a caption for it. -->
       <section class="hero hero--brand" id="top" aria-labelledby="hero-title">
-        <!-- The collage is made of the real renders, not stills. Each card
-             carries the footage itself; the poster is a frame of it, so the
-             picture is already there before anything is played. On a pointer
-             device the card plays on hover. -->
         <div class="hero__stack" aria-hidden="true">
-            <a class="hero__card hero__card--c1" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/blueprint.jpg" src="/demos/blueprint.mp4" aria-label="A blueprint drawn on a drafting table, one shot at a time."></video></a>
-            <a class="hero__card hero__card--c2" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/ink.jpg" src="/demos/ink.mp4" aria-label="Ink brush strokes drawing a title on paper."></video></a>
-            <a class="hero__card hero__card--c3" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/clips/launch-title.jpg" src="/clips/launch-title.mp4" aria-label="A wordmark rising into a masked reveal on a white card."></video></a>
-            <a class="hero__card hero__card--c4" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/whiteboard.jpg" src="/demos/whiteboard.mp4" aria-label="A marker drawing a diagram on a whiteboard."></video></a>
-            <a class="hero__card hero__card--c5" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/hero-card-kinetic.jpg" src="/clips/kinetic-type.mp4" aria-label="A brief arriving one line at a time on black."></video></a>
-            <a class="hero__card hero__card--c6" href="#proof" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/clips/footage-title.jpg" src="/clips/footage-title.mp4" aria-label="A dark moving source clip with a title burned in over it."></video></a>
+            <a class="hero__card hero__card--c1" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/blueprint.jpg" src="/demos/blueprint.mp4" aria-label="A blueprint drawn on a drafting table, one shot at a time."></video></a>
+            <a class="hero__card hero__card--c2" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/ink.jpg" src="/demos/ink.mp4" aria-label="Ink brush strokes drawing a title on paper."></video></a>
+            <a class="hero__card hero__card--c3" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/clips/launch-title.jpg" src="/clips/launch-title.mp4" aria-label="A wordmark rising into a masked reveal on a white card."></video></a>
+            <a class="hero__card hero__card--c4" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/demos/whiteboard.jpg" src="/demos/whiteboard.mp4" aria-label="A marker drawing a diagram on a whiteboard."></video></a>
+            <a class="hero__card hero__card--c5" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/hero-card-kinetic.jpg" src="/clips/kinetic-type.mp4" aria-label="A brief arriving one line at a time on black."></video></a>
+            <a class="hero__card hero__card--c6" href="#collection" tabindex="-1" aria-hidden="true"><video class="hero__clip" data-hero-film muted loop playsinline preload="none" poster="/clips/footage-title.jpg" src="/clips/footage-title.mp4" aria-label="A dark moving source clip with a title burned in over it."></video></a>
         </div>
         <div class="shell hero__body">
           <h1 class="display" id="hero-title" data-i18n="hero"><span class="hero__line">Create Motion </span><span class="hero__line">Videos For Your </span><span class="hero__line">Brand Today</span></h1>
@@ -120,17 +116,50 @@
             <p class="hero__lede" data-i18n="lede">Browse real motion examples, start from one, then edit and export your own.</p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="#console" data-i18n="startCreating">Start Creating</a>
-              <a class="btn btn--ghost" href="#proof" data-i18n="browseExamples">Browse Examples</a>
+              <a class="btn btn--ghost" href="#collection" data-i18n="browseExamples">Browse Examples</a>
               <button class="btn btn--link hero__demo" type="button" data-watch-demo data-i18n="watchDemo">Watch Demo</button>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ================= THE COLLECTION ================= -->
+      <section class="section section--collection" id="collection" aria-labelledby="collection-title">
+        <div class="shell shell--wide">
+          <div class="collection__toolbar">
+            <div class="collection__toolbar-left">
+              <h2 class="collection__heading" id="collection-title" data-i18n="collectionTitle">Real motion scenes</h2>
+              <p class="collection__count" data-collection-count aria-live="polite"></p>
+            </div>
+            <div class="collection__toolbar-right">
+              <label class="collection__gallery-search">
+                <span class="visually-hidden">Search films</span>
+                <input type="search" autocomplete="off" data-collection-gallery-search placeholder="Search scenes, ads, intros..." />
+              </label>
+              <button type="button" class="btn btn--ghost btn--sm collection__surprise" data-collection-surprise>Surprise me</button>
+            </div>
+          </div>
+          <div class="collection__discovery">
+            <div class="collection__filters" role="group" aria-label="Filter the collection" data-collection-filters></div>
+          </div>
+          <div class="collection__grid" data-collection-grid></div>
+
+          <details class="collection__recipes-drawer">
+            <summary class="collection__recipes-summary">
+              <span data-i18n="recipesTitle">Style recipe directory (104 directions)</span>
+              <span class="collection__recipes-hint">Expand to search palettes, beats &amp; avoid-lists</span>
+            </summary>
+            <p class="section__lede" data-i18n="recipesLede" style="margin-top:12px;">A recipe is a palette, a type treatment, a beat structure and a list of what to avoid. Styles already rendered as house films are marked.</p>
+            <label class="collection__search">
+              <span class="visually-hidden" data-i18n="searchStyles">Search styles</span>
+              <input type="search" autocomplete="off" data-collection-search placeholder="Search styles" data-i18n-placeholder="searchStylesPlaceholder" />
+            </label>
+            <div class="collection__styles" data-collection-styles></div>
+          </details>
+        </div>
+      </section>
+
       <!-- ================= THE FILM ================= -->
-      <!-- The work, before the explanation. A complete twenty-second render
-           made by the skills in this pack — nothing on screen is a
-           placeholder, and every number under the film is a real one. -->
       <section class="section section--film" id="film" aria-labelledby="film-title">
         <div class="shell">
           <header class="section__head showcase__head">
@@ -163,41 +192,9 @@
             </figcaption>
           </figure>
 
-          <!-- The long film is a link, not the front page. A hundred and four
-               seconds is a thing a visitor chooses, not a thing a page does
-               to them. -->
           <p class="showcase__more">
             <a href="/film/motion-master-hero.mp4" target="_blank" rel="noopener" data-i18n="fullFilm">Watch the behind-the-scenes film (55 seconds)</a>
           </p>
-        </div>
-      </section>
-
-      <!-- ================= THE COLLECTION ================= -->
-      <section class="section section--collection" id="collection" aria-labelledby="collection-title">
-        <div class="shell">
-          <header class="section__head">
-            <div>
-              <h2 class="h2" id="collection-title" data-i18n="collectionTitle">The house's own films.</h2>
-              <p class="section__lede" data-i18n="collectionLede">Every film below was rendered by this repository — motion graphics, UGC, Meta ads, Google ads. Play one, read what it does, then remix it into your own.</p>
-            </div>
-            <p class="collection__count" data-collection-count aria-live="polite"></p>
-          </header>
-          <div class="collection__discovery">
-            <div class="collection__filters" role="group" aria-label="Filter the collection" data-collection-filters></div>
-          </div>
-          <div class="collection__grid" data-collection-grid></div>
-
-          <header class="section__head collection__recipes-head">
-            <div>
-              <h3 class="h3" data-i18n="recipesTitle">The directions behind them.</h3>
-              <p class="section__lede" data-i18n="recipesLede">A recipe is a palette, a type treatment, a beat structure and a list of what to avoid. It is a direction, not a film — the ones the house has rendered are marked.</p>
-            </div>
-          </header>
-          <label class="collection__search">
-            <span class="visually-hidden" data-i18n="searchStyles">Search styles</span>
-            <input type="search" autocomplete="off" data-collection-search placeholder="Search styles" data-i18n-placeholder="searchStylesPlaceholder" />
-          </label>
-          <div class="collection__styles" data-collection-styles></div>
         </div>
       </section>
 
@@ -267,6 +264,7 @@
                   <video
                     class="clip__video"
                     data-clip-video
+                    poster="/hero-card-kinetic.jpg"
                     preload="none"
                     muted
                     loop
@@ -613,23 +611,23 @@
       <section class="section section--agents" id="agents" aria-labelledby="agents-title">
         <div class="shell">
           <header class="section__head agents__head">
-            <h2 class="h2" id="agents-title" data-i18n="agentsTitle">Use the same product from Claude, Codex or MCP.</h2>
-            <p class="section__lede" data-i18n="agentsLede">Human UI and agent clients share the same Motion Master tools and project state. The private preview does not fake a hosted agent connection.</p>
+            <h2 class="h2" id="agents-title" data-i18n="agentsTitle">Works in ChatGPT, Claude, Codex, Cursor &amp; every coding agent.</h2>
+            <p class="section__lede" data-i18n="agentsLede">Open-source core with HyperFrames and FFmpeg built in. Connect the MCP server or plugin package once and render MP4s on your own machine with zero recurring fees.</p>
           </header>
           <div class="agent-grid">
             <article class="agent-card">
-              <h3>Claude Code</h3>
-              <p data-i18n="claudeBody">The repository ships a Claude plugin manifest and the Motion Master skills.</p>
+              <h3>Claude Code &amp; Claude App Store</h3>
+              <p data-i18n="claudeBody">Ships a Claude plugin manifest, 72 skills (including HyperFrames community skills), and 52 MCP tools.</p>
               <code>plugins/motion-master/.claude-plugin/plugin.json</code>
             </article>
             <article class="agent-card">
-              <h3>Codex / ChatGPT</h3>
-              <p data-i18n="codexBody">The repository ships a Codex / ChatGPT plugin manifest that points to the same skills and MCP server.</p>
+              <h3>ChatGPT, Codex &amp; Cursor</h3>
+              <p data-i18n="codexBody">Ships OpenAI/Codex &amp; Cursor manifests pointing at the exact same skills, HyperFrames renderer, and FFmpeg audio pipeline.</p>
               <code>plugins/motion-master/.codex-plugin/plugin.json</code>
             </article>
             <article class="agent-card agent-card--endpoint">
-              <h3>MCP endpoint</h3>
-              <p data-i18n="mcpBody">Run the private Motion Master server locally, then connect any compatible client to this endpoint.</p>
+              <h3>One-command local or Docker MCP</h3>
+              <p data-i18n="mcpBody">Run the local installer or all-in-one Docker image (Node 22 + Chromium + FFmpeg + HyperFrames), then connect any MCP client.</p>
               <div class="agent-endpoint">
                 <code data-agent-endpoint>http://127.0.0.1:8787/mcp</code>
                 <button type="button" class="btn btn--ghost btn--sm" data-copy-agent data-i18n="copyEndpoint">Copy endpoint</button>
@@ -638,13 +636,13 @@
           </div>
 
           <div class="product-docs" id="docs">
-            <h3 data-i18n="docsTitle">Private quickstart</h3>
+            <h3 data-i18n="docsTitle">Open-source quickstart (2 minutes)</h3>
             <ol>
-              <li data-i18n="docsOne">Run the Motion Master server and worker on the owner-controlled machine.</li>
-              <li data-i18n="docsTwo">Connect the browser, Claude, Codex or another MCP client to the same server.</li>
-              <li data-i18n="docsThree">Create, edit, render, export and reopen the same saved project.</li>
+              <li data-i18n="docsOne">Run <code>./scripts/install-motion-master.sh</code> (or <code>docker build -t motion-master .</code>) on your machine.</li>
+              <li data-i18n="docsTwo">Paste the generated MCP or plugin config into Claude, ChatGPT, Codex, Cursor, Windsurf, or Antigravity.</li>
+              <li data-i18n="docsThree">Pick any pain-point scene above, customize the brief, and render a gate-verified MP4 you own.</li>
             </ol>
-            <p class="product-docs__note" data-i18n="docsNote">This preview is not on sale and does not claim a public hosted render service.</p>
+            <p class="product-docs__note" data-i18n="docsNote">Open-source core used in-house for client results. See docs/31 through docs/34 for the validation card, anti-recurring-fee GTM plan, App Store launch guide, and studio playbook.</p>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { prefersReducedMotion, qs, qsa } from '../lib/dom';
+import { preferredVideoSrc, prefersReducedMotion, qs, qsa } from '../lib/dom';
 
 /**
  * The hero film.
@@ -12,6 +12,14 @@ export function initFilm(): void {
   if (!videos.length) return;
 
   for (const video of videos) {
+    const raw = video.getAttribute('src');
+    if (raw) {
+      const chosen = preferredVideoSrc(raw);
+      if (chosen !== raw) {
+        video.src = chosen;
+        video.load();
+      }
+    }
     if (prefersReducedMotion()) {
       video.removeAttribute('autoplay');
       video.pause();
@@ -111,6 +119,13 @@ export function initFilmSound(): void {
 export function initHeroFilms(): void {
   const cards = qsa<HTMLVideoElement>('[data-hero-film]');
   if (!cards.length) return;
+  for (const video of cards) {
+    const raw = video.getAttribute('src');
+    if (raw) {
+      const chosen = preferredVideoSrc(raw);
+      if (chosen !== raw) video.src = chosen;
+    }
+  }
   if (prefersReducedMotion()) return;
 
   const hero = qs<HTMLElement>('.hero--brand') ?? qs<HTMLElement>('#top');
