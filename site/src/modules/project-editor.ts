@@ -136,11 +136,11 @@ export function initProjectEditor(): void {
   const newBrief = q<HTMLTextAreaElement>(root, '[data-project-new-brief]')!;
   function translateDefaults(): void {
     const spanish = document.documentElement.lang === 'es-MX';
-    if (['My lower-third', 'Mi rótulo'].includes(newTitle.value)) {
-      newTitle.value = spanish ? 'Mi rótulo' : 'My lower-third';
+    if (['Brand launch intro', 'My lower-third', 'Mi rótulo'].includes(newTitle.value)) {
+      newTitle.value = spanish ? 'Mi rótulo' : 'Brand launch intro';
     }
-    if (['A clean lower-third introduction', 'Una presentación con rótulo inferior'].includes(newBrief.value)) {
-      newBrief.value = spanish ? 'Una presentación con rótulo inferior' : 'A clean lower-third introduction';
+    if (['Describe the business pain point, hook, brand, and call to action.', 'A clean lower-third introduction', 'Una presentación con rótulo inferior'].includes(newBrief.value)) {
+      newBrief.value = spanish ? 'Una presentación con rótulo inferior' : 'Describe the business pain point, hook, brand, and call to action.';
     }
   }
   queueMicrotask(translateDefaults);
