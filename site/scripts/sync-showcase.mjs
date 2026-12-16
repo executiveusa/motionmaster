@@ -90,6 +90,9 @@ if (existsSync(SHOWCASE)) {
       title: meta.title,
       family: meta.family ?? "motion-graphics",
       description: meta.description ?? "",
+      pain: typeof meta.pain === "string" ? meta.pain : "",
+      fix: typeof meta.fix === "string" ? meta.fix : "",
+      featured: Boolean(meta.featured || id.startsWith("pain-")),
       prompt: meta.prompt,
       role: meta.role ?? "typography",
       duration: duration(seconds),
@@ -107,7 +110,12 @@ if (existsSync(SHOWCASE)) {
 }
 
 const order = Object.fromEntries(FAMILIES.map((family) => [family.id, 0]));
-items.sort((a, b) => (order[a.family] ?? 9) - (order[b.family] ?? 9) || a.id.localeCompare(b.id));
+items.sort(
+  (a, b) =>
+    Number(b.featured) - Number(a.featured) ||
+    (order[a.family] ?? 9) - (order[b.family] ?? 9) ||
+    a.id.localeCompare(b.id),
+);
 
 /* The recipes. The ones the house has rendered point at their film. */
 const styles = [];

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"painHeadline","type":"string","label":"Pain headline","default":"Static launch posts disappear."},{"id":"painStat","type":"string","label":"Pain stat","default":"0.4s average dwell"},{"id":"fixHeadline","type":"string","label":"Fix headline","default":"Launch in motion."},{"id":"fixSub","type":"string","label":"Fix sub-line","default":"One HTML file. Zero templates. Rendered locally."},{"id":"accent","type":"color","label":"Accent","default":"#FF4A1C"},{"id":"foreground","type":"color","label":"Text colour","default":"#F5F5F2"},{"id":"muted","type":"color","label":"Muted text","default":"#8A8A85"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="./gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); }
+      @font-face { font-family: 'Helvetica Neue'; src: local('Helvetica Neue'); }
+      @font-face { font-family: 'Liberation Sans'; src: local('Liberation Sans'); }
+      @font-face { font-family: 'Arial'; src: local('Arial'); }
+      @font-face { font-family: 'IBM Plex Mono'; src: local('IBM Plex Mono'); }
+      @font-face { font-family: 'ui-monospace'; src: local('ui-monospace'); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      body {
+        font-family: "Inter", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: #0D0D0D; color: var(--foreground, #F5F5F2);
+      }
+
+      /* Phase 1: Pain — static post buried in muted feed noise */
+      .pain-layer {
+        position: absolute; inset: 0;
+      }
+      .feed-col {
+        position: absolute; top: 80px; width: 420px; height: 920px;
+      }
+      .feed-col.left { left: 90px; }
+      .feed-col.right { right: 90px; }
+      .ghost-card {
+        width: 100%; background: #141414; border: 1px solid #242424;
+        padding: 28px; margin-bottom: 24px;
+      }
+      .ghost-bar {
+        height: 16px; background: #262626; margin-bottom: 14px;
+      }
+      .ghost-bar.short { width: 58%; }
+      .ghost-bar.med { width: 82%; }
+      .ghost-box {
+        width: 100%; height: 150px; background: #1A1A1A; border: 1px solid #262626;
+        margin-top: 18px;
+      }
+
+      .pain-card {
+        position: absolute; left: 560px; top: 240px; width: 800px;
+        background: #141414; border: 2px solid #2E2E2E; padding: 64px 60px;
+      }
+      .pain-headline {
+        margin: 0; font-size: 62px; line-height: 1.12; font-weight: 700;
+        letter-spacing: -0.02em; color: var(--foreground, #F5F5F2);
+      }
+      .pain-divider {
+        width: 100%; height: 2px; background: #2A2A2A; margin: 38px 0 32px;
+      }
+      .pain-stat-row {
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .pain-stat-label {
+        font-size: 30px; font-weight: 500; color: var(--muted, #8A8A85);
+      }
+      .pain-stat-val {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 34px; font-weight: 600; color: var(--accent, #FF4A1C);
+      }
+
+      /* Vertical architectural wipe rule */
+      .wipe-rule {
+        position: absolute; top: 0; left: 0; width: 6px; height: 1080px;
+        background: var(--accent, #FF4A1C); transform: translateX(-20px);
+      }
+
+      /* Phase 2: Fix — architectural frame ticks + sharp launch reveal */
+      .fix-layer {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .arch-frame {
+        position: relative; width: 1560px; height: 680px;
+        display: flex; flex-direction: column; justify-content: center;
+        padding: 0 110px;
+      }
+      /* Hairline corner ticks */
+      .tick {
+        position: absolute; background: var(--accent, #FF4A1C);
+      }
+      .tick-h { width: 56px; height: 3px; }
+      .tick-v { width: 3px; height: 56px; }
+      .tl-h { top: 0; left: 0; transform-origin: 0 50%; }
+      .tl-v { top: 0; left: 0; transform-origin: 50% 0; }
+      .tr-h { top: 0; right: 0; transform-origin: 100% 50%; }
+      .tr-v { top: 0; right: 0; transform-origin: 50% 0; }
+      .bl-h { bottom: 0; left: 0; transform-origin: 0 50%; }
+      .bl-v { bottom: 0; left: 0; transform-origin: 50% 100%; }
+      .br-h { bottom: 0; right: 0; transform-origin: 100% 50%; }
+      .br-v { bottom: 0; right: 0; transform-origin: 50% 100%; }
+
+      /* Subtle structural hairlines */
+      .frame-line-top, .frame-line-bottom {
+        position: absolute; left: 76px; right: 76px; height: 1px; background: #2A2A2A;
+        transform-origin: 50% 50%;
+      }
+      .frame-line-top { top: 0; }
+      .frame-line-bottom { bottom: 0; }
+
+      .mask-wrap {
+        overflow: hidden;
+      }
+      .fix-headline {
+        margin: 0; font-size: 138px; line-height: 1.04; font-weight: 800;
+        letter-spacing: -0.03em; color: var(--foreground, #F5F5F2);
+      }
+      .fix-rule {
+        width: 520px; height: 6px; margin: 44px 0 38px;
+        background: var(--accent, #FF4A1C); transform-origin: 0 50%;
+      }
+      .fix-sub {
+        margin: 0; font-size: 40px; line-height: 1.35; font-weight: 500;
+        color: var(--muted, #8A8A85);
+      }
+      .spec-line {
+        position: absolute; right: 110px; bottom: 56px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 30px; font-weight: 500; color: var(--muted, #8A8A85);
+      }
+      .spec-line .acc {
+        color: var(--accent, #FF4A1C);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <!-- Phase 1: Pain -->
+      <section class="pain-layer" id="pain-layer">
+        <div class="feed-col left" data-layout-ignore>
+          <div class="ghost-card"><div class="ghost-bar med"></div><div class="ghost-bar short"></div><div class="ghost-box"></div></div>
+          <div class="ghost-card"><div class="ghost-bar med"></div><div class="ghost-bar short"></div><div class="ghost-box"></div></div>
+          <div class="ghost-card"><div class="ghost-bar med"></div><div class="ghost-bar short"></div></div>
+        </div>
+        <div class="feed-col right" data-layout-ignore>
+          <div class="ghost-card"><div class="ghost-bar short"></div><div class="ghost-bar med"></div><div class="ghost-box"></div></div>
+          <div class="ghost-card"><div class="ghost-bar med"></div><div class="ghost-bar short"></div><div class="ghost-box"></div></div>
+          <div class="ghost-card"><div class="ghost-bar short"></div><div class="ghost-bar med"></div></div>
+        </div>
+        <div class="pain-card" id="pain-card" data-layout-allow-overlap>
+          <h1 class="pain-headline" id="pain-headline">Static launch posts disappear in the feed.</h1>
+          <div class="pain-divider" data-layout-ignore></div>
+          <div class="pain-stat-row">
+            <span class="pain-stat-label">Scroll-past rate</span>
+            <span class="pain-stat-val" id="pain-stat">0.4s average dwell</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural wipe hairline -->
+      <div class="wipe-rule" id="wipe-rule" data-layout-ignore></div>
+
+      <!-- Phase 2: Fix -->
+      <section class="fix-layer" id="fix-layer">
+        <div class="arch-frame" id="arch-frame">
+          <div class="tick tick-h tl-h" data-layout-ignore></div>
+          <div class="tick tick-v tl-v" data-layout-ignore></div>
+          <div class="tick tick-h tr-h" data-layout-ignore></div>
+          <div class="tick tick-v tr-v" data-layout-ignore></div>
+          <div class="tick tick-h bl-h" data-layout-ignore></div>
+          <div class="tick tick-v bl-v" data-layout-ignore></div>
+          <div class="tick tick-h br-h" data-layout-ignore></div>
+          <div class="tick tick-v br-v" data-layout-ignore></div>
+          <div class="frame-line-top" data-layout-ignore></div>
+          <div class="frame-line-bottom" data-layout-ignore></div>
+
+          <div class="mask-wrap">
+            <h2 class="fix-headline" id="fix-headline" data-layout-allow-overlap>Launch in motion.</h2>
+          </div>
+          <div class="fix-rule" id="fix-rule" data-layout-ignore></div>
+          <div class="mask-wrap">
+            <p class="fix-sub" id="fix-sub" data-layout-allow-overlap>One HTML file. Zero templates. Rendered locally.</p>
+          </div>
+          <div class="spec-line" id="spec-line" data-layout-allow-overlap><span class="acc">1920x1080</span> · 30FPS · LOCAL</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const fallback = {
+        painHeadline: "Static launch posts disappear.",
+        painStat: "0.4s average dwell",
+        fixHeadline: "Launch in motion.",
+        fixSub: "One HTML file. Zero templates. Rendered locally.",
+        accent: "#FF4A1C",
+        foreground: "#F5F5F2",
+        muted: "#8A8A85"
+      };
+      const v = window.__hyperframes?.getVariables ? window.__hyperframes.getVariables() : fallback;
+      document.documentElement.style.setProperty("--accent", v.accent);
+      document.documentElement.style.setProperty("--foreground", v.foreground);
+      document.documentElement.style.setProperty("--muted", v.muted);
+      document.getElementById("pain-headline").textContent = v.painHeadline;
+      document.getElementById("pain-stat").textContent = v.painStat;
+      document.getElementById("fix-headline").textContent = v.fixHeadline;
+      document.getElementById("fix-sub").textContent = v.fixSub;
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Initial hidden state for Phase 2 so Phase 1 owns frame 0 cleanly
+      gsap.set("#fix-layer", { opacity: 0 });
+      gsap.set(".tick-h", { scaleX: 0 });
+      gsap.set(".tick-v", { scaleY: 0 });
+      gsap.set(".frame-line-top, .frame-line-bottom", { scaleX: 0 });
+      gsap.set("#fix-headline", { y: 150 });
+      gsap.set("#fix-rule", { scaleX: 0 });
+      gsap.set("#fix-sub", { y: 56, opacity: 0 });
+      gsap.set("#spec-line", { opacity: 0 });
+
+      // 0.0-1.4s: Pain state visible from frame zero; feed noise drifts downward
+      tl.fromTo(".feed-col.left", { y: 0 }, { y: -110, duration: 1.5, ease: "none" }, 0);
+      tl.fromTo(".feed-col.right", { y: -60 }, { y: 50, duration: 1.5, ease: "none" }, 0);
+      tl.fromTo("#pain-card", { y: 10 }, { y: 0, duration: 0.45, ease: "power2.out" }, 0);
+
+      // 1.4-2.1s: Vertical accent hairline sweeps across, clearing the static feed noise
+      tl.fromTo("#wipe-rule", { x: -20, opacity: 1 }, { x: 1940, duration: 0.65, ease: "power3.inOut" }, 1.4);
+      tl.to("#pain-layer", { opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 1.55);
+
+      // 1.95-2.7s: Architectural corner ticks snap into place
+      tl.set("#fix-layer", { opacity: 1 }, 1.95);
+      tl.to(".tick-h", { scaleX: 1, duration: 0.35, ease: "expo.out" }, 2.0);
+      tl.to(".tick-v", { scaleY: 1, duration: 0.35, ease: "expo.out" }, 2.05);
+      tl.to(".frame-line-top, .frame-line-bottom", { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 2.15);
+
+      // 2.2-3.3s: Headline mask-reveals, accent rule draws, sub-line locks in
+      tl.to("#fix-headline", { y: 0, duration: 0.65, ease: "expo.out" }, 2.2);
+      tl.to("#fix-rule", { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 2.65);
+      tl.to("#fix-sub", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 2.95);
+      tl.to("#spec-line", { opacity: 1, duration: 0.35, ease: "power2.out" }, 3.3);
+
+      // 5.3-6.0s: Clean lift-out
+      tl.to("#arch-frame", { y: -55, opacity: 0, duration: 0.65, ease: "power2.in" }, 5.3);
+
+      tl.pause(0);
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

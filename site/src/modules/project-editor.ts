@@ -86,10 +86,10 @@ export function initProjectEditor(): void {
     '<button type="submit" class="btn btn--ghost" data-i18n="editorImportSubmit">Import and open</button>',
     '</form>',
     '<form data-project-create class="project-editor__form">',
-    '<h3 data-i18n="editorNew">New lower-third video</h3>',
-    '<label><span data-i18n="editorTitle">Project title</span><input data-project-new-title maxlength="120" required value="My lower-third"></label>',
-    '<label><span data-i18n="editorBrief">Video brief</span><textarea data-project-new-brief maxlength="4000" rows="2" required>A clean lower-third introduction</textarea></label>',
-    '<label><span data-i18n="editorText">On-screen text</span><input data-project-new-text maxlength="200" required placeholder="Your name"></label>',
+    '<h3 data-i18n="editorNew">Remix or create a project</h3>',
+    '<label><span data-i18n="editorTitle">Project title</span><input data-project-new-title maxlength="120" required value="Brand launch intro"></label>',
+    '<label><span data-i18n="editorBrief">Video brief</span><textarea data-project-new-brief maxlength="4000" rows="4" required>Describe the business pain point, hook, brand, and call to action.</textarea></label>',
+    '<label><span data-i18n="editorText">On-screen headline (optional)</span><input data-project-new-text maxlength="200" placeholder="Headline or brand name"></label>',
     '<button type="submit" class="btn btn--primary" data-i18n="editorCreate">Create editable video</button>',
     '</form>',
     '<form data-project-edit class="project-editor__form" hidden>',
@@ -136,11 +136,11 @@ export function initProjectEditor(): void {
   const newBrief = q<HTMLTextAreaElement>(root, '[data-project-new-brief]')!;
   function translateDefaults(): void {
     const spanish = document.documentElement.lang === 'es-MX';
-    if (['My lower-third', 'Mi rótulo'].includes(newTitle.value)) {
-      newTitle.value = spanish ? 'Mi rótulo' : 'My lower-third';
+    if (['Brand launch intro', 'My lower-third', 'Mi rótulo'].includes(newTitle.value)) {
+      newTitle.value = spanish ? 'Mi rótulo' : 'Brand launch intro';
     }
-    if (['A clean lower-third introduction', 'Una presentación con rótulo inferior'].includes(newBrief.value)) {
-      newBrief.value = spanish ? 'Una presentación con rótulo inferior' : 'A clean lower-third introduction';
+    if (['Describe the business pain point, hook, brand, and call to action.', 'A clean lower-third introduction', 'Una presentación con rótulo inferior'].includes(newBrief.value)) {
+      newBrief.value = spanish ? 'Una presentación con rótulo inferior' : 'Describe the business pain point, hook, brand, and call to action.';
     }
   }
   queueMicrotask(translateDefaults);

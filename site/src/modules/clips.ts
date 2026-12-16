@@ -1,6 +1,6 @@
 import clipManifest from '../data/clip-manifest.json';
 import clipSource from '../clips.json';
-import { copyText, qs, qsa } from '../lib/dom';
+import { copyText, preferredVideoSrc, qs, qsa } from '../lib/dom';
 
 interface ManifestEntry {
   video: boolean;
@@ -158,7 +158,7 @@ export function initClips(): void {
     applySourceText(clip);
 
     if (entry && entry.video && video) {
-      video.src = entry.videoSrc;
+      video.src = preferredVideoSrc(entry.videoSrc);
       if (id === 'kinetic-type') {
         // The historic JPEG still contains the explicitly rejected slogan.
         // Display an actual frame from the current, corrected MP4 instead.

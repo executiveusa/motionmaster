@@ -38,3 +38,20 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   }
 }
+
+let cachedWebmSupport: boolean | null = null;
+
+/**
+ * Prefer open-source VP8 WebM in browsers/webviews that support it (including
+ * Chromium/Electron builds without proprietary H.264 decoders), falling back
+ * to the H.264 MP4 on Safari/iOS.
+ */
+export function preferredVideoSrc(mp4Url: string): string {
+  if (!mp4Url.endsWith('.mp4')) return mp4Url;
+  if (cachedWebmSupport === null) {
+    const probe = document.createElement('video');
+    cachedWebmSupport = Boolean(probe.canPlayType('video/webm; codecs="vp8"'));
+  }
+  return cachedWebmSupport ? mp4Url.replace(/\.mp4$/, '.webm') : mp4Url;
+}
+
