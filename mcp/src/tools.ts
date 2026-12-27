@@ -251,7 +251,78 @@ function readGsap(repoRoot: string): string {
   return "";
 }
 
-export function registerTools(server: McpServer, config: Config): void {
+export const CHATGPT_TOOL_NAMES = [
+  "list_skills",
+  "get_motion_tokens",
+  "list_house_templates",
+  "get_house_template",
+  "plan_video",
+  "enhance_prompt",
+  "build_hyperframes_composition",
+  "build_composition",
+  "list_meta_placements",
+  "check_ad_copy",
+  "plan_meta_ad",
+  "browse_library",
+] as const;
+
+const MUTATING_TOOLS = new Set<string>([
+  "save_brand_kit",
+  "compose_film",
+  "render_film",
+  "build_meta_ad",
+  "submit_brief",
+  "run_supervisor",
+  "start_supervisor",
+  "board_sync_start",
+  "board_sync_cancel",
+  "mix_footage",
+]);
+
+const OPEN_WORLD_TOOLS = new Set<string>([
+  "mix_footage",
+  "board_sync_check",
+  "board_sync_start",
+  "board_sync_status",
+  "board_sync_cancel",
+]);
+
+export interface RegisterToolsOptions {
+  onlyTools?: ReadonlySet<string>;
+}
+
+export function registerTools(
+  server: McpServer,
+  config: Config,
+  options?: RegisterToolsOptions,
+): void {
+  const onlyTools = options?.onlyTools;
+  const rawRegisterTool = server.registerTool.bind(server);
+  (server as unknown as {
+    registerTool: (name: string, meta: Record<string, unknown>, handler: unknown) => unknown;
+  }).registerTool = (name: string, meta: Record<string, unknown>, handler: unknown) => {
+    if (onlyTools && !onlyTools.has(name)) return undefined;
+    const readOnly = !MUTATING_TOOLS.has(name);
+    const openWorld = OPEN_WORLD_TOOLS.has(name);
+    const existing =
+      meta && typeof meta.annotations === "object" && meta.annotations !== null
+        ? (meta.annotations as Record<string, unknown>)
+        : {};
+    const annotations = {
+      title: typeof meta?.title === "string" ? meta.title : name,
+      readOnlyHint: readOnly,
+      destructiveHint: false,
+      idempotentHint: readOnly,
+      openWorldHint: openWorld,
+      ...existing,
+    };
+    return (rawRegisterTool as unknown as (n: string, m: Record<string, unknown>, h: unknown) => unknown)(
+      name,
+      { ...meta, annotations },
+      handler,
+    );
+  };
+
   const tokens = () => loadTokens(config.tokensPath);
 
   /**
