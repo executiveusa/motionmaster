@@ -1,0 +1,52 @@
+# Motion Master MCP Server — Fly.io one-command HTTPS deploy config.
+#
+# Quick start:
+#   fly launch --no-deploy --copy-config
+#   fly volumes create motion_master_data --size 10 --region iad
+#   fly secrets set \
+#     MOTION_MASTER_API_KEY="replace-with-strong-random-key" \
+#     OPENAI_APPS_CHALLENGE_TOKEN="replace-with-openai-verification-token" \
+#     MOTION_MASTER_PUBLIC_URL="https://<your-app>.fly.dev"
+#   fly deploy
+
+app = "motion-master-mcp"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  MOTION_MASTER_MCP_HOST = "0.0.0.0"
+  MOTION_MASTER_HOST = "0.0.0.0"
+  MOTION_MASTER_MCP_PORT = "8787"
+  MOTION_MASTER_DATA_DIR = "/data"
+  MOTION_MASTER_REPO_ROOT = "/app"
+  # Set sensitive / deployment-specific values via `fly secrets set`:
+  #   OPENAI_APPS_CHALLENGE_TOKEN  — OpenAI domain verification challenge token
+  #   MOTION_MASTER_API_KEY        — Bearer token protecting /mcp and /api/v1
+  #   MOTION_MASTER_PUBLIC_URL     — Public HTTPS base URL (e.g. https://<your-app>.fly.dev)
+
+[mounts]
+  source = "motion_master_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 2
+  memory = "2gb"

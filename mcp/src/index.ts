@@ -11,7 +11,7 @@ import { join, resolve, sep } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { loadConfig, type Config } from "./config.js";
-import { registerTools } from "./tools.js";
+import { CHATGPT_TOOL_NAMES, registerTools } from "./tools.js";
 import { listSkills } from "./skills.js";
 import { readGallery } from "./clips.js";
 import { loadTokens, tokenSource } from "./tokens.js";
@@ -82,25 +82,37 @@ export const TOOL_NAMES = [
   "loop_metrics",
 ] as const;
 
-export function createMcpServer(config: Config): McpServer {
+export function createMcpServer(
+  config: Config,
+  options?: { profile?: "full" | "chatgpt" },
+): McpServer {
+  const isChatGpt = options?.profile === "chatgpt";
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
-      instructions:
-        "Motion Master — motion design skills, a deterministic storyboard planner, and an " +
-        "open-source prompt library of nearly 4,000 items across 756 categories. " +
-        "Motion Master is not on sale; it is the founder's own agent, used in-house. " +
-        "This server never renders anything — it hands you the plan and the command. " +
-        "Start with skills/motion-master/SKILL.md: it routes to the specialised skills, " +
-        "states the motion doctrine and the anti-slop rules. " +
-        "plan_video turns a brief into a timed storyboard; build_composition turns that " +
-        "storyboard into runnable Remotion TSX; build_hyperframes_composition turns it into " +
-        "a runnable HyperFrames HTML project; enhance_prompt turns a weak brief into a " +
-        "complete one; browse_library and list_motion_blocks are the prompt and block " +
-        "libraries; mix_footage hands a Montage timeline to the user's own Montage instance.",
+      instructions: isChatGpt
+        ? "Motion Master for ChatGPT — plan motion-graphics storyboards, check Meta/Google ad copy " +
+          "against placement limits, browse 98 house scenes and 3,900+ motion prompts, and generate " +
+          "runnable HyperFrames (HTML/CSS/GSAP) or Remotion TSX compositions. All tools on this " +
+          "endpoint are read-only and deterministic; users render MP4s locally with HyperFrames + FFmpeg."
+        : "Motion Master — motion design skills, a deterministic storyboard planner, and an " +
+          "open-source prompt library of nearly 4,000 items across 756 categories. " +
+          "Motion Master is not on sale; it is the founder's own agent, used in-house. " +
+          "This server never renders anything — it hands you the plan and the command. " +
+          "Start with skills/motion-master/SKILL.md: it routes to the specialised skills, " +
+          "states the motion doctrine and the anti-slop rules. " +
+          "plan_video turns a brief into a timed storyboard; build_composition turns that " +
+          "storyboard into runnable Remotion TSX; build_hyperframes_composition turns it into " +
+          "a runnable HyperFrames HTML project; enhance_prompt turns a weak brief into a " +
+          "complete one; browse_library and list_motion_blocks are the prompt and block " +
+          "libraries; mix_footage hands a Montage timeline to the user's own Montage instance.",
     },
   );
-  registerTools(server, config);
+  registerTools(
+    server,
+    config,
+    isChatGpt ? { onlyTools: new Set<string>(CHATGPT_TOOL_NAMES) } : undefined,
+  );
   return server;
 }
 
@@ -635,10 +647,37 @@ export function createHttpHandler(config: Config) {
       return;
     }
 
-    if (url.pathname === "/mcp") {
+    if (url.pathname === "/.well-known/openai-apps-challenge" && req.method === "GET") {
+      const token = (process.env.OPENAI_APPS_CHALLENGE_TOKEN ?? "").trim();
+      if (!token) {
+        writeJson(res, 404, {
+          error: "OPENAI_APPS_CHALLENGE_TOKEN is not configured on this host.",
+        });
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(token);
+      return;
+    }
+
+    if (url.pathname === "/.well-known/oauth-protected-resource" && req.method === "GET") {
+      const origin = (process.env.MOTION_MASTER_PUBLIC_URL ?? `http://${config.host}:${config.port}`).replace(/\/$/, "");
+      const issuer = (process.env.MOTION_MASTER_OAUTH_ISSUER ?? origin).replace(/\/$/, "");
+      writeJson(res, 200, {
+        resource: `${origin}/mcp/chatgpt`,
+        authorization_servers: [issuer],
+        bearer_methods_supported: ["header"],
+        scopes_supported: ["motion:read", "motion:plan", "motion:render"],
+        resource_documentation: "https://github.com/executiveusa/motionmaster",
+      });
+      return;
+    }
+
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/chatgpt") {
+      const profile = url.pathname === "/mcp/chatgpt" ? "chatgpt" : "full";
       // Stateless: a fresh server + transport per request keeps the endpoint
       // usable from hosts that do not keep a session.
-      const server = createMcpServer(config);
+      const server = createMcpServer(config, { profile });
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
       });
@@ -662,7 +701,16 @@ export function createHttpHandler(config: Config) {
     }
 
     if (tryServeLocalSite(req, res, config, url.pathname)) return;
-    writeJson(res, 404, { error: "Not found", endpoints: ["/mcp", "/health"] });
+    writeJson(res, 404, {
+      error: "Not found",
+      endpoints: [
+        "/mcp",
+        "/mcp/chatgpt",
+        "/health",
+        "/.well-known/openai-apps-challenge",
+        "/.well-known/oauth-protected-resource",
+      ],
+    });
   };
 }
 

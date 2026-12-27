@@ -1,0 +1,39 @@
+# Motion Master MCP Server — Render Blueprint one-command HTTPS deploy config.
+#
+# Deploy from the Render dashboard ("New + -> Blueprint") or Render CLI.
+# Fill in the three `sync: false` secrets when prompted.
+
+services:
+  - type: web
+    name: motion-master-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: standard
+    healthCheckPath: /health
+    disk:
+      name: motion-master-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8787"
+      - key: MOTION_MASTER_MCP_HOST
+        value: "0.0.0.0"
+      - key: MOTION_MASTER_HOST
+        value: "0.0.0.0"
+      - key: MOTION_MASTER_MCP_PORT
+        value: "8787"
+      - key: MOTION_MASTER_DATA_DIR
+        value: /data
+      - key: MOTION_MASTER_REPO_ROOT
+        value: /app
+      # Set these in the Render dashboard before first deploy:
+      - key: OPENAI_APPS_CHALLENGE_TOKEN
+        sync: false
+      - key: MOTION_MASTER_API_KEY
+        sync: false
+      - key: MOTION_MASTER_PUBLIC_URL
+        sync: false
